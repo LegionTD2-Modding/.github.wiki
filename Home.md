@@ -1,0 +1,22 @@
+# Legion TD 2 modding Wiki
+**Welcome to Nova**
+
+This is the homepage of the Legion TD 2 modding project Wiki! Just below is a list of guides and mods to get you started
+
+### Installation of LTD2's mod manager
+- [Install BepInEx+ProLeak](Installation-of-BepInEx)
+
+### Mods
+- Approved mod list ([JSON permalink](../tree/main/mods/approved.json))
+    - [Narrow Master Minded](/LegionTD2-Modding/NarrowMasterMinded)
+    - [Logless](/LegionTD2-Modding/Logless)
+
+### Modding tools and tutorials
+- [ProLeak framework](/LegionTD2-Modding/ProLeak)
+- [Your first ProLeak mod](Your-first-ProLeak-mod)
+
+### Knowledge
+This data is from v10.02.5 and might be outdated at some point
+- [Game logic details](Details-on-game-logic)
+- [Network data](Network-data)
+- [Local events](Local-events)
