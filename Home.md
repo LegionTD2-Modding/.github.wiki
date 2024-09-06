@@ -7,13 +7,15 @@ This is the homepage of the Legion TD 2 modding project Wiki! Just below is a li
 - [Install BepInEx+ProLeak](Installation-of-BepInEx)
 
 ### Mods
-- Approved mod list ([**mods.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/mods.json) [_signed_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/mods.json.asc) by [_kidev_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/public-key-kidev.asc))
+- Approved mod list (see [**config.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json) [_signed_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json.asc) by [_kidev_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/public-key-kidev.asc))
+    - [Mods Gate](/LegionTD2-Modding/ModsGate)
+    - [ProLeak](/LegionTD2-Modding/ProLeak)
     - [Narrow Master Minded](/LegionTD2-Modding/NarrowMasterMinded)
     - [Logless](/LegionTD2-Modding/Logless)
 
 ### Modding tools and tutorials
 - [ProLeak framework](/LegionTD2-Modding/ProLeak)
-- [Your first ProLeak mod](Your-first-ProLeak-mod)
+- [Your first mod](Your-first-ProLeak-mod)
 
 ### Knowledge
 This data is from v10.02.5 and might be outdated at some point
