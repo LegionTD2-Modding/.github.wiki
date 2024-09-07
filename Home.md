@@ -7,7 +7,7 @@ This is the homepage of the Legion TD 2 modding project Wiki! Just below is a li
 - [Install BepInEx+ProLeak](Installation-of-BepInEx)
 
 ### Mods
-- Approved mod list (see [**config.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json) [_signed_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json.asc) by [_kidev_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/public-key-kidev.asc))
+- Approved mod list (see [**config.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json) [_signed_](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json.asc) by [_kidev_](https://keys.openpgp.org/vks/v1/by-fingerprint/63196368984C9B9A7C32B97A1474461464042C66))
     - [Mods Gate](/LegionTD2-Modding/ModsGate)
     - [ProLeak](/LegionTD2-Modding/ProLeak)
     - [Narrow Master Minded](/LegionTD2-Modding/NarrowMasterMinded)
