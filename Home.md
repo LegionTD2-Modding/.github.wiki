@@ -4,7 +4,7 @@
 This is the homepage of the Legion TD 2 modding project Wiki! Just below is a list of guides and mods to get you started
 
 ### Installation of LTD2's mod manager
-- [Install BepInEx+ProLeak](Installation-of-BepInEx)
+- [Quick installation](https://github.com/LegionTD2-Modding/.github/wiki/AutoInstaller)
 
 ### Mods
 - Approved mod list (see [**config.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json) [_signed_](https://github.com/LegionTD2-Modding/.github/tree/main/mods/signatures) by [_kidev_](https://keys.openpgp.org/vks/v1/by-fingerprint/63196368984C9B9A7C32B97A1474461464042C66))
