@@ -1,4 +1,4 @@
-# Auto Installers
+# Quick installation
 ## Windows
 Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.ps1)
 
