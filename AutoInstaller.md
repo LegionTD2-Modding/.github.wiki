@@ -1,4 +1,4 @@
-The mod manager is super easy to install, and all scripts/packages are signed
+The mod manager is super easy to install, and all scripts/packages are signed \
 [![Verify Signatures](https://github.com/LegionTD2-Modding/.github/actions/workflows/verify-signatures.yml/badge.svg)](https://github.com/LegionTD2-Modding/.github/actions/workflows/verify-signatures.yml)
 
 ## Windows
