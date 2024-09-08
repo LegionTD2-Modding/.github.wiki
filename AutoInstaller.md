@@ -16,12 +16,10 @@ Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com
 - The game may need to re-download some file, that's expected
 
 ### Run the install script
-- Open a terminal and run either: 
-  - Using `curl`:  
-
+Open a terminal and run: 
 ```curl -sSL https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```
-  - Using `wget`:  
 
+Or, if you want to use `wget` instead:
 ```wget -O - https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```  
 
 ### Configure Proton
@@ -33,9 +31,9 @@ Download and run the uninstaller: [Uninstall_LTD2Mods.ps1](https://raw.githubuse
 
 ## Linux
 Open a terminal and run: 
-- Using `curl`: \
 ```curl -sSL https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/Uninstall_LTD2Mods.sh | bash```
-- Using `wget`: \
+
+Or, if you want to use `wget` instead:
 ```wget -O - https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/Uninstall_LTD2Mods.sh | bash```
 
 # Troubleshooting 
