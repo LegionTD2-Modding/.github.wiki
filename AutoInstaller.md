@@ -8,14 +8,21 @@ First, install the game through Steam
 Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.ps1)
 
 ## Linux 
-- Right click on the game in your library, go to `Properties` and inside the `Compatibility` tab
-- Check `Force the use of a specific Steam Play compatibility tool` and select `Proton Experimental`
+### Configure Steam
+- Inside Steam, right click on `Legion TD 2` in your library, and click `Properties`
+- Go inside the `Compatibility` tab
+- Check `Force the use of a specific Steam Play compatibility tool`, and select `Proton Experimental`  
+![image](https://github.com/user-attachments/assets/6bbedff2-d14d-45c2-bfce-6207e43303f6)
+
+### Run the install script
 - Open a terminal and run either: 
   - Using `curl`: \
 ```curl -sSL https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```
   - Using `wget`: \
 ```wget -O - https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```  
-- Finally [follow this quick guide](Configure-Proton-for-Linux) to setup Proton correctly
+
+### Configure Proton
+Finally [follow this quick guide](Configure-Proton-for-Linux) to setup Proton correctly
 
 # Uninstall
 ## Windows
