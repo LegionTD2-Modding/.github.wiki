@@ -18,6 +18,3 @@ protontricks --gui
 - Press `Add` just next to the field where you entered `winhttp`
 - Press `Apply` at the bottom, and press `Ok`
 - Press `Cancel` twice, each time the previous windows appear
-
-### Run the game
-Now, the game may need to re-download some file. But once it is done, you can run Legion TD 2 from your Steam library, and it should work perfectly, with the Mods menu appearing correctly in your options!
