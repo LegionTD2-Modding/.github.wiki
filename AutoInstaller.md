@@ -2,7 +2,8 @@ The mod manager is super easy to install, and all scripts/packages are signed \
 [![Verify Signatures](https://github.com/LegionTD2-Modding/.github/actions/workflows/verify-signatures.yml/badge.svg)](https://github.com/LegionTD2-Modding/.github/actions/workflows/verify-signatures.yml)
 
 # Install
-First, install the game through Steam
+First, install the game through Steam.  
+**Make sure to START the game AT LEAST ONCE**
 
 ## Windows
 Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.ps1)
