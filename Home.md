@@ -15,7 +15,7 @@ This is the homepage of the Legion TD 2 modding project Wiki! Just below is a li
 
 ### Modding tools and tutorials
 - [ProLeak framework](/LegionTD2-Modding/ProLeak)
-- [Your first mod](Your-first-ProLeak-mod)
+- [Your first mod]()
 
 ### Knowledge
 This data is from v10.02.5 and might be outdated at some point
