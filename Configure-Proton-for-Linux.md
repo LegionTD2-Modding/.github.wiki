@@ -41,4 +41,4 @@ protontricks --gui
 ![image](https://github.com/user-attachments/assets/6bbedff2-d14d-45c2-bfce-6207e43303f6)
 
 ### Run the game
-Now you can run Legion TD 2 from your Steam library, and it should work perfectly, with the Mods menu appearing correctly in your options!
+Now, the game may need to re-download some file. But once it is done, you can run Legion TD 2 from your Steam library, and it should work perfectly, with the Mods menu appearing correctly in your options!
