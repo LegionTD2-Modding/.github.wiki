@@ -17,9 +17,11 @@ Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com
 
 ### Run the install script
 - Open a terminal and run either: 
-  - Using `curl`: \
+  - Using `curl`:  
+
 ```curl -sSL https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```
-  - Using `wget`: \
+  - Using `wget`:  
+
 ```wget -O - https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/LTD2Mods.sh | bash```  
 
 ### Configure Proton
