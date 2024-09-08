@@ -13,6 +13,7 @@ Download and run the installer: [LTD2Mods.ps1](https://raw.githubusercontent.com
 - Go inside the `Compatibility` tab
 - Check `Force the use of a specific Steam Play compatibility tool`, and select `Proton Experimental`  
 ![image](https://github.com/user-attachments/assets/6bbedff2-d14d-45c2-bfce-6207e43303f6)
+- The game may need to re-download some file, that's expected
 
 ### Run the install script
 - Open a terminal and run either: 
