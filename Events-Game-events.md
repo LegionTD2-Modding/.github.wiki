@@ -1,8 +1,69 @@
-# Curated events
+# Game events
 
-Curated events keep their names across game updates.
+Game events keep their names and fields across game updates.
 
 Generated from [catalog/events.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/catalog/events.json) by [tools/gen_events_doc.py](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/gen_events_doc.py).
+
+<details>
+<summary>Contents (55 sections)</summary>
+
+- [ability.using](#abilityusing)
+- [chat.received](#chatreceived)
+- [chat.send](#chatsend)
+- [emote.received](#emotereceived)
+- [emote.sending](#emotesending)
+- [fighter.died](#fighterdied)
+- [game.ended](#gameended)
+- [game.started](#gamestarted)
+- [input.click](#inputclick)
+- [input.hover](#inputhover)
+- [input.key](#inputkey)
+- [king.damaged](#kingdamaged)
+- [king.died](#kingdied)
+- [king.upgraded](#kingupgraded)
+- [king.upgrading](#kingupgrading)
+- [mastermind.choosing](#mastermindchoosing)
+- [mastermind.chosen](#mastermindchosen)
+- [mercenary.buying](#mercenarybuying)
+- [mercenary.hired](#mercenaryhired)
+- [mercenary.sent](#mercenarysent)
+- [phase.changed](#phasechanged)
+- [ping.received](#pingreceived)
+- [ping.sending](#pingsending)
+- [player.afk](#playerafk)
+- [player.disconnected](#playerdisconnected)
+- [player.leaked](#playerleaked)
+- [player.reconnected](#playerreconnected)
+- [purchase.cancelled](#purchasecancelled)
+- [purchase.failed](#purchasefailed)
+- [roll.rerolled](#rollrerolled)
+- [roll.rerolling](#rollrerolling)
+- [send_mode.changed](#send_modechanged)
+- [send_mode.changing](#send_modechanging)
+- [signal.received](#signalreceived)
+- [signal.sending](#signalsending)
+- [spell.choosing](#spellchoosing)
+- [spell.chosen](#spellchosen)
+- [spell.placed](#spellplaced)
+- [spell.placing](#spellplacing)
+- [spell.removed](#spellremoved)
+- [spell.undoing](#spellundoing)
+- [team.leaked](#teamleaked)
+- [unit.built](#unitbuilt)
+- [unit.died](#unitdied)
+- [unit.downgraded](#unitdowngraded)
+- [unit.downgrading](#unitdowngrading)
+- [unit.selling](#unitselling)
+- [unit.sold](#unitsold)
+- [unit.spawned](#unitspawned)
+- [unit.trained](#unittrained)
+- [unit.upgraded](#unitupgraded)
+- [upgrade.buying](#upgradebuying)
+- [wave.ended](#waveended)
+- [wave.started](#wavestarted)
+- [worker.buying](#workerbuying)
+
+</details>
 
 ## ability.using
 
@@ -189,7 +250,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 |---|---|---|---|
 | `player` | integer | no | This player. Handed as a `world.Player`. |
 | `upgrade` | string | no | "attack", "regen" or "spell". |
-| `research` | string | no | Research id, for example king_attack_research_id. |
+| `research` | string | no | The game's id for the upgrade (a research id), for example king_attack_research_id. |
 | `level` | integer | no | Level after the purchase. |
 | `queued` | bool | no | True when put in the queue (bought once affordable). |
 
@@ -345,7 +406,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | `player` | integer | no | This player. Handed as a `world.Player`. |
 | `kind` | string | no | "mercenary", "worker" or "king_upgrade". |
 | `type` | string | no | Unit type, or "" for a king upgrade or a training cancel. `ev.info` gives its `data.UnitInfo`. |
-| `research` | string | no | Research id of a king upgrade, else "". |
+| `research` | string | no | The game's id for a king upgrade (a research id), else "". |
 | `builder` | integer | no | The unit the purchase was queued at. Handed as a `world.Unit`. |
 
 ## purchase.failed
@@ -357,22 +418,10 @@ Raised after the game acts only (no `pre=True`); not cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `player` | integer | no | This player. Handed as a `world.Player`. |
-| `kind` | string | no | "fighter", "mercenary", "worker", "king_upgrade" or "research". |
-| `type` | string | no | Unit type, or "" for a research. `ev.info` gives its `data.UnitInfo`. |
-| `research` | string | no | Research id, or "" for a unit. |
+| `kind` | string | no | "fighter", "mercenary", "worker", "king_upgrade" or "upgrade". |
+| `type` | string | no | Unit type, or "" for an upgrade. `ev.info` gives its `data.UnitInfo`. |
+| `research` | string | no | The game's id for the upgrade (a research id), or "" for a unit. |
 | `reason` | string | no | "gold", "mythium", "food", "cooldown", "out_of_stock", "queue_full", "max_level", "already_researched", "already_built", "unit_type", "hp", "mana" or "invalid". |
-
-## research.buying
-
-This player buys another research (supply upgrade, reroll).
-
-Before and after the game acts (`pre=True` for before); cancelling needs `actions`.
-
-| Field | Type | Editable | Notes |
-|---|---|---|---|
-| `player` | integer | no | This player. Handed as a `world.Player`. |
-| `research` | string | no | Research id. |
-| `level` | integer | no | Level after the purchase. |
 
 ## roll.rerolled
 
@@ -395,7 +444,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `player` | integer | no | This player. Handed as a `world.Player`. |
-| `research` | string | no | The reroll research id. |
+| `research` | string | no | The game's id for the reroll (a research id). |
 | `level` | integer | no | How many rerolls after this one. |
 
 ## send_mode.changed
@@ -432,7 +481,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `player` | integer | no | The player who signalled. Handed as a `world.Player`. |
 | `key` | string | no | What it says, for example wants_to_hire, wants_to_hire_need_mythium or ping_player_gold. |
 | `type` | string | no | Unit type it is about, or "". `ev.info` gives its `data.UnitInfo`. |
-| `research` | string | no | Research it is about, or "". |
+| `research` | string | no | The game's id for the upgrade it is about (a research id), or "". |
 | `amount` | integer | no | Gold or mythium still missing in a "need" signal, else 0. |
 | `args` | list | no | The signal's raw arguments. |
 
@@ -447,7 +496,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | `player` | integer | no | This player. Handed as a `world.Player`. |
 | `key` | string | no | What it says, for example wants_to_hire, wants_to_hire_need_mythium or ping_player_gold. |
 | `type` | string | no | Unit type it is about, or "". `ev.info` gives its `data.UnitInfo`. |
-| `research` | string | no | Research it is about, or "". |
+| `research` | string | no | The game's id for the upgrade it is about (a research id), or "". |
 | `amount` | integer | no | Gold or mythium still missing in a "need" signal, else 0. |
 | `args` | list | no | The signal's raw arguments. |
 
@@ -650,6 +699,18 @@ Raised after the game acts only (no `pre=True`); not cancellable.
 | `old_type` | string | no | Unit type before. `ev.info` gives its `data.UnitInfo`. |
 | `new_type` | string | no | Unit type after. `ev.info` gives its `data.UnitInfo`. |
 
+## upgrade.buying
+
+This player buys an upgrade other than a king upgrade, such as Upgrade Supply.
+
+Before and after the game acts (`pre=True` for before); cancelling needs `actions`.
+
+| Field | Type | Editable | Notes |
+|---|---|---|---|
+| `player` | integer | no | This player. Handed as a `world.Player`. |
+| `research` | string | no | The game's id for the upgrade (a research id), for example upgrade_supply_research_id. |
+| `level` | integer | no | Level after the purchase. |
+
 ## wave.ended
 
 The fight of a wave is over and the build phase begins.
@@ -682,3 +743,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | `type` | string | no | Worker unit type. `ev.info` gives its `data.UnitInfo`. |
 | `builder` | integer | no | The unit that trains it. Handed as a `world.Unit`. |
 | `queued` | bool | no | True when put in the queue (bought once affordable). |
+
+---
+
+[Previous: Events](Events) | [Next: Incoming network messages](Events-Incoming-network-messages)

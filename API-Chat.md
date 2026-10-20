@@ -1,6 +1,15 @@
-# proleak.chat
+# Chat
+
+Module `proleak.chat`.
 
 Chat commands and messages.
+
+**Contents**
+
+- [Command](#command)
+- [command](#command-1)
+- [say](#say)
+- [send](#send)
 
 ## Command
 
@@ -30,7 +39,7 @@ By default the message stays on this client: teammates never see it. `send=True`
 lets it go to the server as typed and still runs the handler.
 
 Use as `@chat.command("hello")` or `chat.command("hello", fn)`. The handler gets a
-[Command](API-chat#command). When two plugins register the same name, the first keeps `!name` and
+[Command](API-Chat#command). When two plugins register the same name, the first keeps `!name` and
 both stay reachable as `!<plugin id>:name`.
 
 ## say
@@ -48,3 +57,7 @@ send(text)
 ```
 
 Send a chat message as the player. Needs the `actions` capability.
+
+---
+
+[Previous: Camera](API-Camera) | [Next: Game data](API-Game-data)

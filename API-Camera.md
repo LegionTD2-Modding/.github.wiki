@@ -1,7 +1,19 @@
-# proleak.camera
+# Camera
+
+Module `proleak.camera`.
 
 Read the game camera; moving it, and riding a unit in first person, needs the `actions`
 capability.
+
+**Contents**
+
+- [get](#get)
+- [set](#set)
+- [focus_unit](#focus_unit)
+- [reset](#reset)
+- [pov](#pov)
+- [third_person](#third_person)
+- [Pov](#pov-1)
 
 ## get
 
@@ -41,8 +53,8 @@ Return the camera to the game's default.
 pov(unit, offset=(0.0, 0.0, 0.0), pitch=0.0, show_unit=False, look=None)
 ```
 
-Ride `unit` (an id or a [Unit](API-world#unit)) in first person; returns a
-[Pov](API-camera#pov).
+Ride `unit` (an id or a [Unit](API-World#unit)) in first person; returns a
+[Pov](API-Camera#pov).
 
 The camera sits at the unit's head (or the top of its model when it has no head point),
 moved by `offset`, three numbers `(right, up, forward)` in the unit's own frame and in
@@ -54,9 +66,9 @@ with the middle mouse button, inside those angles in degrees (90 is 45 each way,
 axis off, at most 180).
 
 One plugin holds the view at a time: calling again (or calling
-[third_person](API-camera#third_person)) from the same plugin moves the view to the new
+[third_person](API-Camera#third_person)) from the same plugin moves the view to the new
 unit, from another plugin raises ValueError. The view ends with
-[end](API-camera#end), when its unit leaves the game, or when the plugin unloads,
+[end](API-Camera#end), when its unit leaves the game, or when the plugin unloads,
 and the camera goes back to where it was.
 
 ## third_person
@@ -65,14 +77,14 @@ and the camera goes back to where it was.
 third_person(unit, distance=6.0, yaw=None, pitch=25.0, show_unit=True, orbit=True)
 ```
 
-Follow `unit` from behind and above; returns a [Pov](API-camera#pov).
+Follow `unit` from behind and above; returns a [Pov](API-Camera#pov).
 
 The camera looks at the unit's head (or the top of its model) from `distance` world units
 away, facing `yaw` degrees (Unity's convention: 0 looks along +z; `None` starts behind the
 unit) and looking `pitch` degrees down. With `orbit=True` the player turns the camera around
 the unit by dragging with the middle mouse button and moves it closer or further with the
 wheel; read `yaw`, `pitch` and `distance` to keep where they left it. The view is held and
-ends as [pov](API-camera#pov) describes.
+ends as [pov](API-Camera#pov) describes.
 
 ## Pov
 
@@ -80,7 +92,7 @@ ends as [pov](API-camera#pov) describes.
 Pov(token, view)
 ```
 
-A unit view from [pov](API-camera#pov) or [third_person](API-camera#third_person).
+A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person).
 Setting a property takes effect at the next frame.
 
 ### mode
@@ -134,3 +146,7 @@ end()
 ```
 
 End the view and put the camera back; does nothing once it has ended.
+
+---
+
+[Previous: Raw game access](API-Raw-game-access) | [Next: Chat](API-Chat)

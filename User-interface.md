@@ -1,9 +1,17 @@
-# UI
+# User interface
 
 `proleak.ui` builds game UI from Python widgets, drawn with the game's own components.
 Every menu item, page, popup, panel, script and nameplate belongs to the plugin that made it
 and goes away when that plugin unloads; an open page closes as if the player pressed Back.
 UI works on every server kind.
+
+**Contents**
+
+- [Menus](#menus)
+- [Pages](#pages)
+- [Popups and toasts](#popups-and-toasts)
+- [Nameplates and world text](#nameplates-and-world-text)
+- [Panels and scripts](#panels-and-scripts)
 
 ## Menus
 
@@ -31,12 +39,12 @@ from proleak import camera, ui
 
 ui.unit_menu.add("First person", lambda unit: camera.pov(unit))
 ui.unit_menu.add("Follow", lambda unit: camera.third_person(unit),
-                 when=lambda unit: unit.owner is not None and unit.owner.is_me)
+                 when=lambda unit: unit.owner is not None and unit.owner.is_local)
 ```
 
 `ui.unit_menu.add(label, on_click, when=None, alt=False)` adds an entry to the menu a right-click on a
 unit opens, drawn as the game's own right-click menu with the unit's name as its header.
-`on_click(unit)` gets the [world](World-and-game-data) `Unit` the menu was opened on. `when(unit)` decides
+`on_click(unit)` gets the [world](Players-units-and-game-data) `Unit` the menu was opened on. `when(unit)` decides
 whether the entry shows for that unit; an entry whose `when` raises is left out, and the menu
 does not open when no entry applies. With `alt=True` the entry shows only on Alt + right-click;
 `item.alt` changes that later, for example from a plugin setting. The call returns an item
@@ -122,12 +130,12 @@ tag_size = settings.add("tag_size", 1.0, min=0.5, max=3, label="Tag size")
 
 @on("unit.built")
 def tag(ev):
-    if ev.player.is_me:
+    if ev.player.is_local:
         ui.nameplate(ev.unit, "alice", color=tag_color, size=tag_size, name_suffix=True)
 ```
 
 `ui.nameplate(unit_id, text, color=None, size=1.0, name_suffix=False, spacing=16)` floats a
-label above a unit's health bar. `unit_id` takes an id or a [world](World-and-game-data) `Unit`. Each
+label above a unit's health bar. `unit_id` takes an id or a [world](Players-units-and-game-data) `Unit`. Each
 plugin has one label per unit: calling it again for the same unit updates that label and
 returns it.
 
@@ -179,3 +187,7 @@ runs with one variable, `api`:
 | `api.on(evt, fn)` | Receive `panel.send(evt, data)` from Python. |
 | `api.onUnload(fn)` | Clean up when the script or plugin unloads. |
 | `api.React`, `api.globalState` | The game's React and state. |
+
+---
+
+[Previous: Plugin settings](Plugin-settings) | [Next: Players, units and game data](Players-units-and-game-data)

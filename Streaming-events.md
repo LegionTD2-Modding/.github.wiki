@@ -4,6 +4,14 @@ ProLeak can send its events and log lines to programs outside the game: an OBS o
 Twitch bot, a script. The leak stream is a WebSocket on `127.0.0.1`; it never slows the game,
 and it is off until you turn it on.
 
+**Contents**
+
+- [Turning it on](#turning-it-on)
+- [Access](#access)
+- [Messages](#messages)
+- [An OBS overlay](#an-obs-overlay)
+- [Python](#python)
+
 ## Turning it on
 
 In the game, Mods > Advanced > **Turn on the stream**. The setting is saved, so the stream starts
@@ -55,8 +63,8 @@ Nothing more arrives until the client subscribes. A subscription replaces the pr
 ```
 
 In a pattern, `*` stands for one or more whole name parts: `wave.*` takes `wave.started` and
-`wave.ended`. The curated events of the [events reference](Events-Curated) can be streamed;
-raw network events (`net.*`) cannot.
+`wave.ended`. The [game events](Events-Game-events) can be streamed; raw network events (`net.*`)
+cannot.
 
 Then the server sends:
 
@@ -114,3 +122,7 @@ async def main():
 
 asyncio.run(main())
 ```
+
+---
+
+[Previous: Replaying your games](Replaying-your-games) | [Next: Local games](Local-games)

@@ -4,6 +4,10 @@ Generated from [catalog/events.json](https://github.com/LegionTD2-Modding/ProLea
 
 Each event lists its phases (before and after the game acts, or after only), whether it can be cancelled and what that needs, and its fields.
 
-- [Curated events](Events-Curated): 55 events. Curated events keep their names across game updates.
-- [Incoming network events](Events-Incoming-network): 244 events. One event per message the server sends; names follow the game's message classes.
-- [Outgoing network events](Events-Outgoing-network): 134 events. One event per message the client sends; names follow the game's message classes.
+- [Game events](Events-Game-events): 55 events. Game events keep their names and fields across game updates.
+- [Incoming network messages](Events-Incoming-network-messages): 244 events. One event per message the server sends; names follow the game's message classes.
+- [Outgoing network messages](Events-Outgoing-network-messages): 134 events. One event per message the client sends; names follow the game's message classes.
+
+---
+
+[Previous: World](API-World) | [Next: Game events](Events-Game-events)

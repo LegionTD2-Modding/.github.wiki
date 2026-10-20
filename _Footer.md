@@ -1,1 +1,1 @@
-Built from the [docs folder](https://github.com/LegionTD2-Modding/ProLeak/tree/main/docs) of LegionTD2-Modding/ProLeak. Changes made here are replaced at the next build.
+[Home](Home) | [Install](Installing) | [Your first plugin](Your-first-plugin) | [Troubleshooting](Troubleshooting) | [Report a problem](https://github.com/LegionTD2-Modding/ProLeak/issues) | [Website](https://legiontd2-modding.github.io/ProLeak/)

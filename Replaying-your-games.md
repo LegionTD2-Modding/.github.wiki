@@ -1,9 +1,18 @@
-# Recording games
+# Replaying your games
 
-ProLeak can save every game you play, official or on the local server, to a file you can keep
-and share. Each file holds the game as the server sent it.
+ProLeak can save every game you play, official or local, and play it back later in the game:
+as a spectator, or from your own seat with your HUD. A recording is a single file you can keep
+and share.
 
-## Turning it on
+**Contents**
+
+- [Recording your games](#recording-your-games)
+- [Watching a recording](#watching-a-recording)
+- [What a recording holds](#what-a-recording-holds)
+- [Reading a recording](#reading-a-recording)
+- [The file format](#the-file-format)
+
+## Recording your games
 
 In the game, Mods > Recordings > **Start recording games**. In `ProLeak/config/proleak.yml`:
 
@@ -19,27 +28,6 @@ in the same file.
 Each game becomes `ProLeak/recordings/<date>-<time>-<game id>.ltd2demo`. When a game's file is closed
 whole, a toast says so ("Game saved"); if it could not be written whole, the toast says why.
 
-## What a recording holds
-
-- Every message the game server sends during the game, byte for byte as received, and every
-  message this client sends to it, as the game encodes it. Chat in the game is included.
-- The game version, the ProLeak version, the map, the queue, the slots with the players'
-  account ids, the legions' builders and, for a local game, the server's random seed. The seed
-  comes from the game's mode, its players and the time it started, so each game has its own.
-- How the game ended: the result, the highest wave, and how many messages were left out (the
-  disk could not keep up).
-- The recorded player's line of the end screen: value, workers, income, leak ratio, the build,
-  the opening, the legion and the legion spell.
-
-Nothing the client sends while it logs in or joins a game server is ever written: that is where
-its credentials, such as the session ticket, travel.
-Recordings hold players' names and account ids: share a file only with people you would show
-the game to.
-
-A file whose game or ProLeak stopped while it was written is cut: everything up to its last
-complete ten seconds can still be read. A file whose end does not match what it holds (its
-index points elsewhere, or data follows its end) is reported the same way, with the reason.
-
 ## Watching a recording
 
 Mods > Recordings lists the newest recordings under Record games, in the style of the game's
@@ -47,6 +35,9 @@ match history: the result, the queue, the last wave and the date, then the recor
 value, workers, income, leak ratio, build, opening and legion. A recording made before ProLeak
 kept that line shows the result, queue, wave and date only. Under each game sit **Watch**,
 **Watch as player** and, on the right, **Delete** (which asks first).
+
+The game's own match history (Profile > Match History) gets a **Watch** button beside the date of
+each game that has a recording; it plays the recording as the Recordings list's **Watch** does.
 
 A long game is read in the background first; it starts once read. Recordings play whether
 Record games is on or off. ProLeak plays
@@ -92,6 +83,31 @@ fighters, value, workers and income for each wave: at each wave's start the othe
 fighters stand where they stood for that wave. When each was placed during the build phase is
 not known. A recording cut short before the end screen has no such list, and the other team's
 fighters stay out of view. There is no seeking back yet; leave and watch again to start over.
+
+## What a recording holds
+
+- Every message the game server sends during the game, byte for byte as received, and every
+  message this client sends to it, as the game encodes it. Chat in the game is included.
+- The game version, the ProLeak version, the map, the queue, the slots with the players'
+  account ids, the legions' builders and, for a local game, the server's random seed. The seed
+  comes from the game's mode, its players and the time it started, so each game has its own.
+- How the game ended: the result, the highest wave, and how many messages were left out (the
+  disk could not keep up).
+- The recorded player's line of the end screen: value, workers, income, leak ratio, the build,
+  the opening, the legion and the legion spell.
+
+What the client sends while it logs in or joins a game server is never written: that is where
+its credentials, such as the session ticket, travel.
+
+> [!WARNING]
+> **Sharing a recording**
+>
+> Recordings hold players' names and account ids: share a file only with people you would
+> show the game to.
+
+A file whose game or ProLeak stopped while it was written is cut: everything up to its last
+complete ten seconds can still be read. A file whose end does not match what it holds (its
+index points elsewhere, or data follows its end) is reported the same way, with the reason.
 
 ## Reading a recording
 
@@ -143,3 +159,7 @@ reader reads in order), `broken` (message types the game read short while record
 `card` (the recorded player's end-screen line: `value`, `workers`, `income`, `leak_first`,
 `leak_second`, `wave_unit`, `legion_icon`, `spell_icon`, and `opening` and `build`: the units
 of the first and the last wave, each a list of unit types with their count). A reader ignores keys it does not know.
+
+---
+
+[Previous: Troubleshooting](Troubleshooting) | [Next: Streaming events](Streaming-events)

@@ -5,6 +5,12 @@ score and the MVP score come from `MvpScore` in `Natives.dll`; the shutdown payo
 split and the leak percentages come from the map's rules (`Shutdowns`, `Equalizer`,
 `MiscNotifications` and `EnemyDeath` in `server_triggers.dll`).
 
+**Contents**
+
+- [Power score](#power-score)
+- [Shutdown bounty](#shutdown-bounty)
+- [MVP score](#mvp-score)
+
 ## Power score
 
 The power score drives the scoreboard's stack rank, the shutdown bounty and the team gold split.
@@ -34,7 +40,7 @@ PowerScore = NetWorth + PowerScoreValueOffset
 
   ```
   1v1:       I * (3.49 + 1.38  * (1 - e^(0.06  * (w + 1))))
-  4v4 full: I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
+  4v4 full:  I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
   otherwise: I * (3.49 + 0.8   * (1 - e^(0.08  * (w + 1))))
   ```
 
@@ -136,3 +142,7 @@ the Wealth term.
   catches as a percentage of the leaking player's wave bounty.
 - `SpreadTheWealth` is `5 * wave + 15` if the player took the Spread the Wealth spell, and the
   same amount taken off if their cross partner did.
+
+---
+
+[Previous: Publishing plugins](Publishing-plugins) | [Next: Developer options](Developer-options)

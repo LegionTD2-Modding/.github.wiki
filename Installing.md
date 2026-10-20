@@ -3,6 +3,15 @@
 ProLeak runs on BepInEx 5. The installers put both into the game folder, verify every
 download against a SHA-256 sum, and can run again over an existing install to upgrade it.
 
+**Contents**
+
+- [Linux (Proton)](#linux-proton)
+- [Windows](#windows)
+- [Switches](#switches)
+- [Updates](#updates)
+- [What goes where](#what-goes-where)
+- [Uninstalling](#uninstalling)
+
 ## Linux (Proton)
 
     ./install.sh
@@ -78,3 +87,7 @@ searches in the game leave it alone.
 Uninstalling puts `BepInEx.cfg` back as the installer found it: a file the installer created
 is removed, and a `HideManagerGameObject` it switched on is switched off again. BepInEx's logs
 stay.
+
+---
+
+[Previous: Home](Home) | [Next: Settings](Settings)

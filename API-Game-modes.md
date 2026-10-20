@@ -1,4 +1,6 @@
-# proleak.modes
+# Game modes
+
+Module `proleak.modes`.
 
 Game modes: your own rules on ProLeak's local server.
 
@@ -9,6 +11,25 @@ the server runs reaches the server; anything else raises `NotAllowedHere`.
 
 Server scope must be deterministic: use `game.random` and the server clock (`game.tick`,
 `game.after`, `game.every`), never `random` or `time`, so a game replays the same.
+
+<details>
+<summary>Contents (13 sections)</summary>
+
+- [mode](#mode)
+- [on](#on)
+- [play](#play)
+- [list_modes](#list_modes)
+- [game](#game)
+- [bots](#bots)
+- [Lane](#lane)
+- [Player](#player)
+- [Unit](#unit)
+- [System](#system)
+- [Gate](#gate)
+- [Game](#game-1)
+- [ServerEvent](#serverevent)
+
+</details>
 
 ## mode
 
@@ -270,3 +291,7 @@ A new unit of `type` for the `owner` slot at (x, z); it stands until ordered.
 ## ServerEvent
 
 A server event: its units are server units, its players `Player`, and `ev.game` the game.
+
+---
+
+[Previous: Logging](API-Logging) | [Next: Plugin lifecycle](API-Plugin-lifecycle)

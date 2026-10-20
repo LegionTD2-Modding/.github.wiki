@@ -1,6 +1,33 @@
-# proleak.errors
+# Errors
+
+Module `proleak.errors`.
 
 Exceptions raised by the ProLeak API.
+
+<details>
+<summary>Contents (19 sections)</summary>
+
+- [ProLeakError](#proleakerror)
+- [ReadOnlyField](#readonlyfield)
+- [NotCancellable](#notcancellable)
+- [FieldTypeError](#fieldtypeerror)
+- [EventExpired](#eventexpired)
+- [NotAllowedHere](#notallowedhere)
+- [UnknownEvent](#unknownevent)
+- [EventUnavailable](#eventunavailable)
+- [FeatureUnavailable](#featureunavailable)
+- [ActionUnavailable](#actionunavailable)
+- [AdvancedUnavailable](#advancedunavailable)
+- [PostOnlyEvent](#postonlyevent)
+- [WrongThread](#wrongthread)
+- [BlockingCallOnMainThread](#blockingcallonmainthread)
+- [PluginTimeout](#plugintimeout)
+- [ModeError](#modeerror)
+- [UnitGone](#unitgone)
+- [PluginUnloaded](#pluginunloaded)
+- [mapped](#mapped)
+
+</details>
 
 ## ProLeakError
 
@@ -85,3 +112,7 @@ mapped()
 ```
 
 Translate exceptions coming from the C# side into ProLeak exceptions.
+
+---
+
+[Previous: Game data](API-Game-data) | [Next: Game state](API-Game-state)

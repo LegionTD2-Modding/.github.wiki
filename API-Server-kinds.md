@@ -1,4 +1,6 @@
-# proleak.server
+# Server kinds
+
+Module `proleak.server`.
 
 What kind of server the game is connected to, and what that allows.
 
@@ -21,3 +23,7 @@ require(capability)
 ```
 
 Raise `NotAllowedHere` unless `capability` is allowed on the current server.
+
+---
+
+[Previous: Plugin lifecycle](API-Plugin-lifecycle) | [Next: Plugin settings](API-Plugin-settings)

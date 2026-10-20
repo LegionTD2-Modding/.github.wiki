@@ -1,8 +1,258 @@
-# Incoming network events
+# Incoming network messages
 
 One event per message the server sends; names follow the game's message classes.
 
 Generated from [catalog/events.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/catalog/events.json) by [tools/gen_events_doc.py](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/gen_events_doc.py).
+
+<details>
+<summary>Contents (244 sections)</summary>
+
+- [net.in.AbilityMissileBatchMessage](#netinabilitymissilebatchmessage)
+- [net.in.AckAckServerTimeMessage](#netinackackservertimemessage)
+- [net.in.AddMatchModifierMessage](#netinaddmatchmodifiermessage)
+- [net.in.AttachSpecialEffectToUnitMessage](#netinattachspecialeffecttounitmessage)
+- [net.in.AuthenticateAsGameServerMessage](#netinauthenticateasgameservermessage)
+- [net.in.AuthenticateSessionTicketMessage](#netinauthenticatesessionticketmessage)
+- [net.in.AuthenticatedMessage](#netinauthenticatedmessage)
+- [net.in.AuthenticatedWithLobbyMessage](#netinauthenticatedwithlobbymessage)
+- [net.in.AutoAttackMissileBatchMessage](#netinautoattackmissilebatchmessage)
+- [net.in.BeatMissionMessage](#netinbeatmissionmessage)
+- [net.in.BootedFromCustomGameRoomMessage](#netinbootedfromcustomgameroommessage)
+- [net.in.BrowseGuildsSearchByAbbreviationResultMessage](#netinbrowseguildssearchbyabbreviationresultmessage)
+- [net.in.CardTraderRerollResultMessage](#netincardtraderrerollresultmessage)
+- [net.in.CastInboxVoteResultMessage](#netincastinboxvoteresultmessage)
+- [net.in.ChangeChannelMessage](#netinchangechannelmessage)
+- [net.in.ChatRoomChatMessage](#netinchatroomchatmessage)
+- [net.in.ClaimQuestResultMessage](#netinclaimquestresultmessage)
+- [net.in.ClientConnectedToLoginMessage](#netinclientconnectedtologinmessage)
+- [net.in.ClientLoginHandshakeMessage](#netinclientloginhandshakemessage)
+- [net.in.CollectMasteryRewardResultMessage](#netincollectmasteryrewardresultmessage)
+- [net.in.ConfirmGiftAFriendMessage](#netinconfirmgiftafriendmessage)
+- [net.in.ConfirmInitialExperienceLevelMessage](#netinconfirminitialexperiencelevelmessage)
+- [net.in.ConfirmMoneyLendMessage](#netinconfirmmoneylendmessage)
+- [net.in.ConfirmSkipTutorialMessage](#netinconfirmskiptutorialmessage)
+- [net.in.ConfirmUnitHiredMessage](#netinconfirmunithiredmessage)
+- [net.in.ConfirmUnitTrainedMessage](#netinconfirmunittrainedmessage)
+- [net.in.ConsoleLogMessage](#netinconsolelogmessage)
+- [net.in.ConsumeItemResultMessage](#netinconsumeitemresultmessage)
+- [net.in.ConvertItemToEssenceResultMessage](#netinconvertitemtoessenceresultmessage)
+- [net.in.CreateFloatingTextMessage](#netincreatefloatingtextmessage)
+- [net.in.CreateTutorialArrowTextMessage](#netincreatetutorialarrowtextmessage)
+- [net.in.CustomEventMessage](#netincustomeventmessage)
+- [net.in.CustomGameRoomDisbandedMessage](#netincustomgameroomdisbandedmessage)
+- [net.in.CustomGameRoomListingResultMessage](#netincustomgameroomlistingresultmessage)
+- [net.in.CustomLogMessage](#netincustomlogmessage)
+- [net.in.DiscordChatMessage](#netindiscordchatmessage)
+- [net.in.DisplayGameTextMessage](#netindisplaygametextmessage)
+- [net.in.DisplayPickedModeMessage](#netindisplaypickedmodemessage)
+- [net.in.DisplayPlayerClearedTextMessage](#netindisplayplayerclearedtextmessage)
+- [net.in.DisplayPlayerLeakedTextMessage](#netindisplayplayerleakedtextmessage)
+- [net.in.EarnIngameAchievementMessage](#netinearningameachievementmessage)
+- [net.in.ErrorStartingGame](#netinerrorstartinggame)
+- [net.in.ForceHideUnitMessage](#netinforcehideunitmessage)
+- [net.in.ForceMaintenancePopupMessage](#netinforcemaintenancepopupmessage)
+- [net.in.ForcePickLegionMessage](#netinforcepicklegionmessage)
+- [net.in.ForceRefreshCurrencyMessage](#netinforcerefreshcurrencymessage)
+- [net.in.ForceRefreshInboxMessage](#netinforcerefreshinboxmessage)
+- [net.in.ForceSelectUnitMessage](#netinforceselectunitmessage)
+- [net.in.ForceSetPlayerIdMessage](#netinforcesetplayeridmessage)
+- [net.in.ForceSyncPlayerMessage](#netinforcesyncplayermessage)
+- [net.in.ForceSyncUnitBatchMessage](#netinforcesyncunitbatchmessage)
+- [net.in.ForwardedOkLetsDualBuildMessage](#netinforwardedokletsdualbuildmessage)
+- [net.in.ForwardedPartyMemberMatchFoundActionMessage](#netinforwardedpartymembermatchfoundactionmessage)
+- [net.in.ForwardedPartyMemberMatchFoundMessage](#netinforwardedpartymembermatchfoundmessage)
+- [net.in.ForwardedTellPartyCampaignDlcOwnershipMessage](#netinforwardedtellpartycampaigndlcownershipmessage)
+- [net.in.ForwardedTryJoinCustomGameRoomMessage](#netinforwardedtryjoincustomgameroommessage)
+- [net.in.ForwardedWantsToDualBuildMessage](#netinforwardedwantstodualbuildmessage)
+- [net.in.GameAlreadyStartedMessage](#netingamealreadystartedmessage)
+- [net.in.GameNoLongerExistsMessage](#netingamenolongerexistsmessage)
+- [net.in.GameServerReadyMessage](#netingameserverreadymessage)
+- [net.in.GameServerWelcomeMessage](#netingameserverwelcomemessage)
+- [net.in.GameStartedMessage](#netingamestartedmessage)
+- [net.in.GenericGameServerRequestedMessage](#netingenericgameserverrequestedmessage)
+- [net.in.HighRankCalloutMessage](#netinhighrankcalloutmessage)
+- [net.in.InQueueResultMessage](#netininqueueresultmessage)
+- [net.in.InitMessage](#netininitmessage)
+- [net.in.InvitedToCustomGameRoomMessage](#netininvitedtocustomgameroommessage)
+- [net.in.InvitedToGuildMessage](#netininvitedtoguildmessage)
+- [net.in.InvitedToPartyMessage](#netininvitedtopartymessage)
+- [net.in.JoinCustomGameRoomMessage](#netinjoincustomgameroommessage)
+- [net.in.JoinSoloPartyMessage](#netinjoinsolopartymessage)
+- [net.in.KickedFromGuildMessage](#netinkickedfromguildmessage)
+- [net.in.KickedFromPartyMessage](#netinkickedfrompartymessage)
+- [net.in.LeaveQueueToFormQuickMatchMessage](#netinleavequeuetoformquickmatchmessage)
+- [net.in.LiveGamesResultMessage](#netinlivegamesresultmessage)
+- [net.in.LoadClientNotificationMessage](#netinloadclientnotificationmessage)
+- [net.in.LoadOkPopupMessage](#netinloadokpopupmessage)
+- [net.in.LoadPopupMessage](#netinloadpopupmessage)
+- [net.in.LoadUnclickablePopupMessage](#netinloadunclickablepopupmessage)
+- [net.in.LoadViewMessage](#netinloadviewmessage)
+- [net.in.LobbyCallbackMessage](#netinlobbycallbackmessage)
+- [net.in.LobbyReadyMessage](#netinlobbyreadymessage)
+- [net.in.LoudAnnouncementMessage](#netinloudannouncementmessage)
+- [net.in.MakeSquaresBuildableMessage](#netinmakesquaresbuildablemessage)
+- [net.in.MapMessage](#netinmapmessage)
+- [net.in.MapPingMessage](#netinmappingmessage)
+- [net.in.MaphackEnabledMessage](#netinmaphackenabledmessage)
+- [net.in.MatchFoundCanceledMessage](#netinmatchfoundcanceledmessage)
+- [net.in.MatchFoundMessage](#netinmatchfoundmessage)
+- [net.in.MatchmadeGameServerRequestedMessage](#netinmatchmadegameserverrequestedmessage)
+- [net.in.MatchmakingForbiddenMessage](#netinmatchmakingforbiddenmessage)
+- [net.in.MatchmakingPlayerAllReadyMessage](#netinmatchmakingplayerallreadymessage)
+- [net.in.MatchmakingPlayerReadyFailedMessage](#netinmatchmakingplayerreadyfailedmessage)
+- [net.in.MatchmakingPlayerReadyMessage](#netinmatchmakingplayerreadymessage)
+- [net.in.MatchmakingRequestCanceledMessage](#netinmatchmakingrequestcanceledmessage)
+- [net.in.MatchmakingV1RequestFailedMessage](#netinmatchmakingv1requestfailedmessage)
+- [net.in.NetworkErrorMessage](#netinnetworkerrormessage)
+- [net.in.PartyIsAvailableForQuickMatchMessage](#netinpartyisavailableforquickmatchmessage)
+- [net.in.PartyMembersChangedMessage](#netinpartymemberschangedmessage)
+- [net.in.PartyRecoveryFailedMessage](#netinpartyrecoveryfailedmessage)
+- [net.in.PlayGlobalSoundMessage](#netinplayglobalsoundmessage)
+- [net.in.PlayGlobalWhatSoundMessage](#netinplayglobalwhatsoundmessage)
+- [net.in.PlaySoundAtPointMessage](#netinplaysoundatpointmessage)
+- [net.in.PlaySoundFromUnitMessage](#netinplaysoundfromunitmessage)
+- [net.in.PlaySpecialThemeMessage](#netinplayspecialthememessage)
+- [net.in.PostGameStatsMessage](#netinpostgamestatsmessage)
+- [net.in.PromptLockInMessage](#netinpromptlockinmessage)
+- [net.in.ReadyForMatchmakingV2Message](#netinreadyformatchmakingv2message)
+- [net.in.ReceiveEmoteMessage](#netinreceiveemotemessage)
+- [net.in.ReceiveMysteriousCardMessage](#netinreceivemysteriouscardmessage)
+- [net.in.ReceiveMysteriousMultiCardsMessage](#netinreceivemysteriousmulticardsmessage)
+- [net.in.RefreshAutoSendMercsMessage](#netinrefreshautosendmercsmessage)
+- [net.in.RefreshAutosendStatusMessage](#netinrefreshautosendstatusmessage)
+- [net.in.RefreshBuilderInfoMessage](#netinrefreshbuilderinfomessage)
+- [net.in.RefreshChatRoomHistoryMessage](#netinrefreshchatroomhistorymessage)
+- [net.in.RefreshChatRoomSubscribersMessage](#netinrefreshchatroomsubscribersmessage)
+- [net.in.RefreshClassicModeEnabledMessage](#netinrefreshclassicmodeenabledmessage)
+- [net.in.RefreshCustomGameRoomsMessage](#netinrefreshcustomgameroomsmessage)
+- [net.in.RefreshCustomGameSettingsMessage](#netinrefreshcustomgamesettingsmessage)
+- [net.in.RefreshDataReportsMessage](#netinrefreshdatareportsmessage)
+- [net.in.RefreshDeltaMultiplierMessage](#netinrefreshdeltamultipliermessage)
+- [net.in.RefreshDeployStacksMessage](#netinrefreshdeploystacksmessage)
+- [net.in.RefreshExtraGoldCountersMessage](#netinrefreshextragoldcountersmessage)
+- [net.in.RefreshGoldBountyRemainingMessage](#netinrefreshgoldbountyremainingmessage)
+- [net.in.RefreshInGameCoachMessage](#netinrefreshingamecoachmessage)
+- [net.in.RefreshLeakRatioMessage](#netinrefreshleakratiomessage)
+- [net.in.RefreshLoadingProgressMessage](#netinrefreshloadingprogressmessage)
+- [net.in.RefreshLoadingStickerExtrasMessage](#netinrefreshloadingstickerextrasmessage)
+- [net.in.RefreshLoadingStickerSuffixMessage](#netinrefreshloadingstickersuffixmessage)
+- [net.in.RefreshMegamindEnabledMessage](#netinrefreshmegamindenabledmessage)
+- [net.in.RefreshMercenariesReceivedMessage](#netinrefreshmercenariesreceivedmessage)
+- [net.in.RefreshMonumentsMessage](#netinrefreshmonumentsmessage)
+- [net.in.RefreshObjectivesMessage](#netinrefreshobjectivesmessage)
+- [net.in.RefreshPartyMembersMessage](#netinrefreshpartymembersmessage)
+- [net.in.RefreshPiggybankGoldMessage](#netinrefreshpiggybankgoldmessage)
+- [net.in.RefreshPlaybackRateMessage](#netinrefreshplaybackratemessage)
+- [net.in.RefreshPlayerDamageTrackerMessage](#netinrefreshplayerdamagetrackermessage)
+- [net.in.RefreshPlayerOpeningsMessage](#netinrefreshplayeropeningsmessage)
+- [net.in.RefreshPlayerRerollsMessage](#netinrefreshplayerrerollsmessage)
+- [net.in.RefreshPlayerStackrankMessage](#netinrefreshplayerstackrankmessage)
+- [net.in.RefreshSpectatorWinProbabilitiesMessage](#netinrefreshspectatorwinprobabilitiesmessage)
+- [net.in.RefreshSuddenDeathCountMessage](#netinrefreshsuddendeathcountmessage)
+- [net.in.RequestAvatarResultMessage](#netinrequestavatarresultmessage)
+- [net.in.RequestBackendDataResultMessage](#netinrequestbackenddataresultmessage)
+- [net.in.RequestCustomGameListingMessage](#netinrequestcustomgamelistingmessage)
+- [net.in.RequestGameServerWelcomeMessage](#netinrequestgameserverwelcomemessage)
+- [net.in.RequestGuildUpdateResultMessage](#netinrequestguildupdateresultmessage)
+- [net.in.RequestLinkedAccountsResultMessage](#netinrequestlinkedaccountsresultmessage)
+- [net.in.RequestOpeningsLeaderboardResultMessage](#netinrequestopeningsleaderboardresultmessage)
+- [net.in.RequestOpeningsMatchHistoryResultMessage](#netinrequestopeningsmatchhistoryresultmessage)
+- [net.in.RequestReportPlayerResultMessage](#netinrequestreportplayerresultmessage)
+- [net.in.RequestSteamIdResultMessage](#netinrequeststeamidresultmessage)
+- [net.in.RequestTaglineResultMessage](#netinrequesttaglineresultmessage)
+- [net.in.RequestTryJoinCustomGameRoomMessage](#netinrequesttryjoincustomgameroommessage)
+- [net.in.RequestTwitchResultMessage](#netinrequesttwitchresultmessage)
+- [net.in.RerollQuestResultMessage](#netinrerollquestresultmessage)
+- [net.in.SavedTowerBuildMessage](#netinsavedtowerbuildmessage)
+- [net.in.SendServerTimeMessage](#netinsendservertimemessage)
+- [net.in.ServerToClientKeepAliveMessage](#netinservertoclientkeepalivemessage)
+- [net.in.SetBarracksEnabledMessage](#netinsetbarracksenabledmessage)
+- [net.in.SetCameraPositionMessage](#netinsetcamerapositionmessage)
+- [net.in.SetChatRoomPropertiesMessage](#netinsetchatroompropertiesmessage)
+- [net.in.SetDisplayNameResultMessage](#netinsetdisplaynameresultmessage)
+- [net.in.SetEastEnemiesRemainingTextMessage](#netinseteastenemiesremainingtextmessage)
+- [net.in.SetHudEnabledMessage](#netinsethudenabledmessage)
+- [net.in.SetHudInfoMessage](#netinsethudinfomessage)
+- [net.in.SetHudSourceMessage](#netinsethudsourcemessage)
+- [net.in.SetMatchModifiersMessage](#netinsetmatchmodifiersmessage)
+- [net.in.SetMinimapImageMessage](#netinsetminimapimagemessage)
+- [net.in.SetObjectFailedMessage](#netinsetobjectfailedmessage)
+- [net.in.SetPickedMastermind](#netinsetpickedmastermind)
+- [net.in.SetRegionHiddenMessage](#netinsetregionhiddenmessage)
+- [net.in.SetRegionVisibleMessage](#netinsetregionvisiblemessage)
+- [net.in.SetResearchLevelsMessage](#netinsetresearchlevelsmessage)
+- [net.in.SetSpectatorHudMessage](#netinsetspectatorhudmessage)
+- [net.in.SetWaveNumberMessage](#netinsetwavenumbermessage)
+- [net.in.SetWaveTimeMessage](#netinsetwavetimemessage)
+- [net.in.SetWaveTimerPausedMessage](#netinsetwavetimerpausedmessage)
+- [net.in.SetWestEnemiesRemainingTextMessage](#netinsetwestenemiesremainingtextmessage)
+- [net.in.ShowChallengeVictoryWindowMessage](#netinshowchallengevictorywindowmessage)
+- [net.in.ShowExtraGoldVariantMenuMessage](#netinshowextragoldvariantmenumessage)
+- [net.in.ShowLockInRaffleMessage](#netinshowlockinrafflemessage)
+- [net.in.ShowMastermindVariantWindowMessage](#netinshowmastermindvariantwindowmessage)
+- [net.in.ShowModeVotingMenuMessage](#netinshowmodevotingmenumessage)
+- [net.in.ShowPowerupsWindowMessage](#netinshowpowerupswindowmessage)
+- [net.in.ShowRerollWindowMessage](#netinshowrerollwindowmessage)
+- [net.in.ShowStrategistRaffleMessage](#netinshowstrategistrafflemessage)
+- [net.in.ShowVersusOverlayMessage](#netinshowversusoverlaymessage)
+- [net.in.SpecialCouponResultMessage](#netinspecialcouponresultmessage)
+- [net.in.SpecialEffectBatchMessage](#netinspecialeffectbatchmessage)
+- [net.in.SyncGuildEmblemMessage](#netinsyncguildemblemmessage)
+- [net.in.SyncMoneyLendMessage](#netinsyncmoneylendmessage)
+- [net.in.SyncPlayerControllerMessage](#netinsyncplayercontrollermessage)
+- [net.in.SyncQueueStateMessage](#netinsyncqueuestatemessage)
+- [net.in.SyncTimeHeartbeatMessage](#netinsynctimeheartbeatmessage)
+- [net.in.SyncUnitGarrisonMessage](#netinsyncunitgarrisonmessage)
+- [net.in.TitleDataChangedMessage](#netintitledatachangedmessage)
+- [net.in.TryJoinGuildResultMessage](#netintryjoinguildresultmessage)
+- [net.in.UnitKeyframesBatchMessage](#netinunitkeyframesbatchmessage)
+- [net.in.UnitKilledEventMessage](#netinunitkilledeventmessage)
+- [net.in.UnitSpecialEffectBatchMessage](#netinunitspecialeffectbatchmessage)
+- [net.in.UpdateAutopauseTimerMessage](#netinupdateautopausetimermessage)
+- [net.in.UpdateBuildCursorMessage](#netinupdatebuildcursormessage)
+- [net.in.UpdateChatTimelineMessage](#netinupdatechattimelinemessage)
+- [net.in.UpdateCustomGameRoomSlotMessage](#netinupdatecustomgameroomslotmessage)
+- [net.in.UpdateKingStacksMessage](#netinupdatekingstacksmessage)
+- [net.in.UpdateLoginQueuePositionMessage](#netinupdateloginqueuepositionmessage)
+- [net.in.UpdateModeVotingPlayersMessage](#netinupdatemodevotingplayersmessage)
+- [net.in.UpdatePlayerAfkStatusTimelineMessage](#netinupdateplayerafkstatustimelinemessage)
+- [net.in.UpdatePlayerAttackerPlayerTimelineMessage](#netinupdateplayerattackerplayertimelinemessage)
+- [net.in.UpdatePlayerConnectedTimelineMessage](#netinupdateplayerconnectedtimelinemessage)
+- [net.in.UpdatePlayerControllerTimelineMessage](#netinupdateplayercontrollertimelinemessage)
+- [net.in.UpdatePlayerDefenderPlayerTimelineMessage](#netinupdateplayerdefenderplayertimelinemessage)
+- [net.in.UpdatePlayerDualBuildingMessage](#netinupdateplayerdualbuildingmessage)
+- [net.in.UpdatePlayerExtraRecommendedValueMessage](#netinupdateplayerextrarecommendedvaluemessage)
+- [net.in.UpdatePlayerFoodCapTimelineMessage](#netinupdateplayerfoodcaptimelinemessage)
+- [net.in.UpdatePlayerFoodUsedTimelineMessage](#netinupdateplayerfoodusedtimelinemessage)
+- [net.in.UpdatePlayerGoldTimelineMessage](#netinupdateplayergoldtimelinemessage)
+- [net.in.UpdatePlayerImageTimelineMessage](#netinupdateplayerimagetimelinemessage)
+- [net.in.UpdatePlayerIncomeTimelineMessage](#netinupdateplayerincometimelinemessage)
+- [net.in.UpdatePlayerLaneSkinMessage](#netinupdateplayerlaneskinmessage)
+- [net.in.UpdatePlayerLeakedPercentOnWaveMessage](#netinupdateplayerleakedpercentonwavemessage)
+- [net.in.UpdatePlayerLegionUnitTypeMessage](#netinupdateplayerlegionunittypemessage)
+- [net.in.UpdatePlayerMythiumGatherRateMessage](#netinupdateplayermythiumgatherratemessage)
+- [net.in.UpdatePlayerMythiumTimelineMessage](#netinupdateplayermythiumtimelinemessage)
+- [net.in.UpdatePlayerNameTimelineMessage](#netinupdateplayernametimelinemessage)
+- [net.in.UpdatePlayerPartyMembersTimelineMessage](#netinupdateplayerpartymemberstimelinemessage)
+- [net.in.UpdatePlayerPowerupChoicesTimelineMessage](#netinupdateplayerpowerupchoicestimelinemessage)
+- [net.in.UpdatePlayerPowerupSelectedTimelineMessage](#netinupdateplayerpowerupselectedtimelinemessage)
+- [net.in.UpdatePlayerRollsTimelineMessage](#netinupdateplayerrollstimelinemessage)
+- [net.in.UpdatePlayerTotalEnemyTeamGoldFromYourLeaksMessage](#netinupdateplayertotalenemyteamgoldfromyourleaksmessage)
+- [net.in.UpdatePlayerTotalGoldFromCatchingLeaksMessage](#netinupdateplayertotalgoldfromcatchingleaksmessage)
+- [net.in.UpdatePlayerTotalGoldFromEnemyLeaksMessage](#netinupdateplayertotalgoldfromenemyleaksmessage)
+- [net.in.UpdatePlayerTotalGoldFromIncomeMessage](#netinupdateplayertotalgoldfromincomemessage)
+- [net.in.UpdatePlayerTotalGoldLostToLeaksMessage](#netinupdateplayertotalgoldlosttoleaksmessage)
+- [net.in.UpdatePlayerTotalMythiumTimelineMessage](#netinupdateplayertotalmythiumtimelinemessage)
+- [net.in.UpdatePlayerValueTimelineMessage](#netinupdateplayervaluetimelinemessage)
+- [net.in.UpdatePlayerWorkersTimelineMessage](#netinupdateplayerworkerstimelinemessage)
+- [net.in.UpdateReadyPlayersMessage](#netinupdatereadyplayersmessage)
+- [net.in.UpdateResearchLevelMessage](#netinupdateresearchlevelmessage)
+- [net.in.UpdateSquareOccupyTimelineMessage](#netinupdatesquareoccupytimelinemessage)
+- [net.in.UpdateTowerScoreboardMessage](#netinupdatetowerscoreboardmessage)
+- [net.in.UpdatedPlayerMutedTimelineMessage](#netinupdatedplayermutedtimelinemessage)
+- [net.in.UsedQueuedKingUpgradeMessage](#netinusedqueuedkingupgrademessage)
+
+</details>
 
 ## net.in.AbilityMissileBatchMessage
 
@@ -12,8 +262,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `keyframes` | object | no | BlockingQueue`1 field of AbilityMissileBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of AbilityMissileBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of AbilityMissileMessage field of AbilityMissileBatchMessage. |
+| `keyframesList` | list | no | IList of AbilityMissileMessage field of AbilityMissileBatchMessage. |
 
 ## net.in.AckAckServerTimeMessage
 
@@ -108,8 +358,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `keyframes` | object | no | BlockingQueue`1 field of AutoAttackMissileBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of AutoAttackMissileBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of AutoAttackMissileMessage field of AutoAttackMissileBatchMessage. |
+| `keyframesList` | list | no | IList of AutoAttackMissileMessage field of AutoAttackMissileBatchMessage. |
 
 ## net.in.BeatMissionMessage
 
@@ -120,7 +370,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `missionId` | string | yes | String field of BeatMissionMessage. |
-| `starsEarned` | list | no | List`1 field of BeatMissionMessage. |
+| `starsEarned` | list | no | List of Int32 field of BeatMissionMessage. |
 
 ## net.in.BootedFromCustomGameRoomMessage
 
@@ -152,7 +402,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `remainingRerolls` | integer | yes | Int32 field of CardTraderRerollResultMessage. |
-| `itemIds` | list | no | List`1 field of CardTraderRerollResultMessage. |
+| `itemIds` | list | no | List of String field of CardTraderRerollResultMessage. |
 | `somethingWentWrong` | bool | yes | Boolean field of CardTraderRerollResultMessage. |
 
 ## net.in.CastInboxVoteResultMessage
@@ -231,8 +481,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `unitTypes` | list | no | List`1 field of CollectMasteryRewardResultMessage. |
-| `masteryLevelsUnlocked` | list | no | List`1 field of CollectMasteryRewardResultMessage. |
+| `unitTypes` | list | no | List of String field of CollectMasteryRewardResultMessage. |
+| `masteryLevelsUnlocked` | list | no | List of Int32 field of CollectMasteryRewardResultMessage. |
 | `totalEssenceReward` | integer | yes | Int32 field of CollectMasteryRewardResultMessage. |
 
 ## net.in.ConfirmGiftAFriendMessage
@@ -371,7 +621,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `flags` | enum | yes | ArrowTextFlags field of CreateTutorialArrowTextMessage. One of: None, ShowImmediately, ShowContinueButton, PassThrough, DontHidePrevious, DontShowArrow, Mirror, PanCameraToTarget, DontShowSquare, LockCameraOnTarget, ForceExitCinematicMode, ForceAllowActionsWithContinue. |
 | `arg1` | string | yes | String field of CreateTutorialArrowTextMessage. |
 | `parsedDescriptionId` | string | yes | String field of CreateTutorialArrowTextMessage. |
-| `parsedDescriptionStringOverrides` | list | no | List`1 field of CreateTutorialArrowTextMessage. |
+| `parsedDescriptionStringOverrides` | list | no | List of String field of CreateTutorialArrowTextMessage. |
 
 ## net.in.CustomEventMessage
 
@@ -403,7 +653,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `lobbyBuildId` | string | yes | String field of CustomGameRoomListingResultMessage. |
-| `rooms` | list | no | List`1 field of CustomGameRoomListingResultMessage. |
+| `rooms` | list | no | List of CustomGameRoomProperties field of CustomGameRoomListingResultMessage. |
 
 ## net.in.CustomLogMessage
 
@@ -555,7 +805,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `textColor` | string | yes | String field of ForceRefreshCurrencyMessage. |
 | `notificationMessage` | string | yes | String field of ForceRefreshCurrencyMessage. |
 | `notificationMessageApexId` | string | yes | String field of ForceRefreshCurrencyMessage. |
-| `notificationMessageApexCustomValues` | list | no | List`1 field of ForceRefreshCurrencyMessage. |
+| `notificationMessageApexCustomValues` | list | no | List of String field of ForceRefreshCurrencyMessage. |
 | `premiumEssenceReward` | integer | yes | Int32 field of ForceRefreshCurrencyMessage. |
 
 ## net.in.ForceRefreshInboxMessage
@@ -612,7 +862,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `isConnected` | bool | yes | Boolean field of ForceSyncPlayerMessage. |
 | `defenderPlayer` | integer | yes | UInt16 field of ForceSyncPlayerMessage. |
 | `attackerPlayer` | integer | yes | UInt16 field of ForceSyncPlayerMessage. |
-| `powerupChoices` | list | no | List`1 field of ForceSyncPlayerMessage. |
+| `powerupChoices` | list | no | List of String field of ForceSyncPlayerMessage. |
 | `powerupSelected` | string | yes | String field of ForceSyncPlayerMessage. |
 | `totalGoldFromIncome` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
 | `totalGoldFromEnemyLeaks` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
@@ -620,12 +870,12 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `totalEnemyTeamGoldFromYourLeaks` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
 | `mythiumGatherRate` | float | yes | Single field of ForceSyncPlayerMessage. |
 | `totalGoldFromCatchingLeaks` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
-| `rolls` | list | no | List`1 field of ForceSyncPlayerMessage. |
+| `rolls` | list | no | List of String field of ForceSyncPlayerMessage. |
 | `totalMythium` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
 | `isDualBuilding` | bool | yes | Boolean field of ForceSyncPlayerMessage. |
 | `extraRecommendedValue` | integer | yes | Int32 field of ForceSyncPlayerMessage. |
 | `legionUnitType` | string | yes | String field of ForceSyncPlayerMessage. |
-| `partyMembers` | list | no | List`1 field of ForceSyncPlayerMessage. |
+| `partyMembers` | list | no | List of String field of ForceSyncPlayerMessage. |
 | `megamind` | bool | yes | Boolean field of ForceSyncPlayerMessage. |
 | `disableBarracksText` | string | yes | String field of ForceSyncPlayerMessage. |
 | `disableKingUpgradesText` | string | yes | String field of ForceSyncPlayerMessage. |
@@ -640,8 +890,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `currentTick` | integer | yes | Int64 field of ForceSyncUnitBatchMessage. |
-| `keyframes` | object | no | BlockingQueue`1 field of ForceSyncUnitBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of ForceSyncUnitBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of ForceSyncUnitMessage field of ForceSyncUnitBatchMessage. |
+| `keyframesList` | list | no | IList of ForceSyncUnitMessage field of ForceSyncUnitBatchMessage. |
 
 ## net.in.ForwardedOkLetsDualBuildMessage
 
@@ -684,7 +934,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `campaignDlcsOwned` | list | no | List`1 field of ForwardedTellPartyCampaignDlcOwnershipMessage. |
+| `campaignDlcsOwned` | list | no | List of String field of ForwardedTellPartyCampaignDlcOwnershipMessage. |
 
 ## net.in.ForwardedTryJoinCustomGameRoomMessage
 
@@ -834,8 +1084,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `requestedQueueType` | enum | yes | QueueType field of InQueueResultMessage. One of: Normal, Casual, Practice, Custom, Sandbox, CasualNoob, Classic, ClassicNoob, ClassicSortaNoob, Arcade, BeginnerBots, VeryEasyBots, EasyBots, MediumBots, HardBots, InsaneBots, ExpertBots, MasterBots, SeniorMasterBots, GrandmasterBots, QuickMatch, Challenge, None, Pve. |
-| `partyMembers` | list | no | List`1 field of InQueueResultMessage. |
-| `result` | list | no | List`1 field of InQueueResultMessage. |
+| `partyMembers` | list | no | List of String field of InQueueResultMessage. |
+| `result` | list | no | List of PlayerInQueueInfo field of InQueueResultMessage. |
 | `autoQueueIfClear` | bool | yes | Boolean field of InQueueResultMessage. |
 
 ## net.in.InitMessage
@@ -939,7 +1189,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `games` | list | no | List`1 field of LiveGamesResultMessage. |
+| `games` | list | no | List of LiveGameInfo field of LiveGamesResultMessage. |
 
 ## net.in.LoadClientNotificationMessage
 
@@ -1042,7 +1292,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `points` | list | no | List`1 field of MakeSquaresBuildableMessage. |
+| `points` | list | no | List of Point field of MakeSquaresBuildableMessage. |
 | `buildable` | bool | yes | Boolean field of MakeSquaresBuildableMessage. |
 | `enableGrid` | bool | yes | Boolean field of MakeSquaresBuildableMessage. |
 
@@ -1305,28 +1555,28 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `mp` | integer | yes | Int32 field of PostGameStatsMessage. |
 | `mpGained` | integer | yes | Int32 field of PostGameStatsMessage. |
 | `openingUnitType` | string | yes | String field of PostGameStatsMessage. |
-| `ratingModifierTexts` | list | no | List`1 field of PostGameStatsMessage. |
-| `currencyModifierTexts` | list | no | List`1 field of PostGameStatsMessage. |
-| `guildXpModifierTexts` | list | no | List`1 field of PostGameStatsMessage. |
-| `mpModifierTexts` | list | no | List`1 field of PostGameStatsMessage. |
+| `ratingModifierTexts` | list | no | List of String field of PostGameStatsMessage. |
+| `currencyModifierTexts` | list | no | List of String field of PostGameStatsMessage. |
+| `guildXpModifierTexts` | list | no | List of String field of PostGameStatsMessage. |
+| `mpModifierTexts` | list | no | List of String field of PostGameStatsMessage. |
 | `causedMatchCanceled` | bool | yes | Boolean field of PostGameStatsMessage. |
 | `dateTimeUtcTicks` | integer | yes | Int64 field of PostGameStatsMessage. |
 | `gameId` | string | yes | String field of PostGameStatsMessage. |
 | `gameCoachMistake` | object | no | GameCoachMistake field of PostGameStatsMessage. |
-| `leftTeamRows` | list | no | List`1 field of PostGameStatsMessage. |
-| `rightTeamRows` | list | no | List`1 field of PostGameStatsMessage. |
-| `waveDatas` | list | no | List`1 field of PostGameStatsMessage. |
+| `leftTeamRows` | list | no | List of PostGameStatsRowProperties field of PostGameStatsMessage. |
+| `rightTeamRows` | list | no | List of PostGameStatsRowProperties field of PostGameStatsMessage. |
+| `waveDatas` | list | no | List of PostGameWaveData field of PostGameStatsMessage. |
 | `buildData` | object | no | PostGameBuildData field of PostGameStatsMessage. |
 | `graphData` | object | no | PostGameGraphsProperties field of PostGameStatsMessage. |
-| `suspiciousPlayerNames` | list | no | List`1 field of PostGameStatsMessage. |
+| `suspiciousPlayerNames` | list | no | List of String field of PostGameStatsMessage. |
 | `fairPlayToxicityInfo` | object | no | FairPlayToxicityInfo field of PostGameStatsMessage. |
-| `starsEarned` | list | no | List`1 field of PostGameStatsMessage. |
+| `starsEarned` | list | no | List of Int32 field of PostGameStatsMessage. |
 | `missionId` | string | yes | String field of PostGameStatsMessage. |
 | `missionHardMode` | bool | yes | Boolean field of PostGameStatsMessage. |
 | `missionStarNumber` | integer | yes | Int32 field of PostGameStatsMessage. |
-| `achievementsEarned` | list | no | List`1 field of PostGameStatsMessage. |
-| `goalsEarned` | list | no | List`1 field of PostGameStatsMessage. |
-| `itemsEarned` | list | no | List`1 field of PostGameStatsMessage. |
+| `achievementsEarned` | list | no | List of String field of PostGameStatsMessage. |
+| `goalsEarned` | list | no | List of Int32 field of PostGameStatsMessage. |
+| `itemsEarned` | list | no | List of String field of PostGameStatsMessage. |
 | `usedDoubleDown` | bool | yes | Boolean field of PostGameStatsMessage. |
 | `peGained` | integer | yes | Int32 field of PostGameStatsMessage. |
 
@@ -1430,7 +1680,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `messages` | list | no | List`1 field of RefreshChatRoomHistoryMessage. |
+| `messages` | list | no | List of DiscordChatMessage field of RefreshChatRoomHistoryMessage. |
 
 ## net.in.RefreshChatRoomSubscribersMessage
 
@@ -1441,10 +1691,10 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `channelName` | string | yes | String field of RefreshChatRoomSubscribersMessage. |
-| `subscribers` | list | no | IList`1 field of RefreshChatRoomSubscribersMessage. |
-| `subscribersDisplayNames` | list | no | IList`1 field of RefreshChatRoomSubscribersMessage. |
-| `avatars` | list | no | IList`1 field of RefreshChatRoomSubscribersMessage. |
-| `ingame` | list | no | IList`1 field of RefreshChatRoomSubscribersMessage. |
+| `subscribers` | list | no | IList of String field of RefreshChatRoomSubscribersMessage. |
+| `subscribersDisplayNames` | list | no | IList of String field of RefreshChatRoomSubscribersMessage. |
+| `avatars` | list | no | IList of String field of RefreshChatRoomSubscribersMessage. |
+| `ingame` | list | no | IList of Boolean field of RefreshChatRoomSubscribersMessage. |
 | `isCachedResult` | bool | yes | Boolean field of RefreshChatRoomSubscribersMessage. |
 
 ## net.in.RefreshClassicModeEnabledMessage
@@ -1466,7 +1716,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `rooms` | list | no | List`1 field of RefreshCustomGameRoomsMessage. |
+| `rooms` | list | no | List of CustomGameRoomProperties field of RefreshCustomGameRoomsMessage. |
 
 ## net.in.RefreshCustomGameSettingsMessage
 
@@ -1512,7 +1762,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `StacksTable` | list | no | Dictionary`2 field of RefreshDeployStacksMessage. |
+| `StacksTable` | list | no | Dictionary of String and Int32 field of RefreshDeployStacksMessage. |
 
 ## net.in.RefreshExtraGoldCountersMessage
 
@@ -1628,14 +1878,14 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `mythiumReceived` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
-| `mythiumSent` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
-| `mercenariesReceived` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
+| `mythiumReceived` | list | no | List of Int32 field of RefreshMercenariesReceivedMessage. |
+| `mythiumSent` | list | no | List of Int32 field of RefreshMercenariesReceivedMessage. |
+| `mercenariesReceived` | list | no | List of List of UInt16 field of RefreshMercenariesReceivedMessage. |
 | `hideNotifications` | bool | yes | Boolean field of RefreshMercenariesReceivedMessage. |
-| `kingUpgrades` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
-| `opponentKingUpgrades` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
-| `opponentKingUpgradesValue` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
-| `opponentExtraIcons` | list | no | List`1 field of RefreshMercenariesReceivedMessage. |
+| `kingUpgrades` | list | no | List of List of UInt16 field of RefreshMercenariesReceivedMessage. |
+| `opponentKingUpgrades` | list | no | List of List of UInt16 field of RefreshMercenariesReceivedMessage. |
+| `opponentKingUpgradesValue` | list | no | List of Int32 field of RefreshMercenariesReceivedMessage. |
+| `opponentExtraIcons` | list | no | List of List of String field of RefreshMercenariesReceivedMessage. |
 
 ## net.in.RefreshMonumentsMessage
 
@@ -1646,7 +1896,7 @@ Before and after the game acts (`pre=True` for before); cancellable; cosmetic (l
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `player` | integer | yes | UInt16 field of RefreshMonumentsMessage. |
-| `monuments` | list | no | List`1 field of RefreshMonumentsMessage. |
+| `monuments` | list | no | List of MonumentInfo field of RefreshMonumentsMessage. |
 
 ## net.in.RefreshObjectivesMessage
 
@@ -1656,7 +1906,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `objectives` | list | no | List`1 field of RefreshObjectivesMessage. |
+| `objectives` | list | no | List of CampaignObjectiveProperties field of RefreshObjectivesMessage. |
 
 ## net.in.RefreshPartyMembersMessage
 
@@ -1714,7 +1964,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `player` | integer | yes | UInt16 field of RefreshPlayerOpeningsMessage. |
-| `unitTypes` | list | no | List`1 field of RefreshPlayerOpeningsMessage. |
+| `unitTypes` | list | no | List of String field of RefreshPlayerOpeningsMessage. |
 
 ## net.in.RefreshPlayerRerollsMessage
 
@@ -1736,7 +1986,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `stackrankProperties` | list | no | List`1 field of RefreshPlayerStackrankMessage. |
+| `stackrankProperties` | list | no | List of PlayerStackrankProperties field of RefreshPlayerStackrankMessage. |
 
 ## net.in.RefreshSpectatorWinProbabilitiesMessage
 
@@ -1782,7 +2032,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 |---|---|---|---|
 | `callbackNumber` | integer | yes | Int32 field of RequestBackendDataResultMessage. |
 | `requestType` | enum | yes | BackendRequestType field of RequestBackendDataResultMessage. One of: FullPlayerProfile, MiniPlayerProfile. |
-| `rawResults` | list | no | List`1 field of RequestBackendDataResultMessage. |
+| `rawResults` | list | no | List of String field of RequestBackendDataResultMessage. |
 
 ## net.in.RequestCustomGameListingMessage
 
@@ -1819,7 +2069,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `errorDebugMessage` | string | yes | String field of RequestGuildUpdateResultMessage. |
 | `customReturnValue1` | string | yes | String field of RequestGuildUpdateResultMessage. |
 | `customReturnValue2` | string | yes | String field of RequestGuildUpdateResultMessage. |
-| `cards` | list | no | List`1 field of RequestGuildUpdateResultMessage. |
+| `cards` | list | no | List of String field of RequestGuildUpdateResultMessage. |
 
 ## net.in.RequestLinkedAccountsResultMessage
 
@@ -1925,7 +2175,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 |---|---|---|---|
 | `success` | bool | yes | Boolean field of RerollQuestResultMessage. |
 | `remainingRerolls` | integer | yes | Int32 field of RerollQuestResultMessage. |
-| `quests` | list | no | List`1 field of RerollQuestResultMessage. |
+| `quests` | list | no | List of QuestId field of RerollQuestResultMessage. |
 
 ## net.in.SavedTowerBuildMessage
 
@@ -2057,7 +2307,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `matchModifiers` | list | no | List`1 field of SetMatchModifiersMessage. |
+| `matchModifiers` | list | no | List of MatchModifier field of SetMatchModifiersMessage. |
 
 ## net.in.SetMinimapImageMessage
 
@@ -2121,8 +2371,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `researchTypes` | list | no | List`1 field of SetResearchLevelsMessage. |
-| `levels` | list | no | List`1 field of SetResearchLevelsMessage. |
+| `researchTypes` | list | no | List of String field of SetResearchLevelsMessage. |
+| `levels` | list | no | List of Int32 field of SetResearchLevelsMessage. |
 
 ## net.in.SetSpectatorHudMessage
 
@@ -2223,7 +2473,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `mastermindPlaystyleStatuses` | list | no | List`1 field of ShowMastermindVariantWindowMessage. |
+| `mastermindPlaystyleStatuses` | list | no | List of MastermindPlaystyleStatus field of ShowMastermindVariantWindowMessage. |
 | `classicSpecialModeIndex` | integer | yes | Int32 field of ShowMastermindVariantWindowMessage. |
 
 ## net.in.ShowModeVotingMenuMessage
@@ -2244,7 +2494,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `powerupTypes` | list | no | List`1 field of ShowPowerupsWindowMessage. |
+| `powerupTypes` | list | no | List of String field of ShowPowerupsWindowMessage. |
 | `forced` | bool | yes | Boolean field of ShowPowerupsWindowMessage. |
 
 ## net.in.ShowRerollWindowMessage
@@ -2255,8 +2505,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `unitTypes` | list | no | List`1 field of ShowRerollWindowMessage. |
-| `guaranteedUnitTypes` | list | no | List`1 field of ShowRerollWindowMessage. |
+| `unitTypes` | list | no | List of String field of ShowRerollWindowMessage. |
+| `guaranteedUnitTypes` | list | no | List of String field of ShowRerollWindowMessage. |
 | `mulligansRemaining` | integer | yes | Int32 field of ShowRerollWindowMessage. |
 | `enableAutopick` | bool | yes | Boolean field of ShowRerollWindowMessage. |
 | `isAristocrat` | bool | yes | Boolean field of ShowRerollWindowMessage. |
@@ -2281,7 +2531,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `versusInfos` | list | no | List`1 field of ShowVersusOverlayMessage. |
+| `versusInfos` | list | no | List of PlayerVersusInfo field of ShowVersusOverlayMessage. |
 
 ## net.in.SpecialCouponResultMessage
 
@@ -2303,8 +2553,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `keyframes` | object | no | BlockingQueue`1 field of SpecialEffectBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of SpecialEffectBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of SpecialEffectMessage field of SpecialEffectBatchMessage. |
+| `keyframesList` | list | no | IList of SpecialEffectMessage field of SpecialEffectBatchMessage. |
 
 ## net.in.SyncGuildEmblemMessage
 
@@ -2342,7 +2592,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | `controller` | string | yes | String field of SyncPlayerControllerMessage. |
 | `name` | string | yes | String field of SyncPlayerControllerMessage. |
 | `muted` | bool | yes | Boolean field of SyncPlayerControllerMessage. |
-| `customizationIds` | list | no | List`1 field of SyncPlayerControllerMessage. Cosmetic. |
+| `customizationIds` | list | no | List of UInt16 field of SyncPlayerControllerMessage. Cosmetic. |
 
 ## net.in.SyncQueueStateMessage
 
@@ -2379,9 +2629,9 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `unit` | integer | yes | Int16 field of SyncUnitGarrisonMessage. |
-| `supplierTypes` | list | no | IList`1 field of SyncUnitGarrisonMessage. |
-| `supplierCounts` | list | no | IList`1 field of SyncUnitGarrisonMessage. |
-| `supplierProgresses` | list | no | IList`1 field of SyncUnitGarrisonMessage. |
+| `supplierTypes` | list | no | IList of String field of SyncUnitGarrisonMessage. |
+| `supplierCounts` | list | no | IList of Int32 field of SyncUnitGarrisonMessage. |
+| `supplierProgresses` | list | no | IList of Single field of SyncUnitGarrisonMessage. |
 
 ## net.in.TitleDataChangedMessage
 
@@ -2417,8 +2667,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `keyframes` | object | no | BlockingQueue`1 field of UnitKeyframesBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of UnitKeyframesBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of UnitKeyframeMessage field of UnitKeyframesBatchMessage. |
+| `keyframesList` | list | no | IList of UnitKeyframeMessage field of UnitKeyframesBatchMessage. |
 | `batchNumber` | integer | yes | Int32 field of UnitKeyframesBatchMessage. |
 
 ## net.in.UnitKilledEventMessage
@@ -2443,8 +2693,8 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `keyframes` | object | no | BlockingQueue`1 field of UnitSpecialEffectBatchMessage. |
-| `keyframesList` | list | no | IList`1 field of UnitSpecialEffectBatchMessage. |
+| `keyframes` | object | no | BlockingQueue of UnitSpecialEffectMessage field of UnitSpecialEffectBatchMessage. |
+| `keyframesList` | list | no | IList of UnitSpecialEffectMessage field of UnitSpecialEffectBatchMessage. |
 
 ## net.in.UpdateAutopauseTimerMessage
 
@@ -2454,7 +2704,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `disconnectedPlayers` | list | no | List`1 field of UpdateAutopauseTimerMessage. |
+| `disconnectedPlayers` | list | no | List of UInt16 field of UpdateAutopauseTimerMessage. |
 | `secondsRemaining` | integer | yes | Int32 field of UpdateAutopauseTimerMessage. |
 | `canSkip` | bool | yes | Boolean field of UpdateAutopauseTimerMessage. |
 
@@ -2523,7 +2773,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `readyPlayers` | list | no | List`1 field of UpdateModeVotingPlayersMessage. |
+| `readyPlayers` | list | no | List of UInt16 field of UpdateModeVotingPlayersMessage. |
 
 ## net.in.UpdatePlayerAfkStatusTimelineMessage
 
@@ -2767,7 +3017,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 |---|---|---|---|
 | `tick` | integer | yes | Int64 field of UpdatePlayerPartyMembersTimelineMessage. |
 | `player` | integer | yes | UInt16 field of UpdatePlayerPartyMembersTimelineMessage. |
-| `value` | list | no | List`1 field of UpdatePlayerPartyMembersTimelineMessage. |
+| `value` | list | no | List of String field of UpdatePlayerPartyMembersTimelineMessage. |
 | `messageNumber` | integer | yes | Int32 field of UpdatePlayerPartyMembersTimelineMessage. |
 
 ## net.in.UpdatePlayerPowerupChoicesTimelineMessage
@@ -2780,7 +3030,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 |---|---|---|---|
 | `tick` | integer | yes | Int64 field of UpdatePlayerPowerupChoicesTimelineMessage. |
 | `player` | integer | yes | UInt16 field of UpdatePlayerPowerupChoicesTimelineMessage. |
-| `value` | list | no | List`1 field of UpdatePlayerPowerupChoicesTimelineMessage. |
+| `value` | list | no | List of String field of UpdatePlayerPowerupChoicesTimelineMessage. |
 | `messageNumber` | integer | yes | Int32 field of UpdatePlayerPowerupChoicesTimelineMessage. |
 
 ## net.in.UpdatePlayerPowerupSelectedTimelineMessage
@@ -2806,7 +3056,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 |---|---|---|---|
 | `tick` | integer | yes | Int64 field of UpdatePlayerRollsTimelineMessage. |
 | `player` | integer | yes | UInt16 field of UpdatePlayerRollsTimelineMessage. |
-| `value` | list | no | List`1 field of UpdatePlayerRollsTimelineMessage. |
+| `value` | list | no | List of String field of UpdatePlayerRollsTimelineMessage. |
 | `messageNumber` | integer | yes | Int32 field of UpdatePlayerRollsTimelineMessage. |
 
 ## net.in.UpdatePlayerTotalEnemyTeamGoldFromYourLeaksMessage
@@ -2983,3 +3233,7 @@ Before and after the game acts (`pre=True` for before); cancellable.
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `wave` | integer | yes | Int32 field of UsedQueuedKingUpgradeMessage. |
+
+---
+
+[Previous: Game events](Events-Game-events) | [Next: Outgoing network messages](Events-Outgoing-network-messages)

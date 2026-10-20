@@ -1,11 +1,25 @@
-# proleak.world
+# World
+
+Module `proleak.world`.
 
 The game world as live objects: players, teams, units and areas. Read-only. Main thread only.
 
 Values are read once per frame and cached (and read again when a unit appears or dies within the
 frame), so loops over many units cost one read. A
-[Unit](API-world#unit) handle follows one unit: once that unit dies or a new unit takes its id, reading it
-raises [UnitGone](API-errors#unitgone).
+[Unit](API-World#unit) handle follows one unit: once that unit dies or a new unit takes its id, reading it
+raises [UnitGone](API-Errors#unitgone).
+
+**Contents**
+
+- [Area](#area)
+- [Unit](#unit)
+- [Player](#player)
+- [Team](#team-1)
+- [players](#players-1)
+- [player](#player-1)
+- [teams](#teams)
+- [unit](#unit-1)
+- [units](#units-2)
 
 ## Area
 
@@ -53,7 +67,7 @@ The unit type id, for example `peewee_unit_id`.
 
 ### info
 
-The [UnitInfo](API-data#unitinfo) of the unit's type.
+The [UnitInfo](API-Game-data#unitinfo) of the unit's type.
 
 ### name
 
@@ -85,7 +99,7 @@ The unit types this unit can upgrade into.
 
 ### owner
 
-The owning [Player](API-world#player), or None for units no player owns (wave units, kings).
+The owning [Player](API-World#player), or None for units no player owns (wave units, kings).
 
 ### hp
 
@@ -137,7 +151,7 @@ Extra abilities on the unit, such as the one a legion spell grants.
 
 ### spell
 
-The [SpellInfo](API-data#spellinfo) of the legion spell placed on this fighter, or None.
+The [SpellInfo](API-Game-data#spellinfo) of the legion spell placed on this fighter, or None.
 
 ### target
 
@@ -171,13 +185,13 @@ A player in the game. Members read this frame's values.
 
 Display name.
 
-### is_me
+### is_local
 
 True for the player this client controls.
 
 ### team
 
-The player's [Team](API-world#team).
+The player's [Team](API-World#team).
 
 ### teammates
 
@@ -229,15 +243,15 @@ True when marked away from keyboard.
 
 ### legion
 
-The [LegionInfo](API-data#legioninfo) of the chosen legion, or None.
+The [LegionInfo](API-Game-data#legioninfo) of the chosen legion, or None.
 
 ### mastermind
 
-The [MastermindInfo](API-data#mastermindinfo) of the playstyle, or None.
+The [MastermindInfo](API-Game-data#mastermindinfo) of the playstyle, or None.
 
 ### spell
 
-The [SpellInfo](API-data#spellinfo) of the chosen legion spell, or None.
+The [SpellInfo](API-Game-data#spellinfo) of the chosen legion spell, or None.
 
 ### rolls
 
@@ -249,7 +263,7 @@ The fighters this player can build (a Mastermind roll), as UnitInfo.
 
 ### lane
 
-The player's lane as an [Area](API-world#area).
+The player's lane as an [Area](API-World#area).
 
 ### units
 
@@ -321,7 +335,7 @@ The team's players.
 
 ### king
 
-The team's king as a [Unit](API-world#unit), or None.
+The team's king as a [Unit](API-World#unit), or None.
 
 ### leaked
 
@@ -330,14 +344,6 @@ leaked(wave=None)
 ```
 
 Sum of the players' leaked percent for a wave (the current one by default).
-
-## me
-
-```python
-me()
-```
-
-The [Player](API-world#player) this client controls, or None outside a game.
 
 ## players
 
@@ -350,10 +356,12 @@ Every playing player.
 ## player
 
 ```python
-player(slot)
+player(slot=_LOCAL)
 ```
 
-The [Player](API-world#player) in `slot`, or None.
+The [Player](API-World#player) in `slot`, or None.
+
+Without a slot, the player this client controls (None outside a game).
 
 ## teams
 
@@ -369,7 +377,7 @@ Every team.
 unit(unit_id)
 ```
 
-The [Unit](API-world#unit) with this id now, or None.
+The [Unit](API-World#unit) with this id now, or None.
 
 ## units
 
@@ -379,6 +387,10 @@ units(kind=None, type=None, name=None, legion=None, tier=None, role=None, spell=
 
 Every unit matching the filters.
 
-`owner` takes a [Player](API-world#player) or a slot; `wave=True` keeps this wave's units (as `kind="wave"`);
+`owner` takes a [Player](API-World#player) or a slot; `wave=True` keeps this wave's units (as `kind="wave"`);
 `near=(x, z, radius)`; `where` any predicate. Name-like filters ignore case and take the
 display name or the id.
+
+---
+
+[Previous: User interface](API-User-interface) | [Next: Events](Events)

@@ -1,9 +1,9 @@
-# World and game data
+# Players, units and game data
 
 `proleak.world` reads the match as it stands: players, teams, units, the wave and the phase.
 `proleak.data` reads the game's own data tables: unit types, legions, waves, mercenaries,
 legion spells, Mastermind playstyles and king upgrades. Both are read-only and work on every
-server kind. A plugin changes the game only through [`actions`](Writing-plugins#actions),
+server kind. A plugin changes the game only through [`actions`](Chat-camera-input-and-more#actions),
 as a player can.
 
 ```python
@@ -11,17 +11,27 @@ from proleak import log, on, world
 
 @on("wave.ended")
 def report(ev):
-    me = world.me()
-    log.info(f"wave {ev.wave} done: {len(me.fighters())} fighters, king at {me.team.king.hp:.0f}")
+    you = world.player()
+    log.info(f"wave {ev.wave} done: {len(you.fighters())} fighters, king at {you.team.king.hp:.0f}")
 ```
+
+**Contents**
+
+- [Reading the world](#reading-the-world)
+- [Players and teams](#players-and-teams)
+- [Units](#units)
+- [Filters](#filters)
+- [Game data](#game-data)
+- [Events with objects](#events-with-objects)
+- [Examples](#examples)
 
 ## Reading the world
 
 | Call | Returns |
 |---|---|
-| `world.me()` | the [`Player`](#players-and-teams) this client controls, or None outside a game |
-| `world.players()` | every playing player (spectators left out) |
+| `world.player()` | the [`Player`](#players-and-teams) this client controls, or None outside a game |
 | `world.player(slot)` | the player in `slot` (1 to 8), or None |
+| `world.players()` | every playing player (spectators left out) |
 | `world.teams()` | every [`Team`](#players-and-teams) |
 | `world.units(**filters)` | every [`Unit`](#units) matching the [filters](#filters) |
 | `world.unit(unit_id)` | the unit with this id now, or None |
@@ -42,7 +52,7 @@ The functions are main-thread only, like the other game APIs.
 
 | Member | Meaning |
 |---|---|
-| `slot`, `name`, `is_me` | slot number, display name, True for `world.me()` |
+| `slot`, `name`, `is_local` | slot number, display name, True for the player this client controls |
 | `team`, `teammates` | the player's `Team`, the other players of that team |
 | `attacking`, `defending` | the player this one sends mercenaries to, the player sending to this one |
 | `gold`, `mythium`, `income`, `workers`, `food`, `food_cap`, `value` | economy now |
@@ -80,7 +90,8 @@ that leak count too while the wave's bounty leaves them out, so it can pass 100.
 | `name`, `legion`, `tier`, `role`, `attack_type`, `armor_type`, `evolves_to` | read from `info` |
 | `owner` | the owning `Player`, or None |
 | `hp`, `max_hp`, `mana`, `max_mana`, `x`, `z`, `alive` | state now |
-| `upgrades`, `researches` | lists of ids |
+| `upgrades` | the unit's upgrade ids |
+| `researches` | the game's ids (research ids) of the upgrades that apply to the unit, such as the king upgrades |
 | `buffs` | `{buff_type: stacks}` |
 | `abilities` | abilities added to the unit, legion spells among them |
 | `spell` | the `SpellInfo` of the legion spell placed on this fighter, or None |
@@ -202,9 +213,9 @@ placed fighter it fought for.
 Your Element fighters, and your Peewees:
 
 ```python
-me = world.me()
-element = me.fighters(legion="Element")
-peewees = me.fighters(name="Peewee")
+you = world.player()
+element = you.fighters(legion="Element")
+peewees = you.fighters(name="Peewee")
 ```
 
 The fighter carrying your legion spell:
@@ -212,7 +223,7 @@ The fighter carrying your legion spell:
 ```python
 @on("spell.placed")
 def mark(ev):
-    if ev.player.is_me:
+    if ev.player.is_local:
         ui.nameplate(ev.unit, ev.spell.name, color="#ffd700")
 ```
 
@@ -221,14 +232,14 @@ A warning when your team leaks:
 ```python
 @on("team.leaked")
 def leak(ev):
-    if ev.team == world.me().team:
+    if ev.team == world.player().team:
         ui.toast(f"Leaked {ev.percent:.0f}% on wave {ev.wave}", header="Leak")
 ```
 
 Wounded fighters in the current fight:
 
 ```python
-hurt = world.units(kind="wave_fighter", owner=world.me(),
+hurt = world.units(kind="wave_fighter", owner=world.player(),
                    where=lambda u: u.hp < u.max_hp / 2)
 ```
 
@@ -238,3 +249,7 @@ The next waves and their units:
 for w in data.waves()[world.wave:world.wave + 3]:
     log.info(f"{w.number}: {w.name}, {w.count} x {w.unit.name}")
 ```
+
+---
+
+[Previous: User interface](User-interface) | [Next: Purchases, signals and pings](Purchases-signals-and-pings)

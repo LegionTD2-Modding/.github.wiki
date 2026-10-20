@@ -1,9 +1,56 @@
-# proleak.ui
+# User interface
+
+Module `proleak.ui`.
 
 Game UI without HTML: menu entries, pages built from widgets, popups and toasts.
 
 Pages are drawn by the game's own React and components. Everything a plugin creates is
 removed when it unloads.
+
+<details>
+<summary>Contents (39 sections)</summary>
+
+- [State](#state)
+- [SettingBinding](#settingbinding)
+- [state](#state-1)
+- [setting](#setting)
+- [text](#text)
+- [heading](#heading)
+- [button](#button)
+- [toggle](#toggle)
+- [slider](#slider)
+- [choice](#choice)
+- [multi](#multi)
+- [key](#key)
+- [color](#color)
+- [input](#input)
+- [image](#image)
+- [row](#row)
+- [column](#column)
+- [group](#group)
+- [table](#table)
+- [entry](#entry)
+- [settings_form](#settings_form)
+- [tab](#tab)
+- [page](#page)
+- [open](#open)
+- [refresh](#refresh)
+- [close](#close)
+- [MenuItem](#menuitem)
+- [UnitMenuItem](#unitmenuitem)
+- [popup](#popup)
+- [toast](#toast)
+- [Panel](#panel)
+- [panel](#panel-1)
+- [on_js](#on_js)
+- [ScriptHandle](#scripthandle)
+- [script](#script)
+- [Nameplate](#nameplate)
+- [nameplate](#nameplate-1)
+- [nameplates](#nameplates)
+- [world_text](#world_text)
+
+</details>
 
 ## State
 
@@ -27,7 +74,7 @@ Binds a widget to one of the plugin's settings (saved, validated against plugin.
 state(value)
 ```
 
-A [State](API-ui#state) holding `value`.
+A [State](API-User-interface#state) holding `value`.
 
 ## setting
 
@@ -70,7 +117,7 @@ an action that removes something).
 toggle(label, bind=None, on_change=None)
 ```
 
-A checkbox. `bind` is a [state](API-ui#state) or [setting](API-ui#setting).
+A checkbox. `bind` is a [state](API-User-interface#state) or [setting](API-User-interface#setting).
 
 ## slider
 
@@ -172,7 +219,7 @@ entry(title, *lines, buttons=(), badge=None, tone='neutral', author=None, versio
 One entry of a list: a framed box with a heading, lines of text and small buttons.
 
 `buttons` is a list of `(label, on_click)` pairs, or `(label, on_click, button_tone)` with
-`primary` or `quiet` as for [button](API-ui#button). Empty lines are left out. `badge`
+`primary` or `quiet` as for [button](API-User-interface#button). Empty lines are left out. `badge`
 is a short status shown small beside the title, coloured by `tone`: `neutral`, `good`
 (green), `bad` (red) or `busy` (amber). `author` and `version` close the entry as
 "By author (vversion)".
@@ -200,7 +247,7 @@ One tab of a page's `tabs` (the builder's `p.tabs(...)`).
 page(name, title=None)
 ```
 
-Decorator: `fn(p)` builds the page `name`. Open it with [open](API-ui#open) or a menu item.
+Decorator: `fn(p)` builds the page `name`. Open it with [open](API-User-interface#open) or a menu item.
 
 ## open
 
@@ -308,7 +355,7 @@ Remove the panel now.
 panel(name, html, css='', anchor='top-right')
 ```
 
-Raw HTML in a corner of the screen. Elements with `data-proleak-evt` call [on_js](API-ui#on_js) handlers.
+Raw HTML in a corner of the screen. Elements with `data-proleak-evt` call [on_js](API-User-interface#on_js) handlers.
 
 ## on_js
 
@@ -410,4 +457,8 @@ The calling plugin's labels the game still shows, or only the one on `unit`.
 world_text(x, z, text, color=None, size=1.0)
 ```
 
-A text label at map point `(x, z)`. Returns a [Nameplate](API-ui#nameplate).
+A text label at map point `(x, z)`. Returns a [Nameplate](API-User-interface#nameplate).
+
+---
+
+[Previous: Timers](API-Timers) | [Next: World](API-World)

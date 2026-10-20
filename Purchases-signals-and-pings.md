@@ -1,9 +1,9 @@
 # Purchases, signals and pings
 
-These events cover what the player asks the server for (mercenaries, workers, king upgrades and
-other researches, the mercenary send mode), what the game refuses before asking, and the
+These events cover what the player asks the server for (mercenaries, workers, king upgrades,
+Upgrade Supply, the mercenary send mode), what the game refuses before asking, and the
 signals, pings and emotes players send each other. Fields that name a player or a unit arrive
-as [world](World-and-game-data) objects, and `ev.info` gives the data record of a unit type.
+as [world](Players-units-and-game-data) objects, and `ev.info` gives the data record of a unit type.
 
 ```python
 from proleak import log, on, ui
@@ -19,6 +19,14 @@ def short(ev):
         ui.toast(f"Not enough mythium for {ev.type}", header="Shop")
 ```
 
+**Contents**
+
+- [Requests this player sends](#requests-this-player-sends)
+- [What the game refused](#what-the-game-refused)
+- [What arrives from the server](#what-arrives-from-the-server)
+- [Signals](#signals)
+- [Pings](#pings)
+
 ## Requests this player sends
 
 The game checks a purchase the player clicks (gold, mythium, food, cooldown, stock) before it
@@ -30,7 +38,7 @@ the request leaves for the server, or `purchase.failed` when the game refused it
 | `mercenary.buying` | `player`, `type`, `builder`, `queued`, `from_queue` | A mercenary is hired, queued, or sent from the queue |
 | `worker.buying` | `player`, `type`, `builder`, `queued` | A worker is trained or queued |
 | `king.upgrading` | `player`, `upgrade`, `research`, `level`, `queued` | A king upgrade is bought or queued |
-| `research.buying` | `player`, `research`, `level` | Another research is bought (supply upgrade) |
+| `upgrade.buying` | `player`, `research`, `level` | Another upgrade is bought (Upgrade Supply) |
 | `roll.rerolling` | `player`, `research`, `level` | The player rerolls their fighter choices (Mastermind) |
 | `unit.selling` | `player`, `units` | Placed fighters are sold |
 | `unit.downgrading` | `player`, `units` | Placed fighters are taken back down their upgrade chain (Downgrade), for a refund of the last step; only in the build phase they were upgraded in, after which the button sells |
@@ -46,12 +54,16 @@ the request leaves for the server, or `purchase.failed` when the game refused it
 | `emote.sending` | `player`, `emote` | The player plays an emote |
 
 `queued` is True when the purchase goes into the queue, to be bought once it is affordable.
-`level` is the level the research reaches. `upgrade` is `attack`, `regen` or `spell`.
+`level` is the level the upgrade reaches. `upgrade` is `attack`, `regen` or `spell`.
+
+> [!NOTE]
+> The game's data calls every upgrade a *research*: the `research` field holds that id, such
+> as `king_attack_research_id` or `upgrade_supply_research_id`.
 
 Each of these has a pre and a post phase. A pre handler may cancel the request, which keeps it
 from reaching the server; that needs the `actions` capability, so it works in games against
 bots, custom games and local servers and raises `NotAllowedHere` in ranked games (see
-[Rules](Rules)). Watching them works everywhere.
+[Server rules](Server-rules)). Watching them works everywhere.
 
 ## What the game refused
 
@@ -61,9 +73,9 @@ sent. It has no pre phase.
 | Field | Meaning |
 |---|---|
 | `player` | This player |
-| `kind` | `fighter` (placing or upgrading), `mercenary`, `worker`, `king_upgrade` or `research` |
-| `type` | The unit type, or `""` for a research |
-| `research` | The research id, or `""` for a unit |
+| `kind` | `fighter` (placing or upgrading), `mercenary`, `worker`, `king_upgrade` or `upgrade` |
+| `type` | The unit type, or `""` for an upgrade |
+| `research` | The upgrade's id, or `""` for a unit |
 | `reason` | `gold`, `mythium`, `food`, `cooldown`, `out_of_stock`, `queue_full`, `max_level`, `already_researched`, `already_built`, `unit_type`, `hp`, `mana` or `invalid` |
 
 ## What arrives from the server
@@ -101,3 +113,7 @@ def plan(ev):
 
 `kind` is `regular`, `on_my_way`, `target`, `warning`, `question`, `help`, `regular_ground`,
 `checkmark`, `reached_king` or `leaked_them`; `x` and `z` are the map position.
+
+---
+
+[Previous: Players, units and game data](Players-units-and-game-data) | [Next: Chat, camera, input and more](Chat-camera-input-and-more)

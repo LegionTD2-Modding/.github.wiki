@@ -1,6 +1,17 @@
-# proleak.game
+# Game state
+
+Module `proleak.game`.
 
 Read-only view of the game: players and units. Main thread only.
+
+**Contents**
+
+- [local_player](#local_player)
+- [unit](#unit)
+- [units](#units)
+- [version](#version)
+- [built_for](#built_for)
+- [available](#available)
 
 ## local_player
 
@@ -27,7 +38,7 @@ placed fighter and `placed` is the placed fighter for a wave fighter; both are -
 units()
 ```
 
-Every unit on the map, as [unit](API-game#unit) dicts.
+Every unit on the map, as [unit](API-Game-state#unit) dicts.
 
 ## version
 
@@ -55,3 +66,7 @@ True when an event, an action (`actions.hire`) or a ProLeak feature (`world`) ru
 
 Otherwise the reason, as a string: what it depends on changed in the game, or is missing.
 The player can run a changed one anyway from Mods > Advanced > Game version.
+
+---
+
+[Previous: Errors](API-Errors) | [Next: Mouse and keyboard](API-Mouse-and-keyboard)

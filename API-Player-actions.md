@@ -1,6 +1,15 @@
-# proleak.actions
+# Player actions
+
+Module `proleak.actions`.
 
 Act as the player. Needs the `actions` capability (casual and local servers).
+
+**Contents**
+
+- [build](#build)
+- [train](#train)
+- [hire](#hire)
+- [upgrade](#upgrade)
 
 ## build
 
@@ -26,10 +35,14 @@ hire(unit, unit_type)
 
 Hire mercenary `unit_type` from `unit` (your king or barracks).
 
-## research
+## upgrade
 
 ```python
-research(research_type, level)
+upgrade(upgrade_id, level)
 ```
 
-Learn a research (king upgrades are researches).
+Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches).
+
+---
+
+[Previous: API](API) | [Next: Raw game access](API-Raw-game-access)

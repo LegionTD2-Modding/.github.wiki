@@ -1,8 +1,148 @@
-# Outgoing network events
+# Outgoing network messages
 
 One event per message the client sends; names follow the game's message classes.
 
 Generated from [catalog/events.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/catalog/events.json) by [tools/gen_events_doc.py](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/gen_events_doc.py).
+
+<details>
+<summary>Contents (134 sections)</summary>
+
+- [net.out.AbilityCommandMessage](#netoutabilitycommandmessage)
+- [net.out.AcceptInviteToGuildMessage](#netoutacceptinvitetoguildmessage)
+- [net.out.AcceptPartyInviteMessage](#netoutacceptpartyinvitemessage)
+- [net.out.AckServerTimeMessage](#netoutackservertimemessage)
+- [net.out.AuthenticateAsGameServerMessage](#netoutauthenticateasgameservermessage)
+- [net.out.AuthenticateSessionTicketMessage](#netoutauthenticatesessionticketmessage)
+- [net.out.AvailableForQuickMatchMessage](#netoutavailableforquickmatchmessage)
+- [net.out.BrowseGuildsSearchByAbbreviationMessage](#netoutbrowseguildssearchbyabbreviationmessage)
+- [net.out.BuildMessage](#netoutbuildmessage)
+- [net.out.CancelMatchmakingRequestMessage](#netoutcancelmatchmakingrequestmessage)
+- [net.out.CancelTrainMessage](#netoutcanceltrainmessage)
+- [net.out.CastInboxVoteMessage](#netoutcastinboxvotemessage)
+- [net.out.ChatRoomCommandMessage](#netoutchatroomcommandmessage)
+- [net.out.ChooseExtraGoldVariantMessage](#netoutchooseextragoldvariantmessage)
+- [net.out.ChooseInitialExperienceLevelMessage](#netoutchooseinitialexperiencelevelmessage)
+- [net.out.ChooseMastermindVariantMessage](#netoutchoosemastermindvariantmessage)
+- [net.out.ChooseMissionMessage](#netoutchoosemissionmessage)
+- [net.out.ChoosePowerupMessage](#netoutchoosepowerupmessage)
+- [net.out.ClaimQuestMessage](#netoutclaimquestmessage)
+- [net.out.ClientConnectedToLoginMessage](#netoutclientconnectedtologinmessage)
+- [net.out.ClientLoginHandshakeMessage](#netoutclientloginhandshakemessage)
+- [net.out.ClientTimeSyncedGameLoadMessage](#netoutclienttimesyncedgameloadmessage)
+- [net.out.ClientToServerKeepAliveMessage](#netoutclienttoserverkeepalivemessage)
+- [net.out.CollectMasteryRewardMessage](#netoutcollectmasteryrewardmessage)
+- [net.out.CollectPiggybankMessage](#netoutcollectpiggybankmessage)
+- [net.out.ConsumeItemMessage](#netoutconsumeitemmessage)
+- [net.out.ConvertItemToEssenceMessage](#netoutconvertitemtoessencemessage)
+- [net.out.DoneLoadingGameMessage](#netoutdoneloadinggamemessage)
+- [net.out.EquipItemViaPassMessage](#netoutequipitemviapassmessage)
+- [net.out.FinishedLoadingScreenMessage](#netoutfinishedloadingscreenmessage)
+- [net.out.ForceRefreshAnotherPlayerInbox](#netoutforcerefreshanotherplayerinbox)
+- [net.out.ForwardedCreatePartyMessage](#netoutforwardedcreatepartymessage)
+- [net.out.ForwardedEnteredOrLeftMatchmakingV2Message](#netoutforwardedenteredorleftmatchmakingv2message)
+- [net.out.ForwardedJoinPartyMessage](#netoutforwardedjoinpartymessage)
+- [net.out.ForwardedLeavePartyMessage](#netoutforwardedleavepartymessage)
+- [net.out.GameServerWelcomeMessage](#netoutgameserverwelcomemessage)
+- [net.out.GiftAFriendMessage](#netoutgiftafriendmessage)
+- [net.out.GiftPEMessage](#netoutgiftpemessage)
+- [net.out.GuildClientActionMessage](#netoutguildclientactionmessage)
+- [net.out.HireMessage](#netouthiremessage)
+- [net.out.InQueueRequestMessage](#netoutinqueuerequestmessage)
+- [net.out.InitMessage](#netoutinitmessage)
+- [net.out.KickFromPartyMessage](#netoutkickfrompartymessage)
+- [net.out.LeavePartyMessage](#netoutleavepartymessage)
+- [net.out.LendMoneyMessage](#netoutlendmoneymessage)
+- [net.out.LoadSavedTowerBuildMessage](#netoutloadsavedtowerbuildmessage)
+- [net.out.LobbyReadyMessage](#netoutlobbyreadymessage)
+- [net.out.LogToServerMessage](#netoutlogtoservermessage)
+- [net.out.MatchFoundActionPropagationMessage](#netoutmatchfoundactionpropagationmessage)
+- [net.out.OkLetsDualBuildMessage](#netoutokletsdualbuildmessage)
+- [net.out.PartyMemberMatchFoundMessage](#netoutpartymembermatchfoundmessage)
+- [net.out.PowerSendMessage](#netoutpowersendmessage)
+- [net.out.QueueActionMessage](#netoutqueueactionmessage)
+- [net.out.ReadyForQuickMatchMessage](#netoutreadyforquickmatchmessage)
+- [net.out.RefreshAreaOfInterestMessage](#netoutrefreshareaofinterestmessage)
+- [net.out.RefreshAutosendEnabledMessage](#netoutrefreshautosendenabledmessage)
+- [net.out.RefreshBuildCursorMessage](#netoutrefreshbuildcursormessage)
+- [net.out.RejectInviteToPartyMessage](#netoutrejectinvitetopartymessage)
+- [net.out.RequestAcceptPartyInviteMessage](#netoutrequestacceptpartyinvitemessage)
+- [net.out.RequestAutomaticItemUnlockMessage](#netoutrequestautomaticitemunlockmessage)
+- [net.out.RequestAvatarMessage](#netoutrequestavatarmessage)
+- [net.out.RequestBackendDataMessage](#netoutrequestbackenddatamessage)
+- [net.out.RequestChatRoomSubscribersMessage](#netoutrequestchatroomsubscribersmessage)
+- [net.out.RequestClassicInHouseGameServerMessage](#netoutrequestclassicinhousegameservermessage)
+- [net.out.RequestCustomGameRoomMessage](#netoutrequestcustomgameroommessage)
+- [net.out.RequestCustomGameServerMessage](#netoutrequestcustomgameservermessage)
+- [net.out.RequestDiscordChatHistory](#netoutrequestdiscordchathistory)
+- [net.out.RequestDisplayNameMessage](#netoutrequestdisplaynamemessage)
+- [net.out.RequestGameServerWelcomeMessage](#netoutrequestgameserverwelcomemessage)
+- [net.out.RequestGuildUpdateMessage](#netoutrequestguildupdatemessage)
+- [net.out.RequestLinkedAccountsMessage](#netoutrequestlinkedaccountsmessage)
+- [net.out.RequestLiveGamesMessage](#netoutrequestlivegamesmessage)
+- [net.out.RequestLoadingProgressesMessage](#netoutrequestloadingprogressesmessage)
+- [net.out.RequestLobbyCallbackMessage](#netoutrequestlobbycallbackmessage)
+- [net.out.RequestMapFileMessage](#netoutrequestmapfilemessage)
+- [net.out.RequestMatchmadeGameServerMessage](#netoutrequestmatchmadegameservermessage)
+- [net.out.RequestMatchmakingRadarUpdateMessage](#netoutrequestmatchmakingradarupdatemessage)
+- [net.out.RequestMatchmakingTweakMessage](#netoutrequestmatchmakingtweakmessage)
+- [net.out.RequestMatchmakingV2Message](#netoutrequestmatchmakingv2message)
+- [net.out.RequestOpeningsLeaderboardMessage](#netoutrequestopeningsleaderboardmessage)
+- [net.out.RequestOpeningsMatchHistoryMessage](#netoutrequestopeningsmatchhistorymessage)
+- [net.out.RequestPlayVsAIGameServerMessage](#netoutrequestplayvsaigameservermessage)
+- [net.out.RequestRefreshGameCoachTipMessage](#netoutrequestrefreshgamecoachtipmessage)
+- [net.out.RequestReportPlayerMessage](#netoutrequestreportplayermessage)
+- [net.out.RequestSteamIdMessage](#netoutrequeststeamidmessage)
+- [net.out.RequestSyncUnitMessage](#netoutrequestsyncunitmessage)
+- [net.out.RequestTaglineMessage](#netoutrequesttaglinemessage)
+- [net.out.RequestTwitchMessage](#netoutrequesttwitchmessage)
+- [net.out.RerollQuestMessage](#netoutrerollquestmessage)
+- [net.out.ResearchMessage](#netoutresearchmessage)
+- [net.out.SelectMessage](#netoutselectmessage)
+- [net.out.SelfMatchFoundActionMessage](#netoutselfmatchfoundactionmessage)
+- [net.out.SendBotCommandMessage](#netoutsendbotcommandmessage)
+- [net.out.SendChatRoomChatMessage](#netoutsendchatroomchatmessage)
+- [net.out.SendDiscordChatMessage](#netoutsenddiscordchatmessage)
+- [net.out.SendEmoteMessage](#netoutsendemotemessage)
+- [net.out.SendEnableDoubleDownMessage](#netoutsendenabledoubledownmessage)
+- [net.out.SendGameChatMessage](#netoutsendgamechatmessage)
+- [net.out.SendInviteToCustomGameRoomMessage](#netoutsendinvitetocustomgameroommessage)
+- [net.out.SendInviteToPartyMessage](#netoutsendinvitetopartymessage)
+- [net.out.SendLaneSkinMessage](#netoutsendlaneskinmessage)
+- [net.out.SendMapPingMessage](#netoutsendmappingmessage)
+- [net.out.SendModeVotingVoteMessage](#netoutsendmodevotingvotemessage)
+- [net.out.SendRefreshLoadingProgressMessage](#netoutsendrefreshloadingprogressmessage)
+- [net.out.SetAfkStatusMessage](#netoutsetafkstatusmessage)
+- [net.out.SetCustomGamePlayerSettingMessage](#netoutsetcustomgameplayersettingmessage)
+- [net.out.SetCustomGameSettingMessage](#netoutsetcustomgamesettingmessage)
+- [net.out.SetCustomGameSharedSettingMessage](#netoutsetcustomgamesharedsettingmessage)
+- [net.out.SkipTutorialMessage](#netoutskiptutorialmessage)
+- [net.out.StartCustomClassicGameMessage](#netoutstartcustomclassicgamemessage)
+- [net.out.StayAsTeamMessage](#netoutstayasteammessage)
+- [net.out.SubmitSpecialCouponMessage](#netoutsubmitspecialcouponmessage)
+- [net.out.TellPartyMyCampaignDlcOwnershipMessage](#netouttellpartymycampaigndlcownershipmessage)
+- [net.out.TrainMessage](#netouttrainmessage)
+- [net.out.TryCancelAutopauseMessage](#netouttrycancelautopausemessage)
+- [net.out.TryCloseSlotMessage](#netouttrycloseslotmessage)
+- [net.out.TryJoinChatRoomMessage](#netouttryjoinchatroommessage)
+- [net.out.TryJoinCustomGameRoomMessage](#netouttryjoincustomgameroommessage)
+- [net.out.TryLeaveCustomGameRoomMessage](#netouttryleavecustomgameroommessage)
+- [net.out.TryMoveSlotMessage](#netouttrymoveslotmessage)
+- [net.out.TryOpenSlotMessage](#netouttryopenslotmessage)
+- [net.out.TryPauseGameMessage](#netouttrypausegamemessage)
+- [net.out.TryQueueUpAsPartyMessage](#netouttryqueueupaspartymessage)
+- [net.out.TryRefreshCustomGameRoomsMessage](#netouttryrefreshcustomgameroomsmessage)
+- [net.out.TryRerollCardTraderMessage](#netouttryrerollcardtradermessage)
+- [net.out.TrySetBotSlotMessage](#netouttrysetbotslotmessage)
+- [net.out.UnequipItemViaPassMessage](#netoutunequipitemviapassmessage)
+- [net.out.UpdateLastActivityMessage](#netoutupdatelastactivitymessage)
+- [net.out.UpdateLoginQueuePositionMessage](#netoutupdateloginqueuepositionmessage)
+- [net.out.UpdateOwnedDLCMessage](#netoutupdateowneddlcmessage)
+- [net.out.UpgradeBatchMessage](#netoutupgradebatchmessage)
+- [net.out.ViewCameraBookmarkMessage](#netoutviewcamerabookmarkmessage)
+- [net.out.VoluntarilyQuitMessage](#netoutvoluntarilyquitmessage)
+- [net.out.WantsToDualBuildMessage](#netoutwantstodualbuildmessage)
+
+</details>
 
 ## net.out.AbilityCommandMessage
 
@@ -366,7 +506,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `leaderPlayFabId` | string | yes | String field of ForwardedCreatePartyMessage. |
-| `partyPlayFabIds` | list | no | List`1 field of ForwardedCreatePartyMessage. |
+| `partyPlayFabIds` | list | no | List of String field of ForwardedCreatePartyMessage. |
 
 ## net.out.ForwardedEnteredOrLeftMatchmakingV2Message
 
@@ -399,7 +539,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `leaverPlayFabId` | string | yes | String field of ForwardedLeavePartyMessage. |
-| `partyMembers` | list | no | List`1 field of ForwardedLeavePartyMessage. |
+| `partyMembers` | list | no | List of String field of ForwardedLeavePartyMessage. |
 | `flags` | enum | yes | PartyUpdateOptions field of ForwardedLeavePartyMessage. One of: None, DontSync, DontFormRemainderParty, DontFormSoloParty, VoluntaryLeave, AutoJoin. |
 
 ## net.out.GameServerWelcomeMessage
@@ -496,7 +636,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `requestedQueueType` | enum | yes | QueueType field of InQueueRequestMessage. One of: Normal, Casual, Practice, Custom, Sandbox, CasualNoob, Classic, ClassicNoob, ClassicSortaNoob, Arcade, BeginnerBots, VeryEasyBots, EasyBots, MediumBots, HardBots, InsaneBots, ExpertBots, MasterBots, SeniorMasterBots, GrandmasterBots, QuickMatch, Challenge, None, Pve. |
-| `partyMembers` | list | no | List`1 field of InQueueRequestMessage. |
+| `partyMembers` | list | no | List of String field of InQueueRequestMessage. |
 | `autoQueueIfClear` | bool | yes | Boolean field of InQueueRequestMessage. |
 
 ## net.out.InitMessage
@@ -719,7 +859,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `avatarImage` | string | yes | String field of RequestAvatarMessage. |
-| `friendsToUpdate` | list | no | List`1 field of RequestAvatarMessage. |
+| `friendsToUpdate` | list | no | List of String field of RequestAvatarMessage. |
 
 ## net.out.RequestBackendDataMessage
 
@@ -730,7 +870,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `callbackNumber` | integer | yes | Int32 field of RequestBackendDataMessage. |
-| `keys` | list | no | List`1 field of RequestBackendDataMessage. |
+| `keys` | list | no | List of String field of RequestBackendDataMessage. |
 | `requestType` | enum | yes | BackendRequestType field of RequestBackendDataMessage. One of: FullPlayerProfile, MiniPlayerProfile. |
 
 ## net.out.RequestChatRoomSubscribersMessage
@@ -742,7 +882,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `channelName` | string | yes | String field of RequestChatRoomSubscribersMessage. |
-| `playFabIds` | list | no | List`1 field of RequestChatRoomSubscribersMessage. |
+| `playFabIds` | list | no | List of String field of RequestChatRoomSubscribersMessage. |
 | `includeGrayNames` | bool | yes | Boolean field of RequestChatRoomSubscribersMessage. |
 
 ## net.out.RequestClassicInHouseGameServerMessage
@@ -753,7 +893,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `partyMemberPlayFabIds` | list | no | List`1 field of RequestClassicInHouseGameServerMessage. |
+| `partyMemberPlayFabIds` | list | no | List of String field of RequestClassicInHouseGameServerMessage. |
 | `queueType` | enum | yes | QueueType field of RequestClassicInHouseGameServerMessage. One of: Normal, Casual, Practice, Custom, Sandbox, CasualNoob, Classic, ClassicNoob, ClassicSortaNoob, Arcade, BeginnerBots, VeryEasyBots, EasyBots, MediumBots, HardBots, InsaneBots, ExpertBots, MasterBots, SeniorMasterBots, GrandmasterBots, QuickMatch, Challenge, None, Pve. |
 
 ## net.out.RequestCustomGameRoomMessage
@@ -822,7 +962,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | `targetDisplayName` | string | yes | String field of RequestGuildUpdateMessage. |
 | `debugSenderPlayFabId` | string | yes | String field of RequestGuildUpdateMessage. |
 | `silent` | bool | yes | Boolean field of RequestGuildUpdateMessage. |
-| `cards` | list | no | List`1 field of RequestGuildUpdateMessage. |
+| `cards` | list | no | List of String field of RequestGuildUpdateMessage. |
 
 ## net.out.RequestLinkedAccountsMessage
 
@@ -913,7 +1053,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `queueType` | enum | yes | QueueType field of RequestMatchmakingV2Message. One of: Normal, Casual, Practice, Custom, Sandbox, CasualNoob, Classic, ClassicNoob, ClassicSortaNoob, Arcade, BeginnerBots, VeryEasyBots, EasyBots, MediumBots, HardBots, InsaneBots, ExpertBots, MasterBots, SeniorMasterBots, GrandmasterBots, QuickMatch, Challenge, None, Pve. |
-| `partyMembers` | list | no | List`1 field of RequestMatchmakingV2Message. |
+| `partyMembers` | list | no | List of String field of RequestMatchmakingV2Message. |
 
 ## net.out.RequestOpeningsLeaderboardMessage
 
@@ -943,7 +1083,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `partyMemberPlayFabIds` | list | no | List`1 field of RequestPlayVsAIGameServerMessage. |
+| `partyMemberPlayFabIds` | list | no | List of String field of RequestPlayVsAIGameServerMessage. |
 | `queueType` | enum | yes | QueueType field of RequestPlayVsAIGameServerMessage. One of: Normal, Casual, Practice, Custom, Sandbox, CasualNoob, Classic, ClassicNoob, ClassicSortaNoob, Arcade, BeginnerBots, VeryEasyBots, EasyBots, MediumBots, HardBots, InsaneBots, ExpertBots, MasterBots, SeniorMasterBots, GrandmasterBots, QuickMatch, Challenge, None, Pve. |
 
 ## net.out.RequestRefreshGameCoachTipMessage
@@ -1000,7 +1140,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 | Field | Type | Editable | Notes |
 |---|---|---|---|
 | `tagline` | string | yes | String field of RequestTaglineMessage. |
-| `friendsToUpdate` | list | no | List`1 field of RequestTaglineMessage. |
+| `friendsToUpdate` | list | no | List of String field of RequestTaglineMessage. |
 
 ## net.out.RequestTwitchMessage
 
@@ -1279,7 +1419,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 
 | Field | Type | Editable | Notes |
 |---|---|---|---|
-| `campaignDlcsOwned` | list | no | List`1 field of TellPartyMyCampaignDlcOwnershipMessage. |
+| `campaignDlcsOwned` | list | no | List of String field of TellPartyMyCampaignDlcOwnershipMessage. |
 
 ## net.out.TrainMessage
 
@@ -1501,3 +1641,7 @@ Before and after the game acts (`pre=True` for before); cancelling needs `action
 |---|---|---|---|
 | `player` | integer | yes | UInt16 field of WantsToDualBuildMessage. |
 | `crossPartner` | integer | yes | UInt16 field of WantsToDualBuildMessage. |
+
+---
+
+[Previous: Incoming network messages](Events-Incoming-network-messages)

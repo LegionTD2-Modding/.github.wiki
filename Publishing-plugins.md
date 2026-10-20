@@ -5,6 +5,13 @@ the ProLeak registry, [registry/plugins.json](https://github.com/LegionTD2-Moddi
 latest GitHub release of each one. A plugin copied into `ProLeak/plugins/` by hand still
 loads; the Mods menu marks it "Not from the registry".
 
+**Contents**
+
+- [Preparing a release](#preparing-a-release)
+- [Getting listed](#getting-listed)
+- [Updates](#updates)
+- [Testing an install locally](#testing-an-install-locally)
+
 ## Preparing a release
 
 - Keep `plugin.yml` at the root of the repository. ProLeak reads it from the release tag to
@@ -74,3 +81,7 @@ latest release and the `plugin.yml` of that release. The download URLs inside `r
 may be `file://`. `release_key` names a PEM public key that ProLeak trusts for its own updates
 besides the built-in ones, so a locally signed ProLeak release can be installed. Outside dev
 mode these keys are ignored, with a warning in the log.
+
+---
+
+[Previous: Game updates](Game-updates) | [Next: Game logic](Game-logic)

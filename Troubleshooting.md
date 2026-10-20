@@ -1,5 +1,13 @@
 # Troubleshooting
 
+**Contents**
+
+- [Logs](#logs)
+- [ProLeak failed to start](#proleak-failed-to-start)
+- [Plugin states](#plugin-states)
+- [Installs and updates](#installs-and-updates)
+- [Another game version](#another-game-version)
+
 ## Logs
 
 | Where | What |
@@ -80,3 +88,7 @@ leaves out; if that changed, recording stays off and cannot be turned back on.
 ProLeak was not built for. `the game left 4 bytes of X unread` means a message's format changed;
 recordings that hold it do not play back. A ProLeak release built for the new game version
 fixes all of these.
+
+---
+
+[Previous: Server rules](Server-rules) | [Next: Replaying your games](Replaying-your-games)

@@ -1,10 +1,22 @@
-# proleak.sfx
+# Sounds
+
+Module `proleak.sfx`.
 
 Play sounds on this client only.
 
-UI sounds have names (see [names](API-sfx#names)): `"goodjob"`, `"round-start"`,
+UI sounds have names (see [names](API-Sounds#names)): `"goodjob"`, `"round-start"`,
 `"reached-king"`, `"click"`. Other game sounds are paths in the game's sound bank, such as
 `"Sounds/Music/Menu"`.
+
+**Contents**
+
+- [names](#names)
+- [play_ui](#play_ui)
+- [announce](#announce)
+- [play_global](#play_global)
+- [play_at](#play_at)
+- [play_from](#play_from)
+- [what](#what)
 
 ## names
 
@@ -52,7 +64,7 @@ A sound at map point `(x, z)`.
 play_from(path, unit)
 ```
 
-A sound coming from `unit` (an id or a [Unit](API-world#unit)), following it.
+A sound coming from `unit` (an id or a [Unit](API-World#unit)), following it.
 
 ## what
 
@@ -60,4 +72,8 @@ A sound coming from `unit` (an id or a [Unit](API-world#unit)), following it.
 what(unit)
 ```
 
-The line `unit` (an id or a [Unit](API-world#unit)) says when the player selects it.
+The line `unit` (an id or a [Unit](API-World#unit)) says when the player selects it.
+
+---
+
+[Previous: Plugin settings](API-Plugin-settings) | [Next: Background tasks](API-Background-tasks)

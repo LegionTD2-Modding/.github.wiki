@@ -8,6 +8,19 @@ it does not change plays as the official game.
 Modes run on the local server only, which needs `dev: true` in `proleak.yml` while it is being
 built.
 
+**Contents**
+
+- [A first mode](#a-first-mode)
+- [Client scope and server scope](#client-scope-and-server-scope)
+- [Lanes](#lanes)
+- [Systems](#systems)
+- [Policies](#policies)
+- [Server events](#server-events)
+- [The game](#the-game)
+- [Corridor gates](#corridor-gates)
+- [Determinism](#determinism)
+- [Budgets and faults](#budgets-and-faults)
+
 ## A first mode
 
 ```python
@@ -44,7 +57,7 @@ reason when the game cannot start.
 A mode plugin runs code in two places of the same game process:
 
 - **Client scope** is the rest of the plugin: `proleak.on`, `ui`, `camera`, `actions` and the
-  others, under the [rules](Rules) of a local server. It changes what this player sees and
+  others, under the [rules](Server-rules) of a local server. It changes what this player sees and
   sends.
 - **Server scope** is the code ProLeak calls for the mode: the `setup` given to `modes.mode`,
   the handlers given to `modes.on`, and the policies and timers they set. It changes the game
@@ -72,7 +85,8 @@ six fighters of its offer that the game's autopicker scores best (a Yolo or Chao
 its own draw) and shows the whole offer in its team's chat a few seconds later. It is paid its
 playstyle's gold and income. At the start of each build phase it places the
 fighters that suit the next wave best (their attack against the wave's armour, over the wave's
-attack against theirs) until its value reaches the wave's recommended value; it upgrades
+attack against theirs) until its value reaches 92.5% of the wave's recommended value (95% from
+wave 10) plus what its attacker can send; it upgrades
 instead when an upgrade is worth more per gold, and buys workers with what is left. Its fighters
 stand in a block a quarter of the lane back from the front, in staggered rows so each can touch
 six others, with some on the far left and far right to split the wave. It sends with Auto Income, and with Auto Power for the rest of the game once
@@ -209,3 +223,7 @@ Each handler, policy and timer has the plugin's handler budget (50 ms by default
 mode's server code shares 20 ms in each server tick. A mode that raises, runs past either
 budget, or loses its plugin (turned off or reloaded) stops: the game ends at once with the
 reason across the screen.
+
+---
+
+[Previous: Chat, camera, input and more](Chat-camera-input-and-more) | [Next: Game updates](Game-updates)

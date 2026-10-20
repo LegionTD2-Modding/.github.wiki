@@ -1,9 +1,20 @@
-# proleak.log
+# Logging
+
+Module `proleak.log`.
 
 Unified logging. `from proleak import log` then `log.info("...")`.
 
 Lines go to the BepInEx console, `ProLeak/logs/<plugin>.log`, the Mods menu log tab and
 the leak stream. `print` and the `logging` module end up in the same place.
+
+**Contents**
+
+- [debug](#debug)
+- [info](#info)
+- [warning](#warning)
+- [error](#error)
+- [Logger](#logger)
+- [route_stdio](#route_stdio)
 
 ## debug
 
@@ -76,3 +87,7 @@ route_stdio()
 ```
 
 Send print() and the logging module to ProLeak's log.
+
+---
+
+[Previous: Mouse and keyboard](API-Mouse-and-keyboard) | [Next: Game modes](API-Game-modes)

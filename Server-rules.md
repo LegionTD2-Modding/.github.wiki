@@ -1,8 +1,15 @@
-# Rules
+# Server rules
 
 What a plugin may do depends on the server the game is connected to. ProLeak decides the
 server kind and checks a capability at each call that needs one. A refused call raises
 `NotAllowedHere`.
+
+**Contents**
+
+- [Server kinds](#server-kinds)
+- [Capabilities](#capabilities)
+- [Cosmetics](#cosmetics)
+- [A policy boundary](#a-policy-boundary)
 
 ## Server kinds
 
@@ -24,7 +31,7 @@ disconnect. A queue type it does not know is `unknown`, and `unknown` has the ri
 
 | Capability | Allows | menu | ranked, unknown | casual | local |
 |---|---|---|---|---|---|
-| `observe` | Events, editing incoming messages and curated events, UI, nameplates, sounds, `game` reads | yes | yes | yes | yes |
+| `observe` | Events, editing incoming messages and game events, UI, nameplates, sounds, `game` reads | yes | yes | yes | yes |
 | `actions` | Editing or cancelling `net.out.*` and this player's [purchases, send mode, signals, pings and emotes](Purchases-signals-and-pings), `actions.*`, `chat.send(text)`, camera moves, `advanced.patch` | no | no | yes | yes |
 | `cosmetics.modify` | Editing cosmetic fields and messages | no | no | no | yes |
 | `raw.access` | `advanced.type` | no | no | no | yes |
@@ -46,3 +53,7 @@ ProLeak's API refuses what the rules refuse. Plugins share the game's process, s
 `ctypes` or a separate BepInEx plugin can still reach the game's memory. Plugin modules cannot
 import `clr` or `Python.Runtime` directly, and the approved plugin list refuses plugins that
 work around the rules.
+
+---
+
+[Previous: Settings](Settings) | [Next: Troubleshooting](Troubleshooting)
