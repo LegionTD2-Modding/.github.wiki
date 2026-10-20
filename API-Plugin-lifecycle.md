@@ -22,4 +22,4 @@ Reload the calling plugin at the next frame boundary. The current handler finish
 
 ---
 
-[Previous: Game modes](API-Game-modes) | [Next: Server kinds](API-Server-kinds)
+[Previous: Player actions](API-Player-actions) | [Next: Plugin settings](API-Plugin-settings)

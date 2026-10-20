@@ -4,7 +4,7 @@ Module `proleak.game`.
 
 Read-only view of the game: players and units. Main thread only.
 
-**Contents**
+**Functions**
 
 - [local_player](#local_player)
 - [unit](#unit)
@@ -69,4 +69,4 @@ The player can run a changed one anyway from Mods > Advanced > Game version.
 
 ---
 
-[Previous: Errors](API-Errors) | [Next: Mouse and keyboard](API-Mouse-and-keyboard)
+[Previous: Game modes](API-Game-modes) | [Next: Logging](API-Logging)

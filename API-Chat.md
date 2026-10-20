@@ -4,9 +4,12 @@ Module `proleak.chat`.
 
 Chat commands and messages.
 
-**Contents**
+**Classes**
 
 - [Command](#command)
+
+**Functions**
+
 - [command](#command-1)
 - [say](#say)
 - [send](#send)
@@ -60,4 +63,4 @@ Send a chat message as the player. Needs the `actions` capability.
 
 ---
 
-[Previous: Camera](API-Camera) | [Next: Game data](API-Game-data)
+[Previous: Camera](API-Camera) | [Next: Errors](API-Errors)

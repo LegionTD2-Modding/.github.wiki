@@ -1,4 +1,4 @@
-# ProLeak
+# ![ProLeak](https://raw.githubusercontent.com/LegionTD2-Modding/ProLeak/main/ui/proleak-logo.svg)
 
 ProLeak is a modding platform for Legion TD 2:
 
@@ -6,8 +6,8 @@ ProLeak is a modding platform for Legion TD 2:
     - read every player, unit and wave, and the game's own data tables;
     - add menus, pages, toasts and labels on units, drawn with the game's UI;
     - answer chat commands and hotkeys, and play the game's sounds;
-    - outside matchmaking, build, upgrade and hire mercenaries for the player, and move the
-      camera, down to a first-person view from any unit.
+    - in local games, build, upgrade and hire mercenaries for the player, and move the camera,
+      down to a first-person view from any unit.
 
     Players install plugins from the Mods menu, which also offers their updates. A plugin
     needs only a folder and a few lines of Python, and in developer mode it reloads as you save.
@@ -24,9 +24,8 @@ ProLeak is a modding platform for Legion TD 2:
   plugin can turn it into a [new game mode](Game-modes): choose who holds each lane, switch whole
   systems of the game off, replace single rules, and drive the game from the server side.
 
-ProLeak follows the server's rules: in matchmade games plugins only watch and show things, and
-anything that acts for the player works in games against bots, custom lobbies and local games.
-See [Server rules](Server-rules).
+In official games, plugins only watch the game and show things; anything that acts for the
+player works in local games. See [Plugin permissions](Plugin-permissions).
 
 | Start here | |
 |---|---|

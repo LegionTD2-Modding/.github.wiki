@@ -4,7 +4,7 @@ Module `proleak.input`.
 
 Mouse and keyboard hooks. Handlers observe; they cannot block the game's own input.
 
-**Contents**
+**Functions**
 
 - [click](#click)
 - [hover](#hover)
@@ -39,4 +39,4 @@ with exactly these modifiers.
 
 ---
 
-[Previous: Game state](API-Game-state) | [Next: Logging](API-Logging)
+[Previous: Logging](API-Logging) | [Next: Player actions](API-Player-actions)

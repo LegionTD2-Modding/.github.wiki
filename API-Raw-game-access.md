@@ -4,13 +4,17 @@ Module `proleak.advanced`.
 
 Raw access to the game, for what the event API does not cover.
 
-`patch` needs the `actions` capability and refuses cosmetic and ProLeak types outside
-local servers. `type` hands out raw game classes, so it works on local servers only.
+`patch` needs the `actions` capability, so it works on local servers only, and refuses the
+types of ProLeak and its mod loader. `type` hands out raw game classes and also works on local
+servers only.
 Names follow the game and change between game versions.
 
-**Contents**
+**Classes**
 
 - [Patch](#patch)
+
+**Functions**
+
 - [patch](#patch-1)
 - [type](#type)
 
@@ -53,4 +57,4 @@ Local servers only; raises `NotAllowedHere` elsewhere.
 
 ---
 
-[Previous: Player actions](API-Player-actions) | [Next: Camera](API-Camera)
+[Previous: Plugin settings](API-Plugin-settings) | [Next: Server kinds](API-Server-kinds)

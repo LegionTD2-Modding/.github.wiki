@@ -3,9 +3,13 @@
 Module `proleak.camera`.
 
 Read the game camera; moving it, and riding a unit in first person, needs the `actions`
-capability.
+capability (local games only).
 
-**Contents**
+**Classes**
+
+- [Pov](#pov-1)
+
+**Functions**
 
 - [get](#get)
 - [set](#set)
@@ -13,7 +17,6 @@ capability.
 - [reset](#reset)
 - [pov](#pov)
 - [third_person](#third_person)
-- [Pov](#pov-1)
 
 ## get
 
@@ -149,4 +152,4 @@ End the view and put the camera back; does nothing once it has ended.
 
 ---
 
-[Previous: Raw game access](API-Raw-game-access) | [Next: Chat](API-Chat)
+[Previous: Background tasks](API-Background-tasks) | [Next: Chat](API-Chat)

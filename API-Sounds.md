@@ -8,7 +8,7 @@ UI sounds have names (see [names](API-Sounds#names)): `"goodjob"`, `"round-start
 `"reached-king"`, `"click"`. Other game sounds are paths in the game's sound bank, such as
 `"Sounds/Music/Menu"`.
 
-**Contents**
+**Functions**
 
 - [names](#names)
 - [play_ui](#play_ui)
@@ -76,4 +76,4 @@ The line `unit` (an id or a [Unit](API-World#unit)) says when the player selects
 
 ---
 
-[Previous: Plugin settings](API-Plugin-settings) | [Next: Background tasks](API-Background-tasks)
+[Previous: Server kinds](API-Server-kinds) | [Next: Timers](API-Timers)

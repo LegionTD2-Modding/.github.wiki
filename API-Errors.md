@@ -5,7 +5,9 @@ Module `proleak.errors`.
 Exceptions raised by the ProLeak API.
 
 <details>
-<summary>Contents (19 sections)</summary>
+<summary>Exceptions and functions (19)</summary>
+
+**Exceptions**
 
 - [ProLeakError](#proleakerror)
 - [ReadOnlyField](#readonlyfield)
@@ -25,6 +27,9 @@ Exceptions raised by the ProLeak API.
 - [ModeError](#modeerror)
 - [UnitGone](#unitgone)
 - [PluginUnloaded](#pluginunloaded)
+
+**Functions**
+
 - [mapped](#mapped)
 
 </details>
@@ -115,4 +120,4 @@ Translate exceptions coming from the C# side into ProLeak exceptions.
 
 ---
 
-[Previous: Game data](API-Game-data) | [Next: Game state](API-Game-state)
+[Previous: Chat](API-Chat) | [Next: Game data](API-Game-data)

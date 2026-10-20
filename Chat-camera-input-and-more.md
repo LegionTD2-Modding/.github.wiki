@@ -116,7 +116,8 @@ tasks.run_in_thread(fetch)
 | `actions.hire(unit, unit_type)` | Hires a mercenary from your king or barracks. |
 | `actions.upgrade(upgrade_id, level)` | Buys a king upgrade or Upgrade Supply. |
 
-They need `actions` (see [Server rules](Server-rules)) and return whether the game accepted the
+They need `actions`, so they work in local games only (see [Plugin
+permissions](Plugin-permissions)), and return whether the game accepted the
 request; the server may still refuse it.
 
 > [!NOTE]
@@ -229,7 +230,7 @@ observe; the game still handles the input.
 
 `server.kind` is `menu`, `official_ranked`, `official_casual`, `local` or `unknown`.
 `server.allows(capability)` and `server.require(capability)` check a capability. [Server
-rules](Server-rules) describes both.
+permissions](Plugin-permissions) describes both.
 
 ## advanced
 
@@ -239,7 +240,7 @@ rules](Server-rules) describes both.
 `advanced.patch("Namespace.Type:Method", pre=None, post=None)` installs a Harmony patch with
 Python callbacks: `pre(instance, args)` may return `False` to skip the original, and
 `post(instance, args, result)` sees the return value. It needs `actions`, at install and at every
-call, and refuses cosmetic and ProLeak types outside local servers.
+call, so it works in local games only, and it refuses the types of ProLeak and its mod loader.
 
 `advanced.type("Assets.Api.UnitApi")` returns a .NET class to call directly and works on local
 servers only.

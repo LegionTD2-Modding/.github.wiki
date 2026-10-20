@@ -1,1 +1,1 @@
-[Home](Home) | [Install](Installing) | [Your first plugin](Your-first-plugin) | [Troubleshooting](Troubleshooting) | [Issues and Requests](https://github.com/LegionTD2-Modding/ProLeak/issues) | [Website](https://legiontd2-modding.github.io/ProLeak/)
+[Home](Home) | [Install](Installing) | [Your first plugin](Your-first-plugin) | [Troubleshooting](Troubleshooting) | [Issues and Requests](https://github.com/LegionTD2-Modding/ProLeak/issues) | [Documentation website](https://legiontd2-modding.github.io/ProLeak/)

@@ -1,9 +1,11 @@
 # Publishing plugins
 
 Players install plugins from the Browse tab of the Mods menu. The tab lists the plugins of
-the ProLeak registry, [registry/plugins.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/registry/plugins.json), and installs the
-latest GitHub release of each one. A plugin copied into `ProLeak/plugins/` by hand still
-loads; the Mods menu marks it "Not from the registry".
+the ProLeak registry,
+[authority/plugins.json](https://github.com/LegionTD2-Modding/.github/blob/main/authority/plugins.json)
+in the organization's [.github](https://github.com/LegionTD2-Modding/.github) repository, and
+installs the latest GitHub release of each one. A plugin copied into `ProLeak/plugins/` by hand
+still loads; the Mods menu marks it "Not from the registry".
 
 **Contents**
 
@@ -36,16 +38,17 @@ than 2,000 entries, or with an absolute path, a `..` segment or a link is refuse
 
 ## Getting listed
 
-Open a pull request against [registry/plugins.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/registry/plugins.json) that adds one
-entry:
+Open a pull request against
+[authority/plugins.json](https://github.com/LegionTD2-Modding/.github/blob/main/authority/plugins.json)
+that adds one entry:
 
 ```json
 {"id": "my.wave-toast", "repo": "me/ltd2-wave-toast", "description": "Says what each wave is and how your value compares."}
 ```
 
 `id` must equal the id in `plugin.yml`, and `repo` is the GitHub `owner/name`. Each id and
-each repository appears once. The ProLeak test suite validates the file, so a malformed
-entry fails CI before players see it.
+each repository appears once. The repository's CI checks the file with ProLeak's own parser,
+so a malformed entry fails before players see it.
 
 ## Updates
 
@@ -74,7 +77,8 @@ release_key: /home/me/test-release.pem
 ```
 
 `authority` names the file that holds the registry's URL, in the same format as
-[registry/authority.json](https://github.com/LegionTD2-Modding/ProLeak/blob/main/registry/authority.json); in dev mode that URL may also be
+[authority/authority.json](https://github.com/LegionTD2-Modding/.github/blob/main/authority/authority.json);
+in dev mode that URL may also be
 `file://`. `releases` is a folder with one subfolder per repository,
 `<owner>/<name>/`, each holding the `release.json` that the GitHub API would return for the
 latest release and the `plugin.yml` of that release. The download URLs inside `release.json`

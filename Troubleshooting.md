@@ -89,4 +89,4 @@ fixes all of these.
 
 ---
 
-[Previous: Server rules](Server-rules) | [Next: Replay your games](Replay-your-games)
+[Previous: Plugin permissions](Plugin-permissions) | [Next: Replay your games](Replay-your-games)

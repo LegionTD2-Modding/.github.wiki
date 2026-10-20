@@ -4,9 +4,12 @@ Module `proleak.timers`.
 
 Timers driven by the game's frame loop. All callbacks run on the main thread.
 
-**Contents**
+**Classes**
 
 - [Timer](#timer)
+
+**Functions**
+
 - [every](#every)
 - [after](#after)
 - [on_frame](#on_frame)
@@ -53,4 +56,4 @@ Call `fn` once per frame. Keep it short: it shares the frame with the game.
 
 ---
 
-[Previous: Background tasks](API-Background-tasks) | [Next: User interface](API-User-interface)
+[Previous: Sounds](API-Sounds) | [Next: User interface](API-User-interface)

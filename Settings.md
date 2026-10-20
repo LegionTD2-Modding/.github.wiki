@@ -74,4 +74,4 @@ Raise a limit only for a plugin you trust: a handler that takes 100 ms stalls th
 
 ---
 
-[Previous: Installing](Installing) | [Next: Server rules](Server-rules)
+[Previous: Installing](Installing) | [Next: Plugin permissions](Plugin-permissions)

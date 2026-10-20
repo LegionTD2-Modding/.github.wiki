@@ -5,12 +5,16 @@ download against its SHA-256 sum. Running an installer again over an install upg
 
 **Contents**
 
-- [Linux (Proton)](#linux-proton)
 - [Windows](#windows)
+- [Linux (Proton)](#linux-proton)
 - [Switches](#switches)
 - [Updates](#updates)
 - [What goes where](#what-goes-where)
 - [Uninstalling](#uninstalling)
+
+## Windows
+
+    powershell -ExecutionPolicy Bypass -File install.ps1
 
 ## Linux (Proton)
 
@@ -22,18 +26,14 @@ Then set the game's launch option in Steam (Properties, General):
 
 The override makes Proton load BepInEx's `winhttp.dll` instead of its own.
 
-## Windows
-
-    powershell -ExecutionPolicy Bypass -File install.ps1
-
 ## Switches
 
-| [install.sh](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.sh) | [install.ps1](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.ps1) | Effect |
+| [install.ps1](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.ps1) | [install.sh](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.sh) | Effect |
 |---|---|---|
-| `--game DIR` | `-Game DIR` | Game folder. Without it, the installer reads Steam's `libraryfolders.vdf`. |
-| `--version vX.Y.Z` | `-Version vX.Y.Z` | Release to install. The default is the latest release. |
-| `--uninstall` | `-Uninstall` | Remove the files the installer put in place. |
-| `--purge` | `-Purge` | With uninstall: remove the whole `ProLeak` folder too. |
+| `-Game DIR` | `--game DIR` | Game folder. Without it, the installer reads Steam's `libraryfolders.vdf`. |
+| `-Version vX.Y.Z` | `--version vX.Y.Z` | Release to install. The default is the latest release. |
+| `-Uninstall` | `--uninstall` | Remove the files the installer put in place. |
+| `-Purge` | `--purge` | With uninstall: remove the whole `ProLeak` folder too. |
 
 ## Updates
 
@@ -74,6 +74,13 @@ The installer also sets `HideManagerGameObject = true` in `BepInEx/config/BepInE
 ProLeak needs to run alongside the game.
 
 ## Uninstalling
+
+On Windows:
+
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall          # keeps ProLeak/plugins and ProLeak/config
+    powershell -ExecutionPolicy Bypass -File install.ps1 -Uninstall -Purge   # removes ProLeak/ entirely
+
+On Linux:
 
     ./install.sh --uninstall           # keeps ProLeak/plugins and ProLeak/config
     ./install.sh --uninstall --purge   # removes ProLeak/ entirely

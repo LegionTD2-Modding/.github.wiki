@@ -9,7 +9,9 @@ for the session. Before the game has loaded its tables (early in the main menu) 
 None or empty lists.
 
 <details>
-<summary>Contents (18 sections)</summary>
+<summary>Classes and functions (18)</summary>
+
+**Classes**
 
 - [UnitInfo](#unitinfo)
 - [LegionInfo](#legioninfo)
@@ -17,6 +19,9 @@ None or empty lists.
 - [SpellInfo](#spellinfo)
 - [MastermindInfo](#mastermindinfo)
 - [KingUpgradeInfo](#kingupgradeinfo)
+
+**Functions**
+
 - [unit](#unit)
 - [units](#units)
 - [legion](#legion)
@@ -194,4 +199,4 @@ The three king upgrades.
 
 ---
 
-[Previous: Chat](API-Chat) | [Next: Errors](API-Errors)
+[Previous: Errors](API-Errors) | [Next: Game modes](API-Game-modes)

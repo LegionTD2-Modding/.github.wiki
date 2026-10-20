@@ -2,9 +2,9 @@
 
 Module `proleak.actions`.
 
-Act as the player. Needs the `actions` capability (casual and local servers).
+Act as the player. Needs the `actions` capability (local servers).
 
-**Contents**
+**Functions**
 
 - [build](#build)
 - [train](#train)
@@ -45,4 +45,4 @@ Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these re
 
 ---
 
-[Previous: API](API) | [Next: Raw game access](API-Raw-game-access)
+[Previous: Mouse and keyboard](API-Mouse-and-keyboard) | [Next: Plugin lifecycle](API-Plugin-lifecycle)

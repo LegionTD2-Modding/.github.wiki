@@ -9,12 +9,15 @@ frame), so loops over many units cost one read. A
 [Unit](API-World#unit) handle follows one unit: once that unit dies or a new unit takes its id, reading it
 raises [UnitGone](API-Errors#unitgone).
 
-**Contents**
+**Classes**
 
 - [Area](#area)
 - [Unit](#unit)
 - [Player](#player)
 - [Team](#team-1)
+
+**Functions**
+
 - [players](#players-1)
 - [player](#player-1)
 - [teams](#teams)

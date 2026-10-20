@@ -8,10 +8,13 @@ sessions and editable from the plugin's Settings form in the Mods menu.
 `settings.<key>` reads the calling plugin's value; `settings.set(key, value)`
 validates and saves it.
 
-**Contents**
+**Classes**
 
 - [Settings](#settings)
 - [Setting](#setting)
+
+**Functions**
+
 - [add](#add)
 - [get](#get-1)
 - [set](#set-1)
@@ -127,4 +130,4 @@ code or from the Mods menu.
 
 ---
 
-[Previous: Server kinds](API-Server-kinds) | [Next: Sounds](API-Sounds)
+[Previous: Plugin lifecycle](API-Plugin-lifecycle) | [Next: Raw game access](API-Raw-game-access)

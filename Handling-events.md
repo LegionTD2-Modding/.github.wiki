@@ -49,7 +49,8 @@ Subscribing to one of these with `pre=True` raises `PostOnlyEvent`.
 > **Cancelling needs a capability**
 >
 > Cancelling or editing what the player sends (`net.out.*`, purchases, signals, pings) needs
-> the `actions` capability, which ranked games refuse. See [Server rules](Server-rules).
+> the `actions` capability, which only local games allow. See [Plugin
+> permissions](Plugin-permissions).
 
 ## The event object
 
@@ -93,7 +94,7 @@ Each of them is in `proleak.errors`.
 | `NotCancellable` | Cancelling an event that cannot be cancelled, or from a post handler. |
 | `FieldTypeError` | Writing a value of the wrong type or out of range. |
 | `EventExpired` | Using `ev` after its dispatch ended. |
-| `NotAllowedHere` | The current server kind does not allow the capability (see [Server rules](Server-rules)). |
+| `NotAllowedHere` | The current server kind does not allow the capability (see [Plugin permissions](Plugin-permissions)). |
 | `UnknownEvent` | Subscribing to a name that is not an event. |
 | `EventUnavailable` | The event is off on this game version: its game hook is missing, or what it reads changed. |
 | `FeatureUnavailable` | A ProLeak feature (`world`, `camera`, `chat`...) is off on this game version because what it uses changed. |

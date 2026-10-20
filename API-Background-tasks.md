@@ -4,7 +4,7 @@ Module `proleak.tasks`.
 
 Background work that never blocks the game.
 
-**Contents**
+**Functions**
 
 - [run_in_thread](#run_in_thread)
 - [call_soon_main](#call_soon_main)
@@ -42,4 +42,4 @@ The task is cancelled when the plugin unloads.
 
 ---
 
-[Previous: Sounds](API-Sounds) | [Next: Timers](API-Timers)
+[Previous: API](API) | [Next: Camera](API-Camera)

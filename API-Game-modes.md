@@ -13,13 +13,10 @@ Server scope must be deterministic: use `game.random` and the server clock (`gam
 `game.after`, `game.every`), never `random` or `time`, so a game replays the same.
 
 <details>
-<summary>Contents (13 sections)</summary>
+<summary>Classes and functions (13)</summary>
 
-- [mode](#mode)
-- [on](#on)
-- [play](#play)
-- [list_modes](#list_modes)
-- [game](#game)
+**Classes**
+
 - [bots](#bots)
 - [Lane](#lane)
 - [Player](#player)
@@ -28,6 +25,14 @@ Server scope must be deterministic: use `game.random` and the server clock (`gam
 - [Gate](#gate)
 - [Game](#game-1)
 - [ServerEvent](#serverevent)
+
+**Functions**
+
+- [mode](#mode)
+- [on](#on)
+- [play](#play)
+- [list_modes](#list_modes)
+- [game](#game)
 
 </details>
 
@@ -164,6 +169,27 @@ order_move(x, z)
 order_attack(target)
 ```
 
+Attack `target`, even one this unit ignores (the order lifts the ignore).
+
+### ignore
+
+```python
+ignore(target)
+```
+
+Never take `target` as a target, and drop it at once if attacking it.
+
+The unit picks another target or walks on. A later unit given `target`'s id is not
+ignored.
+
+### unignore
+
+```python
+unignore(target)
+```
+
+Let the unit take `target` as a target again.
+
 ### kill
 
 ```python
@@ -294,4 +320,4 @@ A server event: its units are server units, its players `Player`, and `ev.game` 
 
 ---
 
-[Previous: Logging](API-Logging) | [Next: Plugin lifecycle](API-Plugin-lifecycle)
+[Previous: Game data](API-Game-data) | [Next: Game state](API-Game-state)

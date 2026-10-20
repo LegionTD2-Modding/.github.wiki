@@ -57,7 +57,7 @@ reason when the game cannot start.
 A mode plugin runs code in two places of the same game process:
 
 - **Client scope** is the rest of the plugin: `proleak.on`, `ui`, `camera`, `actions` and the
-  others, under the [rules](Server-rules) of a local server. It changes what this player sees and
+  others, under the [permissions](Plugin-permissions) of a local server. It changes what this player sees and
   sends.
 - **Server scope** is the code ProLeak calls for the mode: the `setup` given to `modes.mode`,
   the handlers given to `modes.on`, and the policies and timers they set. It changes the game
@@ -147,12 +147,18 @@ Pre handlers may change the editable fields or cancel.
 | `unit.spawned` | `unit`, `type`, `owner`, `lane` | |
 | `unit.died` | `unit`, `killer` | |
 | `unit.damaged` | `unit`, `source`, `damage` (editable) | yes, cancellable |
-| `unit.attacking` | `unit`, `target`; raised when a unit takes a new target | yes, cancellable |
+| `unit.attacking` | `unit`, `target`; raised as a unit is about to attack a new target | yes, cancellable |
 | `player.income` | `player`, `amount` (editable) | yes |
 | `lane.leaked` | `lane`, `wave`; once a wave, when the lane's fighters have all fallen | |
 | `gate.opened` | `side`, `reason` (`wave`, `mode` or `broken`) | |
 
 `game.tick` and `unit.damaged` are raised only while a handler is subscribed.
+
+A cancelled `unit.attacking` holds that swing only. The unit keeps the target, so the event is
+raised again on the next server tick (every 100 ms) for as long as the target stays the unit's
+best. To keep a unit off a target, call `unit.ignore(target)`: the unit then picks another
+target, and the event is not raised for that pair while the ignore holds. The
+[`target`](#policies) policy chooses among every candidate instead.
 
 ## The game
 
@@ -172,7 +178,10 @@ A unit has `id`, `type`, `owner`, `lane`, `x`, `z`, `alive`, `life` (settable), 
 
 - `controlled = True`: the mode drives it; it stops, leaves its route and attacks only what it
   is ordered to.
-- `order_move(x, z)`, `order_attack(unit)`.
+- `order_move(x, z)`, `order_attack(unit)`. An attack order lifts an ignore on that unit.
+- `ignore(unit)`, `unignore(unit)`: it never takes `unit` as its own target, and drops it at once
+  if it is attacking it. The ignore holds for that unit only: a later unit given the same id is
+  not ignored.
 - `kill()`: it dies at once and nobody earns its bounty.
 
 ## Corridor gates

@@ -8,10 +8,20 @@ Pages are drawn by the game's own React and components. Everything a plugin crea
 removed when it unloads.
 
 <details>
-<summary>Contents (39 sections)</summary>
+<summary>Classes and functions (39)</summary>
+
+**Classes**
 
 - [State](#state)
 - [SettingBinding](#settingbinding)
+- [MenuItem](#menuitem)
+- [UnitMenuItem](#unitmenuitem)
+- [Panel](#panel)
+- [ScriptHandle](#scripthandle)
+- [Nameplate](#nameplate)
+
+**Functions**
+
 - [state](#state-1)
 - [setting](#setting)
 - [text](#text)
@@ -36,16 +46,11 @@ removed when it unloads.
 - [open](#open)
 - [refresh](#refresh)
 - [close](#close)
-- [MenuItem](#menuitem)
-- [UnitMenuItem](#unitmenuitem)
 - [popup](#popup)
 - [toast](#toast)
-- [Panel](#panel)
 - [panel](#panel-1)
 - [on_js](#on_js)
-- [ScriptHandle](#scripthandle)
 - [script](#script)
-- [Nameplate](#nameplate)
 - [nameplate](#nameplate-1)
 - [nameplates](#nameplates)
 - [world_text](#world_text)
