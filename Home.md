@@ -1,24 +1,19 @@
-# Legion TD 2 modding Wiki
-**Welcome to Nova**
+# ProLeak documentation
 
-This is the homepage of the Legion TD 2 modding project Wiki! Just below is a list of guides and mods to get you started
+ProLeak loads Python plugins into Legion TD 2. Plugins react to game events, add menus and
+pages to the game's UI, and act within the rules of the server the game is connected to.
 
-### Installation of LTD2's mod manager
-- [Quick installation](https://github.com/LegionTD2-Modding/.github/wiki/AutoInstaller)
-
-### Mods
-- Approved mod list (see [**config.json**](https://raw.githubusercontent.com/LegionTD2-Modding/.github/main/mods/config.json) [_signed_](https://github.com/LegionTD2-Modding/.github/tree/main/mods/signatures) by [_kidev_](https://keys.openpgp.org/search?q=pgp@kidev.org))
-    - [Mods Gate](/LegionTD2-Modding/ModsGate) [![Build and release](https://github.com/LegionTD2-Modding/ModsGate/actions/workflows/build-release.yml/badge.svg)](https://github.com/LegionTD2-Modding/ModsGate/actions/workflows/build-release.yml)
-    - [ProLeak](/LegionTD2-Modding/ProLeak) [![Build and release](https://github.com/LegionTD2-Modding/ProLeakEngine/actions/workflows/build-release.yml/badge.svg)](https://github.com/LegionTD2-Modding/ProLeakEngine/actions/workflows/build-release.yml)
-    - [Narrow Master Minded](/LegionTD2-Modding/NarrowMasterMinded)
-    - [Logless](/LegionTD2-Modding/Logless)
-
-### Modding tools and tutorials
-- [ProLeak framework](/LegionTD2-Modding/ProLeak)
-- [Your first mod]()
-
-### Knowledge
-This data is from v10.02.5 and might be outdated at some point
-- [Game logic details](Details-on-game-logic)
-- [Network data](Network-data)
-- [Local events](Local-events)
+- [Installing](Installing): installer switches, file layout, uninstalling.
+- [Writing plugins](Writing-plugins): `plugin.yml`, the plugin lifecycle and every
+  Python module.
+- [Publishing plugins](Publishing-plugins): releases, the plugin registry and updates.
+- [Streaming events](Streaming-events): the leak stream for overlays, bots and scripts.
+- [UI](UI): menus, pages, widgets, popups, nameplates, panels and scripts.
+- [World and game data](World-and-game-data): players, teams, units, filters, the game's data tables
+  and the events that carry them.
+- [Purchases, signals and pings](Purchases-signals-and-pings): requests the player sends, refused
+  purchases, the send mode, signals, map pings and emotes.
+- [Rules](Rules): server kinds, capabilities and the cosmetic rule.
+- [Events](Events): every event with its fields (generated).
+- [API reference](API): every module, function and class (generated).
+- [Troubleshooting](Troubleshooting): logs, plugin states and startup failures.

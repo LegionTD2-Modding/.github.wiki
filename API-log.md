@@ -1,0 +1,78 @@
+# proleak.log
+
+Unified logging. `from proleak import log` then `log.info("...")`.
+
+Lines go to the BepInEx console, `ProLeak/logs/<plugin>.log`, the Mods menu log tab and
+the leak stream. `print` and the `logging` module end up in the same place.
+
+## debug
+
+```python
+debug(message)
+```
+
+Log at debug level as the calling plugin.
+
+## info
+
+```python
+info(message)
+```
+
+Log at info level as the calling plugin.
+
+## warning
+
+```python
+warning(message)
+```
+
+Log at warning level as the calling plugin.
+
+## error
+
+```python
+error(message)
+```
+
+Log at error level as the calling plugin.
+
+## Logger
+
+```python
+Logger(owner)
+```
+
+A logger bound to one plugin id (`ctx.log` in `on_load`).
+
+### debug
+
+```python
+debug(message)
+```
+
+### info
+
+```python
+info(message)
+```
+
+### warning
+
+```python
+warning(message)
+```
+
+### error
+
+```python
+error(message)
+```
+
+## route_stdio
+
+```python
+route_stdio()
+```
+
+Send print() and the logging module to ProLeak's log.
