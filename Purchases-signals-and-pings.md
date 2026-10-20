@@ -62,8 +62,8 @@ each click raises either the request event below, as the request leaves for the 
 
 Each of these has a pre and a post phase. A pre handler may cancel the request, which keeps it
 from reaching the server. Cancelling needs the `actions` capability: it works in local games and
-raises `NotAllowedHere` in official games (see [Plugin permissions](Plugin-permissions)). Watching
-works everywhere.
+raises `NotAllowedHere` in official games (see [Plugin
+permissions](Plugin-permissions)). Watching works everywhere.
 
 ## What the game refused
 

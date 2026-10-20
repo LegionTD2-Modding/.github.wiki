@@ -46,7 +46,7 @@ def bonus(ev):
         player.gold += 10
 ```
 
-The **ProLeak modes** screen of the main menu shows each mode as a card with its `title`,
+The **More game modes** screen of the main menu shows each mode as a card with its `title`,
 `description` and `image` (`modes.mode(..., image="art/card.png")`, a PNG or JPG of at most
 2 MB in the plugin's folder).
 `modes.play("half")` starts it from the plugin's own code; it raises `ModeError` with the
@@ -57,8 +57,8 @@ reason when the game cannot start.
 A mode plugin runs code in two places of the same game process:
 
 - **Client scope** is the rest of the plugin: `proleak.on`, `ui`, `camera`, `actions` and the
-  others, under the [permissions](Plugin-permissions) of a local server. It changes what this player sees and
-  sends.
+  others, under the [permissions](Plugin-permissions) of a local server. It changes what this
+  player sees and sends.
 - **Server scope** is the code ProLeak calls for the mode: the `setup` given to `modes.mode`,
   the handlers given to `modes.on`, and the policies and timers they set. It changes the game
   itself.

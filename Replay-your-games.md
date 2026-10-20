@@ -31,8 +31,8 @@ Each game has three buttons:
 - **Watch as player** shows it from the recorded player's seat, with their HUD.
 - **Delete** removes the file, after asking.
 
-The game's own match history (Profile > Match History) also gets a **Watch** button beside each
-game that has a recording.
+The game's own match history (Profile > Match History) also gets a **Watch** button at the right
+end of each game that has a recording.
 
 During playback a bar beside the top bar has **Pause**, **Play**, **Slower** and **Faster**
 (0.5x to 8x). Chat commands do the same: `-speed 2`, `-pause`, `-resume` and `-leave`. Once the

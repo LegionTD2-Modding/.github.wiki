@@ -24,10 +24,10 @@ game.
 
 ## Starting a game
 
-1. In the main menu, open **ProLeak modes**.
+1. In the main menu, open **More game modes**.
 2. Pick a card: **Legion TD 2** plays the game as the official server does; each other card is a
    [game mode](Game-modes) from a plugin.
-3. ProLeak's logo fades in, the game is prepared, and the loading screen follows.
+3. The game is prepared, and the loading screen opens with ProLeak's logo.
 
 The `local_*` keys of `ProLeak/config/proleak.yml` set up local games. ProLeak reads the file as
 the game starts, so a change applies after a restart.

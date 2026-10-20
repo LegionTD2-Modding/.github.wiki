@@ -3,7 +3,9 @@
 How Legion TD 2 computes the numbers it shows or pays and the choices it makes for players, as
 of game version 26.10. The power score and the MVP score come from `MvpScore` in `Natives.dll`;
 the other rules come from the map's rules in `server_triggers.dll` and the map's data files.
-ProLeak's [local server](Local-games) plays each of them as described here.
+ProLeak's [local server](Local-games) plays each of them as described here. The values the
+game keeps in its code rather than its data files are read from game version
+26.10a by [tools/GameTables](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/GameTables/Program.cs).
 
 **Contents**
 
@@ -49,7 +51,7 @@ PowerScore = NetWorth + PowerScoreValueOffset
 
   ```
   1v1:       I * (3.49 + 1.38  * (1 - e^(0.06  * (w + 1))))
-  4v4 full:  I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
+  4v4 full: I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
   otherwise: I * (3.49 + 0.8   * (1 - e^(0.08  * (w + 1))))
   ```
 
@@ -302,7 +304,7 @@ those the player can buy, with at most 8 of one type for the wave:
 
 | Mercenary | Bonus |
 |---|---|
-| Powerful mercenaries (a list in the game's code) | 8 |
+| Powerful mercenaries (below) | 8 |
 | Giant Snail | 20 |
 | Robo, with 59 mythium or less, up to wave 3 | 0.5 (in place of the powerful bonus) |
 | Brute, with 60 to 79 mythium | 3.5 |
@@ -319,6 +321,8 @@ those the player can buy, with at most 8 of one type for the wave:
 `n` is the build's fighter count over 30, at most 1. Safety Mole and Pack Leader lose 2.5 when
 the other is already sent, and a second support mercenary (Safety Mole, Pack Leader, Hermit,
 Shaman) of a type scores 0.
+
+The powerful mercenaries are Brute, Centaur, Four Eyes, Ghost Knight, Hermit, Honey Bear, Imp, Kraken, Mimic, Needler, Ogre, Pack Leader, Robo, Safety Mole, Shaman, Siege Ram and Witch.
 
 ## Proc chances
 
@@ -351,10 +355,49 @@ A Mastermind offer holds 11 fighters from every legion, drawn in this order:
 4. The rest by roll weight: each fighter holds `mm_roll_weight` tickets, drawn without return.
    Past three tier 6 fighters, tier 6 holds none.
 
-Within each step the game's pick weights make some fighters likelier than others. The offer
-is shown sorted by gold cost. A reroll keeps six fighters and draws five more, at most one of
-tier 1. Some rules leave fighters out of a whole draw by chance, for one map, one Elo range or
-one playstyle.
+The offer is shown sorted by gold cost. A reroll keeps six fighters and draws five more, at
+most one of tier 1.
+
+Within each step a fighter is picked as likely as its pick weight against the others' 1. Step 2
+picks the damage dealers and tanks by the role weights instead. Pick weights:
+
+| Fighter | Weight |
+|---|---|
+| Antler | 0.4 |
+| Bazooka | 0.7 |
+| Chained Fist | 0.5 |
+| Fire Lord | 0.65 |
+| Gargoyle | 0.35 |
+| Goblin Copter | 0.8 |
+| Golden Buckler | 0.05 |
+| Grarl | 0.35 |
+| Holy Avenger | 0.0001 |
+| Pirate Skeleton | 0.0001 |
+| Pollywog | 0.3 |
+| Proton | 0.1 |
+| Radiant Halo | 0.1 |
+| Seedling | 0.5 |
+| Slime Larva | 0.2 |
+| Warg | 0.25 |
+| Yozora | 0.55 |
+
+Role weights:
+
+| Fighter | Weight |
+|---|---|
+| Bazooka | 1 |
+| Priestess Of The Abyss | 1 |
+| Proton | 1 |
+| Radiant Halo | 1 |
+| Seedling | 1 |
+
+Some rules leave fighters out of a whole draw by chance:
+
+| Fighters | Chance to be left out | When |
+|---|---|---|
+| Seedling | 50% | on the 2v2 map, for Fiesta |
+| Seedling, Eggsack and Dwarf Banker | 75% | on the classic map |
+| Crab Warlock | 88% | under 2000 Elo |
 
 Aristocrat's offer holds a second tier 2 and a second tier 6 check. Swarm's starts with its
 tier 1 fighters, then draws without tier 1, one damage dealer and one tank, with its own groups

@@ -68,7 +68,7 @@ Raise a limit only for a plugin you trust: a handler that takes 100 ms stalls th
 `dev: true` turns on developer mode:
 
 - a plugin reloads when a file in its folder changes;
-- the main menu shows **ProLeak modes**, which starts [local games](Local-games), and the
+- the main menu shows **More game modes**, which starts [local games](Local-games), and the
   `local_*` keys set them up;
 - the [developer options](Developer-options) apply.
 
