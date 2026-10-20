@@ -20,7 +20,7 @@ Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/Leg
 | [Sounds](API-Sounds) | `proleak.sfx` | Play sounds on this client only. |
 | [Background tasks](API-Background-tasks) | `proleak.tasks` | Background work that never blocks the game. |
 | [Timers](API-Timers) | `proleak.timers` | Timers driven by the game's frame loop. All callbacks run on the main thread. |
-| [User interface](API-User-interface) | `proleak.ui` | Game UI without HTML: menu entries, pages built from widgets, popups and toasts. |
+| [User interface](API-User-interface) | `proleak.ui` | Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML panels. |
 | [World](API-World) | `proleak.world` | The game world as live objects: players, teams, units and areas. Read-only. Main thread only. |
 
 ## Event handlers

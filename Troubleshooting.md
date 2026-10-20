@@ -21,9 +21,9 @@
 
     ProLeak failed to start; the game runs unmodified.
 
-ProLeak hit an error while starting, removed its hooks and stopped Python. The line goes on
-with the error itself. The game runs without ProLeak and without plugins. If the error
-names `ProLeak/python` or a missing Python file, run the installer again.
+ProLeak hit an error while starting and switched itself off: the game runs without ProLeak and
+its plugins. The rest of the line is the error. If it names `ProLeak/python` or a missing
+Python file, run the installer again.
 
 ## Plugin states
 
@@ -57,22 +57,20 @@ The Mods menu shows each plugin's state, with a reason for every state except `l
     built for game 26.10a, running 26.10b; 3 changed, 0 missing (checked in 410 ms)
     changed: method Assets.Api.HudApi::TryHireUnit(System.Int16,System.String):System.Boolean (actions.hire): its code or signature changed
 
-The game updated after this ProLeak was built. At start ProLeak compares every part of the game
-it uses with the build, and switches off only what depends on a part that changed: an event, a
-player action, the recorder, the local server, the world API, and so on. The rest works as
-usual. Mods > Advanced > Game version lists each part that is off and why.
+The game updated after this ProLeak was built. At start ProLeak checks every part of the game it
+uses, and switches off only the features that depend on a part that changed (an event, a
+player action, the recorder, and so on). The rest works as usual. Mods > Advanced > Game
+version lists each feature that is off and why.
 
 | State | Meaning |
 |---|---|
 | changed | Off. **Run anyway** turns it back on, at each start too, until the game no longer changes it; it may misbehave. |
 | missing | Off. The game no longer has something it needs, so it cannot run. |
-| failed | Off until the game restarts: ProLeak's code inside the game threw, and the log has the error. |
+| failed | Off until the game restarts: it hit an error, and the log has it. |
 | running anyway | Turned back on. Each start says so in a toast. |
 
-A part run anyway stays on at each start while the game still changes it; once the game no
-longer does, or no longer has what it needs, it leaves the list. If the game does not close
-cleanly while parts run anyway, the next start leaves them off and says so; **Run anyway**
-turns them back on. A part run anyway that fails is also taken off the list.
+If the game crashes while features run anyway, the next start leaves them off and says so;
+**Run anyway** turns them back on.
 
 When the game's UI itself changed, the Game version panel cannot open. Write the parts to run
 anyway in `ProLeak/config/run-anyway.json`:
@@ -81,8 +79,8 @@ anyway in `ProLeak/config/run-anyway.json`:
 {"features": ["ui"]}
 ```
 
-The recorder runs only while the game still sends its login ticket on the channel the recorder
-leaves out; if that changed, recording stays off and cannot be turned back on.
+The recorder is the exception: if the game changed how it logs in, recording stays off and
+cannot be run anyway, so a recording never holds your login.
 
 `the server sent X (2, 371), which ProLeak does not know` means the server sends a message this
 ProLeak was not built for. `the game left 4 bytes of X unread` means a message's format changed;
@@ -91,4 +89,4 @@ fixes all of these.
 
 ---
 
-[Previous: Server rules](Server-rules) | [Next: Replaying your games](Replaying-your-games)
+[Previous: Server rules](Server-rules) | [Next: Replay your games](Replay-your-games)

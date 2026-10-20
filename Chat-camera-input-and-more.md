@@ -1,7 +1,7 @@
 # Chat, camera, input and more
 
-The smaller modules of the API, one section each. The [API reference](API) lists every
-function and class with its docstring.
+This page covers the smaller modules of the API, one section each. The [API
+reference](API) lists every function and class.
 
 | Module | For |
 |---|---|
@@ -104,8 +104,8 @@ tasks.run_in_thread(fetch)
 | `game.built_for()` | The game version this ProLeak was built for. |
 | `game.available(name)` | `True` when an event, an action (`actions.hire`) or a feature (`world`) runs on this game; otherwise the reason, as a string. |
 
-In a wave a placed fighter sends a separate unit to fight: `wave_fighter` names that unit for a
-placed fighter, `placed` names the placed fighter for a wave fighter, and both are -1 otherwise.
+`wave_fighter` and `placed` link a placed fighter and the unit that fights for it in a wave
+(see [Units](Players-units-and-game-data#units)); both are -1 for other units.
 
 ## actions
 
@@ -138,9 +138,7 @@ sfx.play_at(path, x, z)           # a sound bank path, at a map point
 sfx.play_global(path)             # a sound bank path, heard everywhere
 ```
 
-UI sound names are the files of the player's sound set (`goodjob`, `round-start`,
-`reached-king`, `build-begin`, `click` and about a hundred more). `play_ui` and `announce`
-refuse a name the game does not have and suggest close ones.
+`play_ui` and `announce` refuse a name the game does not have and suggest close ones.
 
 ## camera
 
@@ -154,11 +152,10 @@ refuse a name the game does not have and suggest close ones.
 camera.pov(unit, offset=(0, 0, 0), pitch=0, show_unit=False, look=None)
 ```
 
-Rides a unit in first person. The camera sits at the unit's head, or the top of its model, moved
-by `offset` (`(right, up, forward)` in the unit's own frame), and looks where the unit faces.
-With `look=(horizontal, vertical)` the player looks around by dragging with the middle mouse
-button, inside those angles in degrees (90 is 45 each way, 0 turns an axis off). The unit's own
-health bar is hidden and ground rings lie flat.
+Rides a unit in first person: the camera sits at the unit's head, moved by `offset`
+(`(right, up, forward)` in the unit's own frame), and looks where the unit faces. With
+`look=(horizontal, vertical)` the player can look around by dragging with the middle mouse
+button, within those angles in degrees.
 
 ```python
 from proleak import camera, input, world
@@ -199,11 +196,9 @@ Both return a `Pov`:
 | `alive` | False once the view has ended. |
 | `end()` | Ends the view. |
 
-One plugin holds the view at a time, in either mode. It ends with `view.end()`, when its unit
-leaves the game, or when the plugin unloads; the camera then goes back to where it was, with any
-pan or zoom the game made under the view undone. A camera jump the player makes (a click on the
-minimap, a camera shortcut such as a lane or king key, a camera bookmark) also ends it, and the
-jump then happens from the normal camera.
+One plugin holds the view at a time. It ends with `view.end()`, when its unit leaves the game,
+when the plugin unloads, or when the player moves the camera with the minimap or a camera key.
+The camera then goes back to where it was.
 
 ## input
 

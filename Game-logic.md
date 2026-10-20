@@ -40,7 +40,7 @@ PowerScore = NetWorth + PowerScoreValueOffset
 
   ```
   1v1:       I * (3.49 + 1.38  * (1 - e^(0.06  * (w + 1))))
-  4v4 full:  I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
+  4v4 full: I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
   otherwise: I * (3.49 + 0.8   * (1 - e^(0.08  * (w + 1))))
   ```
 

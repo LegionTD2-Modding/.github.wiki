@@ -5,7 +5,7 @@ Module `proleak.log`.
 Unified logging. `from proleak import log` then `log.info("...")`.
 
 Lines go to the BepInEx console, `ProLeak/logs/<plugin>.log`, the Mods menu log tab and
-the leak stream. `print` and the `logging` module end up in the same place.
+the event stream. `print` and the `logging` module end up in the same place.
 
 **Contents**
 

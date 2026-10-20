@@ -10,7 +10,7 @@ server.
 | `drift_dump` | Write the game members that differ from the build at each start (below). |
 | `authority`, `releases`, `release_key` | Point installs and updates at local files. See [Testing an install locally](Publishing-plugins#testing-an-install-locally). |
 
-In developer mode a [recording](Replaying-your-games) also holds each message's decoded line.
+In developer mode a [recording](Replay-your-games) also holds each message's decoded line.
 
 ## Captures
 

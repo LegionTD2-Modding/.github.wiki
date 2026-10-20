@@ -5,7 +5,7 @@ Module `proleak.settings`.
 Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml), saved between
 sessions and editable from the plugin's Settings form in the Mods menu.
 
-`settings.refresh_seconds` reads the calling plugin's value; `settings.set(key, value)`
+`settings.<key>` reads the calling plugin's value; `settings.set(key, value)`
 validates and saves it.
 
 **Contents**
@@ -59,8 +59,8 @@ Setting(owner, key)
 One setting the plugin declared with [add](API-Plugin-settings#add).
 
 `value` reads the saved value and, when assigned, validates and saves a new one. Pass the
-setting itself where the UI takes a value (`ui.nameplate(unit, name, color=tag_color)`, a
-widget's `bind=`) and it follows every change.
+setting itself where the UI takes a value, such as a widget's `bind=`, and the UI follows
+every change.
 
 ### on_change
 

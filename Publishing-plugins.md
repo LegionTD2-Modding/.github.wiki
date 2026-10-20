@@ -40,7 +40,7 @@ Open a pull request against [registry/plugins.json](https://github.com/LegionTD2
 entry:
 
 ```json
-{"id": "kidev.fighter-names", "repo": "kidev/ltd2-fighter-names", "description": "Names above your fighters."}
+{"id": "my.wave-toast", "repo": "me/ltd2-wave-toast", "description": "Says what each wave is and how your value compares."}
 ```
 
 `id` must equal the id in `plugin.yml`, and `repo` is the GitHub `owner/name`. Each id and
@@ -58,8 +58,8 @@ the previous files back, loads them again and shows the reason.
 Installs and updates leave the plugin's settings (`ProLeak/config/<id>.yml`) and its files in
 `ProLeak/data/<id>/` alone.
 
-Release lookups are cached for one hour in `ProLeak/cache/registry.json`; GitHub allows 60
-unauthenticated API calls per hour from one address.
+ProLeak keeps release lookups for an hour in `ProLeak/cache/registry.json`, because GitHub
+allows 60 unauthenticated API calls per hour from one address.
 
 ## Testing an install locally
 

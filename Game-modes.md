@@ -5,8 +5,8 @@ lane, switches whole systems of the game off, replaces single rules (policies), 
 happens on the server, and drives the game through a server-side `game` object. Everything
 it does not change plays as the official game.
 
-Modes run on the local server only, which needs `dev: true` in `proleak.yml` while it is being
-built.
+Modes run on the [local server](Local-games) only, which for now needs developer mode
+(`dev: true` in [Settings](Settings#developer-mode)).
 
 **Contents**
 
@@ -18,7 +18,7 @@ built.
 - [Server events](#server-events)
 - [The game](#the-game)
 - [Corridor gates](#corridor-gates)
-- [Determinism](#determinism)
+- [Randomness and time](#randomness-and-time)
 - [Budgets and faults](#budgets-and-faults)
 
 ## A first mode
@@ -46,9 +46,9 @@ def bonus(ev):
         player.gold += 10
 ```
 
-The PROLEAK MODES screen of the main menu shows each mode as a card: its `title`, its
-`description` and its `image` (`modes.mode(..., image="art/card.png")`: a PNG or JPG in the
-plugin's folder, at most 2 MB; without one the card shows the game's custom game picture).
+The **ProLeak modes** screen of the main menu shows each mode as a card with its `title`,
+`description` and `image` (`modes.mode(..., image="art/card.png")`, a PNG or JPG of at most
+2 MB in the plugin's folder).
 `modes.play("half")` starts it from the plugin's own code; it raises `ModeError` with the
 reason when the game cannot start.
 
@@ -80,21 +80,11 @@ In `setup`, `game.lanes[slot]` (slots 1 to 8; 1 to 4 are the west team) takes on
 
 A team with nobody on it has no king. The lanes are fixed once the game starts.
 
-ProLeak's basic bot is the Mastermind with one of fourteen playstyles at random. It keeps the
-six fighters of its offer that the game's autopicker scores best (a Yolo or Chaos bot plays
-its own draw) and shows the whole offer in its team's chat a few seconds later. It is paid its
-playstyle's gold and income. At the start of each build phase it places the
-fighters that suit the next wave best (their attack against the wave's armour, over the wave's
-attack against theirs) until its value reaches 92.5% of the wave's recommended value (95% from
-wave 10) plus what its attacker can send; it upgrades
-instead when an upgrade is worth more per gold, and buys workers with what is left. Its fighters
-stand in a block a quarter of the lane back from the front, in staggered rows so each can touch
-six others, with some on the far left and far right to split the wave. It sends with Auto Income, and with Auto Power for the rest of the game once
-a teammate sends by hand or chooses Auto Power. After a wave that hurt its king it buys King
-Regen before the next one, unless a teammate plans to send (Auto Power, a "wants to hire"
-signal, or mercenaries hired this phase worth half the mythium held when it began).
-`modes.bots.basic(king_heal=0.2)` heals only after a wave took more than a fifth of the king's
-life (0, the default: any damage).
+ProLeak's basic bot plays the Mastermind with a random playstyle. Each build phase it builds
+toward the wave's recommended value, upgrades and buys workers, sends mercenaries for income,
+and buys King Regen after a wave that hurt its king. `modes.bots.basic(king_heal=0.2)` makes it
+heal only after a wave that took more than a fifth of the king's life (by default, after any
+damage).
 
 ## Systems
 
@@ -204,18 +194,12 @@ def sturdy_gates(ev):
         ev.game.gate(side).life = 400
 ```
 
-## Determinism
+## Randomness and time
 
-Watching a recording of a mode game is exact whatever the mode's code does: the recording holds
-every message the server sent, and playback sends them again as they were. Each local game also
-has its own seed, made from its mode, its players and its start time, and every random draw of
-the server (combat, bots, sends, `game.random`) comes from it; the recording names the seed, the
-mode and the version of its plugin.
-
-Determinism matters when a game is played again from its commands, by running the server again
-(to take over a recording partway, for example). For that, a mode's code must give the same result
-for the same game: use `game.random`, `game.after`, `game.every` and `game.tick`. The `random` and
-`time` modules give another result on each run.
+Use `game.random`, `game.after`, `game.every` and `game.tick` in a mode rather than Python's
+`random` and `time` modules. They follow the game's own seed and clock, so the same game played
+again from its commands gives the same result. A recording replays exactly whatever the mode
+does.
 
 ## Budgets and faults
 

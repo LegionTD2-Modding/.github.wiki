@@ -85,7 +85,7 @@ Prefer the game events: a plugin built on them keeps working when the game updat
 
 ## Errors
 
-All live in `proleak.errors`.
+Each of them is in `proleak.errors`.
 
 | Exception | Raised when |
 |---|---|

@@ -1,8 +1,8 @@
-# Streaming events
+# Stream events
 
 ProLeak can send its events and log lines to programs outside the game: an OBS overlay, a
-Twitch bot, a script. The leak stream is a WebSocket on `127.0.0.1`; it never slows the game,
-and it is off until you turn it on.
+Twitch bot, a script. The stream is a WebSocket on `127.0.0.1`. It is off until you turn it on,
+and a slow client never slows the game.
 
 **Contents**
 
@@ -41,8 +41,8 @@ new token from `stream.json`.
 - A browser adds an `Origin` header naming the page that connects. Only the origins listed in
   `stream_origins` get in; a page loaded from a local file (an OBS browser source pointing at a
   file) has the origin `null`. Programs that send no `Origin`, such as the Python client, need
-  only the token. Every local file and every sandboxed frame on any website shares the origin
-  `null`, so once it is listed the token is what keeps other pages out.
+  only the token. Every local file and every sandboxed frame on any website has the origin
+  `null` too, so once `null` is listed only the token keeps other pages out.
 - At most 8 clients connect at once.
 - Anyone who can read the game folder can read `stream.json`, and with it the stream (events
   only: the stream takes no commands).
@@ -84,7 +84,7 @@ disconnected.
 
 ## An OBS overlay
 
-An HTML file shown by an OBS browser source. Its URL carries the token,
+This overlay is an HTML file shown by an OBS browser source. Its URL carries the token,
 `file:///path/overlay.html?token=<token>`, copied once from `stream.json` (again after a
 **New token**), and `stream_origins` lists `"null"`:
 
@@ -125,4 +125,4 @@ asyncio.run(main())
 
 ---
 
-[Previous: Replaying your games](Replaying-your-games) | [Next: Local games](Local-games)
+[Previous: Replay your games](Replay-your-games) | [Next: Local games](Local-games)

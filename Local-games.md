@@ -1,8 +1,9 @@
 # Local games
 
-ProLeak runs a Legion TD 2 server inside the game, on your own computer. A local game plays the
-official rules against bots, alone or in teams, with the sandbox, the special modes and the game
-modes plugins add. The official servers never learn of a local game.
+ProLeak comes with its own game server, which runs inside the game on your computer. A local
+game plays the official rules against bots, alone or in teams, with the sandbox, the special
+modes and the [game modes](Game-modes) plugins add. The official servers never learn of a local
+game.
 
 > [!NOTE]
 > **Developer mode**
@@ -41,20 +42,15 @@ local_teams: 2v2
 in slots 2, 5 and 6. The 2v2 map seats two a side; `3v3` and `4v4` need the classic map. Unset,
 you play alone.
 
-Each bot plays its lane as described in [Game modes](Game-modes#lanes): it builds toward the wave's
-recommended value, buys workers, sends mercenaries and heals its king, and plans again when its
-gold or the wave changes. Waves come down every lane, each side's leaks reach its own king, and
-every player's mercenaries cross to the other team.
-
-A leaked unit pays as it does online: its catcher a share of its bounty (a tenth on most waves),
-its leaker part of it back as it dies, and the other team its hourglass gold, most of it to the
-leaker's attacker. The gold left panel counts all of it.
+Each bot builds toward the wave's recommended value, buys workers, sends mercenaries and heals
+its king (see [Game modes](Game-modes#lanes)). Waves, leaks, mercenaries and leak gold work as
+they do online.
 
 ## Picking legions
 
-A local game, like an online one, waits for you to pick a legion. `local_autopick:` picks for a
-player still choosing once `local_autopick_seconds:` (20 by default) remain of wave 1's build
-phase:
+A local game waits for you to pick a legion, like an online one. `local_autopick:` picks for a
+player who has not chosen once `local_autopick_seconds:` (20 by default) remain of wave 1's
+build phase:
 
 | Value | Picks |
 |---|---|
@@ -76,7 +72,7 @@ bot is the Mastermind with one of a bot's fourteen playstyles at random.
 | Key | Meaning |
 |---|---|
 | `local_map` | The map, as its zip in the game's `Maps` folder is named (`legiontd2_2v2`). Unset, the classic map, `legiontd2`. |
-| `local_game_elo` | The game Elo, 0 to 10000. Some rules read it: under 2000, the Mastermind draw usually leaves the Crab Warlock out. Unset, none of them applies. |
+| `local_game_elo` | The game Elo, 0 to 10000, for the few rules that depend on it (such as the Mastermind draw). Unset, those rules use their default. |
 
 ## Sandbox
 
@@ -90,23 +86,22 @@ chat commands work as they do there:
 | `-gold N`, `-mythium N`, `-workers N`, `-income N` | sets that value |
 | `-supply N` | sets the supply cap, up to 100 |
 | `-builder N` | picks the legion of index N, again at any time |
-| `-wave N` | sets the wave to N at any time, with an hour on the timer; past 21 it counts the sudden deaths already gone |
+| `-wave N` | sets the wave to N at any time, with an hour on the timer |
 | `-mana N` | sets the selected unit's mana to N percent of its most |
-| `-nodouble` | turns double workers on or off: with them on, every town trains the double worker once wave 15 is cleared |
+| `-nodouble` | turns double workers (from wave 15) on or off |
 | `-start` | starts the wave in a second |
 | `-clear` | removes the wave's units once all have spawned |
-| `-lockwave` | repeats the wave (again to unlock): each clear gives back the gold and mythium held when it was locked and hires the waiting mercenaries again; workers stop gathering and a leak clears the wave |
+| `-lockwave` | repeats the current wave until used again, with the same gold, mythium and mercenaries each time |
 
 ## Shared middle lanes
 
 On the classic map each pair of neighbouring lanes shares a middle below their ends, and a local
 game lets every player build there from the start.
 
-- A fighter in the middle closes both partners' lanes (in wave 1 it sells their lane fighters at
-  full value); a fighter in a lane closes the middle.
-- When a pair has a fighter in the middle as a wave spawns, both waves walk the empty lanes to
-  the middle's fighters and take 40% less damage from area spells. The pair leaks and clears as
-  one, and their workers gather as the pair's average.
+- A fighter in the middle closes both partners' lanes, and a fighter in a lane closes the
+  middle.
+- When a pair builds in the middle, both waves walk down to it, and the pair leaks and clears
+  as one.
 
 ## Special modes
 
@@ -121,14 +116,9 @@ The mode and any special mode are announced a few seconds after the legion is pi
 <details>
 <summary>Giga Mercs</summary>
 
-Each mercenary a player hires merges into the first of its type still waiting, which grows a
-stack and counts once more for its bounty, the sends and the king's targeting.
-
-Hiring a Brute, Hermit, Honey Bear, Four Eyes, Shaman or Kraken also scales its slow, healing
-aura, honey pot, ramping damage, Blood Rush or stun by the stacks of the mercenary it joined,
-for all of the sender's units of that type; the latest hire of a type sets the value. A
-single hire's values are lower than the plain unit's (one Honey Bear's pot heals 500, the
-plain one 1400).
+Each mercenary a player hires merges into the first one of its type still waiting, which
+grows a stack. Each stack counts for the bounty and the send, and makes some mercenaries'
+abilities stronger (the Brute's slow, the Kraken's stun and a few others).
 
 </details>
 
@@ -161,9 +151,9 @@ Either way the end screen follows. When the client leaves a local game it forget
 so nothing about the game reaches the official servers; the Last Game line of your profile still
 opens its end screen.
 
-Local games can be recorded and watched again like any other: see [Replaying your
-games](Replaying-your-games).
+Local games can be recorded and watched again like any other: see [Replay your
+games](Replay-your-games).
 
 ---
 
-[Previous: Streaming events](Streaming-events) | [Next: Your first plugin](Your-first-plugin)
+[Previous: Stream events](Stream-events) | [Next: Your first plugin](Your-first-plugin)

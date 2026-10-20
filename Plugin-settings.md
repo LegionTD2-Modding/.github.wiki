@@ -8,8 +8,8 @@ from proleak import settings
 
 refresh = settings.add("refresh_seconds", 60, min=10, max=600, label="Refresh every",
                        subtitle="In seconds")
-channel = settings.add("channel", "", label="Channel",
-                       help="The channel name as it appears in its address, without the hash sign")
+greeting = settings.add("greeting", "", label="Greeting",
+                        help="A line said in your chat at the start of each game")
 style = settings.add("style", "small", choices=["small", "large"])
 lanes = settings.add("lanes", ["left"], choices=["left", "middle", "right"], label="Lanes")
 tint = settings.add("tint", "#9146ff", type="color", label="Tint")
@@ -65,13 +65,13 @@ In the form, a right click on a control puts it back to its default.
 | `settings.get(key)`, `settings.set(key, value)`, `settings.as_dict()` | The same by key. |
 | `@settings.on_change` | Calls `fn(key, value)` after any of the plugin's settings changes. |
 
-`on_change` lets a plugin apply a change at once, in a match too.
+With `on_change` a plugin applies a change at once, during a game too.
 
 > [!TIP]
-> **Pass the setting, not its value**
+> **Pass the setting itself**
 >
-> Where the UI takes a value, such as `ui.nameplate(unit, name, color=tint)` or a widget's
-> `bind=`, pass the setting itself: the UI then follows every change.
+> Where the UI takes a value, such as a widget's `bind=`, pass the setting rather than
+> `setting.value`. The UI then follows every change.
 
 ## Where values are saved
 
@@ -87,7 +87,7 @@ Settings can also be declared in `plugin.yml` under `settings:`, with the same `
 ```yaml
 settings:
   refresh_seconds: {type: int, min: 10, max: 600, default: 60, label: Refresh every}
-  channel:         {type: string, default: "", label: Channel}
+  greeting:        {type: string, default: "", label: Greeting}
   style:           {type: choice, values: [small, large], default: small}
   lanes:           {type: multi, values: [left, middle, right], default: [left]}
 ```

@@ -2,7 +2,7 @@
 
 Module `proleak.ui`.
 
-Game UI without HTML: menu entries, pages built from widgets, popups and toasts.
+Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML panels.
 
 Pages are drawn by the game's own React and components. Everything a plugin creates is
 removed when it unloads.
@@ -117,7 +117,7 @@ an action that removes something).
 toggle(label, bind=None, on_change=None)
 ```
 
-A checkbox. `bind` is a [state](API-User-interface#state) or [setting](API-User-interface#setting).
+An On/Off toggle, like the game options. `bind` is a [state](API-User-interface#state) or [setting](API-User-interface#setting).
 
 ## slider
 

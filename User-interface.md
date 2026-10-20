@@ -1,16 +1,15 @@
 # User interface
 
-`proleak.ui` builds game UI from Python widgets, drawn with the game's own components.
-Every menu item, page, popup, panel, script and nameplate belongs to the plugin that made it
-and goes away when that plugin unloads; an open page closes as if the player pressed Back.
-UI works on every server kind.
+`proleak.ui` builds game UI from Python widgets, drawn with the game's own components. UI works
+on every server kind. Everything a plugin shows goes away when the plugin unloads, and an open
+page closes as if the player pressed Back.
 
 **Contents**
 
 - [Menus](#menus)
 - [Pages](#pages)
 - [Popups and toasts](#popups-and-toasts)
-- [Nameplates and world text](#nameplates-and-world-text)
+- [Labels on units](#labels-on-units)
 - [Panels and scripts](#panels-and-scripts)
 
 ## Menus
@@ -26,11 +25,9 @@ ui.game_menu.add("Say hi", on_click=lambda: ui.toast("hi"))
 `add(label, page=None, on_click=None, after=None, before=None, huge=False, badge=None)` takes
 either a page name of the plugin or a callback, and returns an item with `remove()`.
 
-Without `after` or `before`, the item goes at the end of the list, above the launcher's
-promotional tile and above the in-game Quit and Return to game buttons; items from several
-plugins keep their registration order there.
-`after="<name>"` and `before="<name>"` place it next to the game item with that `name`; when
-no item has that name, the default position applies.
+Without `after` or `before` the item goes at the end of the list, above the game's own last
+entries (Quit and Return to game in a match). `after="<name>"` and `before="<name>"` place it
+next to the game item with that name, or at the end when there is none.
 
 ### Unit menu
 
@@ -42,17 +39,13 @@ ui.unit_menu.add("Follow", lambda unit: camera.third_person(unit),
                  when=lambda unit: unit.owner is not None and unit.owner.is_local)
 ```
 
-`ui.unit_menu.add(label, on_click, when=None, alt=False)` adds an entry to the menu a right-click on a
-unit opens, drawn as the game's own right-click menu with the unit's name as its header.
-`on_click(unit)` gets the [world](Players-units-and-game-data) `Unit` the menu was opened on. `when(unit)` decides
-whether the entry shows for that unit; an entry whose `when` raises is left out, and the menu
-does not open when no entry applies. With `alt=True` the entry shows only on Alt + right-click;
-`item.alt` changes that later, for example from a plugin setting. The call returns an item
-with `remove()`.
+`ui.unit_menu.add(label, on_click, when=None, alt=False)` adds an entry to a menu that opens on
+a right-click on a unit. `on_click(unit)` gets the [world](Players-units-and-game-data) `Unit` clicked, and
+`when(unit)` decides whether the entry shows for it. With `alt=True` the entry shows on
+Alt + right-click only. The call returns an item with `remove()`.
 
-A right-click on a unit opens this menu in place of the game's ping wheel when at least one
-entry shows for that click, and that click sends no ping. A right-click on the ground still
-opens the wheel, and so does a plain right-click on a unit when every entry wants Alt.
+When at least one entry shows, the menu replaces the game's ping wheel for that click. A
+right-click on the ground still opens the wheel.
 
 ## Pages
 
@@ -83,23 +76,23 @@ builder again.
 | `heading(s)` | | |
 | `button(label, on_click=None, style="standard", tone=None)` | `style`: `standard`, `emphasized` or `text` (menu buttons), `small` (for lists); a small button's `tone` is `primary` (gold, the main action), `quiet` (dimmed) or `danger` (red, removes something) | `on_click()` |
 | `toggle(label, bind=None, on_change=None)` | an On/Off button like the game options | `on_change(value)` |
-| `slider(label, min, max, step=1, bind=None, on_change=None)` | the game's slider: the value and a track with a round handle to drag (sent on release) | `on_change(value)` |
+| `slider(label, min, max, step=1, bind=None, on_change=None)` | the game's slider; the value is sent on release | `on_change(value)` |
 | `choice(label, options, bind=None, on_change=None)` | `options`: list of strings, in the game's drop-down | `on_change(value)` |
 | `multi(label, options, bind=None, on_change=None)` | a drop-down where any number of `options` are ticked; the value is the ticked list, in option order | `on_change(value)` |
 | `key(label, bind=None, on_change=None)` | a hotkey button: click it, then press a key (Escape cancels); the value is the Unity key name | `on_change(value)` |
-| `color(label, bind=None, on_change=None)` | one line with the `#rrggbb` code; clicking it opens a popup with a saturation and brightness square, a hue strip and a field for an exact code | `on_change(value)` |
+| `color(label, bind=None, on_change=None)` | a `#rrggbb` color with a color picker | `on_change(value)` |
 | `input(label, bind=None, on_change=None)` | reports on Enter or on losing focus | `on_change(value)` |
 | `image(src)` | a path in the game's UI files, such as `hud/img/icons/Gold.png` | |
 | `row(*widgets, align="start")`, `column(*widgets)` | side by side (`align="end"` against the right, `align="split"` with the last one against the right), stacked | |
 | `group(*widgets)` | stacked in a framed box, one entry of a list | |
-| `entry(title, *lines, buttons=(), badge=None, tone="neutral", author=None, version=None)` | a `group` with a heading, lines of text and small buttons; `buttons` is a list of `(label, on_click)` or `(label, on_click, button_tone)`; `badge` is a short status beside the title, coloured by `tone`: `neutral`, `good` (green), `bad` (red) or `busy` (amber); `author` and `version` close the entry as "By author (vversion)" | |
+| `entry(title, *lines, buttons=(), badge=None, tone="neutral", author=None, version=None)` | a `group` with a heading, lines of text and small buttons, as the Mods menu lists plugins; `buttons` holds `(label, on_click)` pairs; `badge` is a short status beside the title, colored by `tone` (`neutral`, `good`, `bad` or `busy`) | |
 | `table(headers, rows)` | lists of strings | |
 | `tab(label, *widgets)` | one tab for `p.tabs` | |
 
 `ui.settings_form()` returns the widgets for every setting the plugin declares (with
 `settings.add` or in `plugin.yml`), the same form the Mods menu shows, ready to add to a page.
-A plugin needs no page of its own for its settings: the Mods menu gives every plugin with
-settings a Settings button.
+A plugin needs no page for its settings: the Mods menu gives every plugin with settings a
+**Settings** button.
 
 `bind` connects an input widget to a value:
 
@@ -122,39 +115,16 @@ ui.toast("Names loaded", header="Overlay", seconds=4)
 `on_result` receives the label of the clicked button. A toast appears with the launcher's
 notifications in the menus and in the game's message feed during a match.
 
-## Nameplates and world text
+## Labels on units
 
 ```python
-tag_color = settings.add("tag_color", "#33ff33", type="color", label="Tag color")
-tag_size = settings.add("tag_size", 1.0, min=0.5, max=3, label="Tag size")
-
-@on("unit.built")
-def tag(ev):
-    if ev.player.is_local:
-        ui.nameplate(ev.unit, "alice", color=tag_color, size=tag_size, name_suffix=True)
+ui.nameplate(unit, "alice", color="#33ff33")
+ui.world_text(x, z, "rally here")
 ```
 
-`ui.nameplate(unit_id, text, color=None, size=1.0, name_suffix=False, spacing=16)` floats a
-label above a unit's health bar. `unit_id` takes an id or a [world](Players-units-and-game-data) `Unit`. Each
-plugin has one label per unit: calling it again for the same unit updates that label and
-returns it.
-
-- The label behaves like part of the unit's health bar: the game scales the bar as the camera
-  zooms, and the label and its gap scale with it. `spacing` is the gap between the top of the
-  bar and the bottom of the label, in the bar's own pixels; a negative value moves the label
-  down onto or below the bar.
-- `color`, `size` and `spacing` take a value, a `Setting` or `ui.setting(key)`. A label bound
-  to a setting restyles itself whenever the setting changes, from code or from the Mods menu.
-- With `name_suffix=True` the text also shows in brackets after the unit's name when the
-  player selects it.
-- During a wave a placed fighter's label follows the unit that fights for it and hides as soon
-  as that unit dies. A label is removed when its unit dies or is sold.
-
-The label has `unit`, `text`, `alive` (False once the game or the plugin removed it),
-`set_text(text)`, `set_style(color=None, size=None, spacing=None)` (`None` keeps the current
-value) and `remove()`. `ui.nameplates(unit=None)` lists the plugin's labels the game still
-shows, or the one on a unit. `ui.world_text(x, z, text, color=None, size=1.0)` places a label
-at a map point. Colors are `"#rrggbb"`.
+`ui.nameplate(unit, text)` shows a text label above a unit's health bar until the unit dies or
+is sold, and `ui.world_text(x, z, text)` places one at a map point. The [User interface
+reference](API-User-interface) lists their options.
 
 ## Panels and scripts
 

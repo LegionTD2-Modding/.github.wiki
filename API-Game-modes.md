@@ -40,7 +40,7 @@ mode(name, *, title, description, image=None, map='legiontd2', players=None)
 Registers a game mode of this plugin; decorates its `setup(game)`.
 
 `setup` runs on the server once, before the first client connects: it sets the lanes, switches
-systems off and replaces policies. The mode gets a card on the PROLEAK MODES screen with its
+systems off and replaces policies. The mode gets a card on the ProLeak modes screen with its
 `title`, its `description` and its `image` (a PNG or JPG in the plugin's folder, at most 2 MB;
 the game's custom game picture when none is given). `play(name)` starts it from code.
 `players` is the players a side the mode is made for.

@@ -1,7 +1,7 @@
 # Installing
 
-ProLeak runs on BepInEx 5. The installers put both into the game folder, verify every
-download against a SHA-256 sum, and can run again over an existing install to upgrade it.
+ProLeak runs on BepInEx 5. The installers put both into the game folder and check every
+download against its SHA-256 sum. Running an installer again over an install upgrades it.
 
 **Contents**
 
@@ -20,7 +20,7 @@ Then set the game's launch option in Steam (Properties, General):
 
     WINEDLLOVERRIDES="winhttp=n,b" %command%
 
-Proton loads its own `winhttp.dll` by default; the override makes it load BepInEx's.
+The override makes Proton load BepInEx's `winhttp.dll` instead of its own.
 
 ## Windows
 
@@ -42,15 +42,10 @@ plugins installed from the registry. The Mods menu title then reads "ProLeak x.y
 available", and the About tab shows the address of the release notes and an **Update
 ProLeak** button.
 
-The update downloads `SHA256SUMS` and its signature `SHA256SUMS.sig` and checks the
-signature against the release keys built into ProLeak; it stops there when the signature does
-not match. It then downloads the release zip, refuses it when its hash differs from the one in
-`SHA256SUMS`, and replaces the ProLeak files that changed: the assemblies in
-`BepInEx/plugins/ProLeak/`, `ProLeak/lib/proleak/`, `ProLeak/python/` and the installers.
-Each replaced file stays as `<name>.old` until the next launch. A failure halfway puts every
-file back. The new version takes effect when the game restarts. The update leaves plugins,
-settings, data and logs alone. The downloads, the hash check, the extraction and the file swap
-run off the game's main thread.
+The update checks that the release is signed with a ProLeak release key and that every
+download matches its sum, and refuses it otherwise. It replaces only ProLeak's own files: your
+plugins, settings, data and logs stay as they are. If it fails halfway, every file is put back.
+The new version runs from the next start of the game.
 
 Plugin updates are covered in [Publishing plugins](Publishing-plugins#updates).
 
@@ -75,18 +70,15 @@ The installer installs BepInEx only when `winhttp.dll` is missing. It records wh
 installed in `ProLeak/.installed`, so uninstalling removes BepInEx too when the installer
 put it there, and leaves a BepInEx you installed yourself in place.
 
-The installer also sets `HideManagerGameObject = true` in `BepInEx/config/BepInEx.cfg`.
-This keeps BepInEx's manager object hidden from the game's scene, so scene loads and object
-searches in the game leave it alone.
+The installer also sets `HideManagerGameObject = true` in `BepInEx/config/BepInEx.cfg`, which
+ProLeak needs to run alongside the game.
 
 ## Uninstalling
 
     ./install.sh --uninstall           # keeps ProLeak/plugins and ProLeak/config
     ./install.sh --uninstall --purge   # removes ProLeak/ entirely
 
-Uninstalling puts `BepInEx.cfg` back as the installer found it: a file the installer created
-is removed, and a `HideManagerGameObject` it switched on is switched off again. BepInEx's logs
-stay.
+Uninstalling puts `BepInEx.cfg` back as the installer found it. BepInEx's logs stay.
 
 ---
 

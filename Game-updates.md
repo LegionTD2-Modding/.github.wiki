@@ -1,7 +1,7 @@
 # Game updates
 
-When the game updates before ProLeak does, ProLeak compares what it uses in the game with what it
-was built against. Anything that changed is off; the rest runs as usual.
+When the game updates before ProLeak does, ProLeak checks what it uses in the game against what
+it was built for. Anything that changed is off, and the rest runs as usual.
 
 | Using something that is off | Raises |
 |---|---|
@@ -14,17 +14,15 @@ version (see [Troubleshooting](Troubleshooting#another-game-version)).
 
 ## What a plugin needs
 
-ProLeak reads each plugin's source (outside `vendor/`) for what it uses from `proleak`, and for
-the event names it writes out in `on("unit.died")`. It does so once, when the game starts, keeps
-the result in `ProLeak/cache/plugin-needs.json`, and reads a plugin again only when its files or
-ProLeak changed.
+ProLeak reads each plugin's source (outside `vendor/`) as the game starts, for what it uses from
+`proleak` and for the event names it writes out, as in `on("unit.died")`.
 
 On a changed game, a plugin that uses something off is `unavailable`, and the Mods menu names the
 use and what changed:
 
     proleak.actions.hire needs actions.hire, which changed in game 26.10b
 
-Once the player runs it anyway, reloading the plugin loads it.
+After the player runs the changed part anyway, reloading the plugin loads it.
 
 A use counts for what it reaches; an import that is never used needs nothing:
 
@@ -36,8 +34,7 @@ A use counts for what it reaches; an import that is never used needs nothing:
 | `getattr(actions, name)`, or `actions` passed or stored | every action |
 | `proleak` passed or stored | everything the package reaches |
 
-When ProLeak cannot follow a use, it counts the whole module or package it came from, so a plugin
-that calls the API directly keeps running when more of the game changed.
+When ProLeak cannot follow a use, it counts the whole module or package it came from.
 
 ## Checking at run time
 

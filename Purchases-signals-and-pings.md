@@ -29,9 +29,9 @@ def short(ev):
 
 ## Requests this player sends
 
-The game checks a purchase the player clicks (gold, mythium, food, cooldown, stock) before it
-sends anything. Each click therefore raises one of two things: the request event below, as
-the request leaves for the server, or `purchase.failed` when the game refused it.
+The game checks a purchase (gold, mythium, food, cooldown, stock) before it sends anything, so
+each click raises either the request event below, as the request leaves for the server, or
+`purchase.failed` when the game refused it.
 
 | Event | Fields | Raised when |
 |---|---|---|
@@ -41,7 +41,7 @@ the request leaves for the server, or `purchase.failed` when the game refused it
 | `upgrade.buying` | `player`, `research`, `level` | Another upgrade is bought (Upgrade Supply) |
 | `roll.rerolling` | `player`, `research`, `level` | The player rerolls their fighter choices (Mastermind) |
 | `unit.selling` | `player`, `units` | Placed fighters are sold |
-| `unit.downgrading` | `player`, `units` | Placed fighters are taken back down their upgrade chain (Downgrade), for a refund of the last step; only in the build phase they were upgraded in, after which the button sells |
+| `unit.downgrading` | `player`, `units` | Placed fighters are downgraded, in the build phase of their upgrade |
 | `spell.choosing` | `player`, `spell`, `sub_spell` | A legion spell is chosen |
 | `spell.placing` | `player`, `spell`, `unit` | The chosen legion spell is put on a fighter |
 | `spell.undoing` | `player`, `spell`, `unit` | The legion spell is taken back off its fighter (only in the build phase it was placed in) |
@@ -61,9 +61,9 @@ the request leaves for the server, or `purchase.failed` when the game refused it
 > as `king_attack_research_id` or `upgrade_supply_research_id`.
 
 Each of these has a pre and a post phase. A pre handler may cancel the request, which keeps it
-from reaching the server; that needs the `actions` capability, so it works in games against
-bots, custom games and local servers and raises `NotAllowedHere` in ranked games (see
-[Server rules](Server-rules)). Watching them works everywhere.
+from reaching the server. Cancelling needs the `actions` capability: it works in games against
+bots, custom games and local games, and raises `NotAllowedHere` in ranked games (see [Server
+rules](Server-rules)). Watching works everywhere.
 
 ## What the game refused
 

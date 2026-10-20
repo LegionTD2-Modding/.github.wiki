@@ -1,14 +1,14 @@
 # Plugin basics
 
 A plugin is a folder in `ProLeak/plugins/` holding a `plugin.yml` and Python files. The folder
-name equals the plugin id. [Your first plugin](Your-first-plugin) walks through making one; this
-page describes each part.
+name is the plugin id. [Your first plugin](Your-first-plugin) makes one step by step; this page
+describes each part.
 
 ```
-ProLeak/plugins/kidev.twitch-names/
+ProLeak/plugins/my.wave-toast/
   plugin.yml        the manifest
   main.py           the entry file
-  names.py          more modules, imported with relative imports
+  waves.py          more modules, imported with relative imports
   vendor/           pure-Python dependencies (optional)
 ```
 
@@ -23,22 +23,20 @@ ProLeak/plugins/kidev.twitch-names/
 ## plugin.yml
 
 ```yaml
-# ProLeak/plugins/kidev.twitch-names/plugin.yml
-id: kidev.twitch-names
-name: Twitch names
+# ProLeak/plugins/my.wave-toast/plugin.yml
+id: my.wave-toast
+name: Wave toast
 version: 1.2.0
-author: kidev
-description: Shows Twitch follower names above your units.
+author: me
+description: Says what each wave is and how your value compares.
 proleak: ">=0.1,<0.2"
 entry: main.py
 depends:
-  - kidev.utils >=1.0
+  - my.utils >=1.0
 update:
-  github: kidev/ltd2-twitch-names
+  github: me/ltd2-wave-toast
 settings:
-  refresh_seconds: {type: int, min: 10, max: 600, default: 60, label: Refresh every}
-  channel:         {type: string, default: "", label: Channel}
-  style:           {type: choice, values: [small, large], default: small}
+  show_toast: {type: bool, default: true, label: Toast each wave}
 ```
 
 | Key | Required | Meaning |
@@ -68,7 +66,7 @@ key or a bad value refuses the plugin, and the Mods menu shows the key and the r
 
 ProLeak imports the entry file inside the package `proleak_plugins.<id>` (with `.` and `-` in
 the id turned into `_`), so files in the plugin folder import each other with relative imports
-(`from .names import parse`). A `vendor/` folder inside the plugin goes on `sys.path` for
+(`from .waves import describe`). A `vendor/` folder inside the plugin goes on `sys.path` for
 pure-Python dependencies.
 
 Two optional functions in the entry file run as the plugin loads and unloads:
@@ -86,13 +84,14 @@ def on_unload():
 |---|---|
 | `id` | The plugin id. |
 | `dir` | The plugin folder. |
-| `settings` | The plugin's settings, read as attributes (`ctx.settings.channel`) or with `get`, `set` and `as_dict`. |
+| `settings` | The plugin's settings, read as attributes (`ctx.settings.show_toast`) or with `get`, `set` and `as_dict`. |
 | `log` | The plugin's logger. |
 | `data_dir` | A folder the plugin may write to: `ProLeak/data/<id>`. |
 
-On unload ProLeak calls `on_unload()`, then releases everything the plugin registered, newest
-first: handlers, commands, timers, threads, menu items, pages, popups, panels, scripts,
-nameplates, key watches and patches. Unloading a plugin unloads its dependents first.
+On unload ProLeak calls `on_unload()`, then removes everything the plugin registered, newest
+first: handlers, chat commands, timers, threads, UI and patches, so `on_unload` only has to
+close what the plugin opened itself, such as files. Unloading a plugin unloads its dependents
+first.
 
 The Mods menu reloads, enables and disables plugins. `proleak.plugins.reload()` reloads the
 calling plugin at the next frame boundary; the handler that called it finishes first. In dev
@@ -117,8 +116,8 @@ raises `BlockingCallOnMainThread`.
 | `on_load`, `on_unload` | 2 s |
 
 Past the budget ProLeak raises `PluginTimeout` inside the handler, lets the game continue with
-the event unchanged, and unloads the plugin as `faulted`. The player can raise a plugin's
-budgets in [Settings](Settings) (`budgets:`).
+the event unchanged, and unloads the plugin as `faulted`. A player can raise one plugin's
+budgets in [Settings](Settings#plugin-time-limits).
 
 An exception in a handler is logged with its traceback, and the event goes on as if that
 handler had done nothing. Five exceptions from one plugin within 10 s unload it as `faulted`.

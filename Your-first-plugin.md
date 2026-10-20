@@ -44,7 +44,7 @@ def announce(ev):
              header=f"Wave {ev.wave}")
 ```
 
-- `@on("wave.started")` calls `announce` each time a wave number shows. [Handling
+- `@on("wave.started")` calls `announce` each time a new wave number shows. [Handling
   events](Handling-events) explains handlers, and [Events](Events) lists every event.
 - `ev.info` is the wave's data record (`data.WaveInfo`): its name, unit, count and recommended
   value.
@@ -111,38 +111,39 @@ covers numbers, choices, colors and keys.
 
 ## A bigger example
 
-This plugin puts a name from a list above each fighter you place, in a color the player picks:
+This plugin keeps a log of the waves you leak, toasts each leak, and lists them on `!leaks`:
 
 ```python
-from proleak import on, settings, ui
+from proleak import chat, on, ui
 
-tag_color = settings.add("tag_color", "#9146ff", type="color", label="Tag color")
-_names = ["alice", "bob", "carol"]
-_carried = {}           # unit id -> name
+_leaks = {}             # wave -> percent leaked
 
 
-@on("unit.built")
-def name_fighter(ev):
-    if not ev.player.is_local:
+@on("game.started")
+def reset(ev):
+    _leaks.clear()
+
+
+@on("player.leaked")
+def record(ev):
+    if not ev.player.is_local or ev.percent == 0:
         return
-    free = [n for n in _names if n not in _carried.values()]
-    if free:
-        _carried[ev.unit.id] = free[0]
-        ui.nameplate(ev.unit, free[0], color=tag_color, name_suffix=True)
+    _leaks[ev.wave] = ev.percent
+    ui.toast(f"You leaked {ev.percent:.0f}% of wave {ev.wave}")
 
 
-@on("unit.sold")
-def free_name(ev):
-    _carried.pop(ev.unit.id, None)
+@chat.command("leaks")
+def leaks(cmd):
+    if not _leaks:
+        cmd.reply("no leaks yet")
+        return
+    cmd.reply(", ".join(f"wave {w}: {p:.0f}%" for w, p in sorted(_leaks.items())))
 ```
 
-- `unit.built` fires once for each fighter any player places; `ev.player.is_local` keeps yours.
-- A fighter keeps its unit id, and so its nameplate, when it is upgraded. During a wave a
-  separate unit fights for the placed fighter; the nameplate follows that unit and comes back
-  after the wave.
-- Selling the fighter removes its nameplate, and `unit.sold` frees the name.
-- Passing the setting itself as `color=` makes the nameplate change color as soon as the
-  player changes the setting.
+- `player.leaked` fires for every player once a wave's leaks are known; `ev.player.is_local`
+  keeps yours.
+- `game.started` empties the log, so each game starts with a new one.
+- Module-level state such as `_leaks` lasts until the plugin reloads.
 
 ## Where to go next
 

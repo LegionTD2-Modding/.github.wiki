@@ -39,12 +39,9 @@ def report(ev):
 | `world.wave_info` | the [`WaveInfo`](#game-data) of the current wave, or None before wave 1 |
 | `world.phase` | `"build"`, `"fight"` or `"none"` |
 
-ProLeak reads the world once per frame and keeps it for the rest of that frame, so reading
-many members in one handler costs one read. A unit that appears or dies during the frame makes
-the next read fresh. Outside a game the lists are empty and the
-lookups return None.
-
-The functions are main-thread only, like the other game APIs.
+Outside a game the lists are empty and the lookups return None. Like the other game APIs,
+these work on the main thread only. Reading many members in one handler is cheap: ProLeak
+reads the world once per frame.
 
 ## Players and teams
 
@@ -76,8 +73,8 @@ A `Player` compares equal to its slot number and converts with `int()`, so
 `Team` has `id`, `players`, `king` (a `Unit`) and `leaked(wave=None)`, the sum of its players'
 leak percent.
 
-A leak percent is the bounty that reached the king as a share of the wave's bounty. Mercenaries
-that leak count too while the wave's bounty leaves them out, so it can pass 100.
+A leak percent is the bounty that reached the king as a share of the wave's bounty. Leaked
+mercenaries count too, so it can pass 100.
 
 ## Units
 
@@ -104,11 +101,10 @@ A placed fighter (`kind == "fighter"`) stays on its tile, hidden, during a wave 
 separate unit (`kind == "wave_fighter"`) to fight. `unit.wave_fighter` and `unit.placed` link the two.
 The placed fighter keeps its handle through the wave, and through an upgrade or a downgrade.
 
-A `Unit` keeps naming the unit it was created for. After that unit dies, or after the game gives
-its id to a new unit, `valid` is False and every other member raises
-`proleak.errors.UnitGone`. An upgrade or a downgrade keeps the unit: its `type` changes and the
-handle stays valid. A `Unit` compares equal to its id and hashes by it, so it works as a
-dictionary key and in `ui.nameplate(unit, ...)`.
+A `Unit` keeps naming the unit it was created for. Once that unit dies, or the game gives its id
+to a new unit, `valid` is False and every other member raises `proleak.errors.UnitGone`. An
+upgrade or a downgrade keeps the unit: its `type` changes and the handle stays valid. A `Unit`
+compares equal to its id and hashes by it, so it works as a dictionary key.
 
 An `Area` has `name`, `owner`, `contains(x, z)` and `units(**filters)`.
 
@@ -133,8 +129,7 @@ optional and combined with "and":
 
 Name comparisons ignore case.
 
-The game records no caster for an area effect. The units an aura touches are the units that
-carry its buff: `world.units(buff="<buff type>")`.
+To find the units an aura touches, look for its buff: `world.units(buff="<buff type>")`.
 
 ## Game data
 
@@ -161,8 +156,8 @@ carry its buff: `world.units(buff="<buff type>")`.
 `targets_fighter` set goes on one fighter; the others apply to the player.
 
 The values come from the tables the game ships, so a balance patch changes them without a
-ProLeak release. ProLeak keeps each record for the session. Early in the main menu, before the game
-has loaded its tables, lookups return None or empty lists.
+ProLeak release. Early in the main menu, before the game has loaded its tables, lookups return
+None or empty lists.
 
 ## Events with objects
 
@@ -174,8 +169,8 @@ is the data record of the event's first unit type or wave field (for `unit.upgra
 type). A unit that has already left the world is still a handle with its `id`, with `valid`
 False.
 
-These events come from comparing one frame of the world with the next, after the game has
-acted, so they have no pre phase:
+ProLeak raises these events by comparing the world from one frame to the next, after the game
+has acted, so they have no pre phase:
 
 | Event | Fields |
 |---|---|
@@ -195,18 +190,13 @@ acted, so they have no pre phase:
 | `king.upgraded` | `player`, `team`, `upgrade` (`attack`, `regen` or `spell`), `level` |
 | `player.disconnected`, `player.reconnected`, `player.afk` | `player` |
 
-The comparison runs only while a plugin listens to one of these events. The first frame of a
-game, and the first after a reconnect, sets the baseline and fires nothing.
-
-`mercenary.sent` fires when a wave starts, as the server tells each client what every player
-receives that wave; a player's sent mercenaries are what the player they attack received.
-`mercenary.hired` fires the moment a player hires one.
+`mercenary.sent` fires when a wave starts; `mercenary.hired` fires the moment a player hires
+one.
 
 `unit.sold` (`player`, `unit`, `type`) fires when a placed fighter of yours or a teammate's
-leaves the grid: sold, or removed by the game. Enemy fighters are left out: the game hides them
-the same way whenever their lane goes out of view.
-`fighter.died` (`unit`, `placed`, `player`, `wave`) fires when a wave fighter dies, with the
-placed fighter it fought for.
+leaves the grid, sold or removed by the game. The client cannot tell an enemy's sale from its
+lane going out of view, so enemy fighters are left out. `fighter.died` (`unit`, `placed`,
+`player`, `wave`) fires when a wave fighter dies, with the placed fighter it fought for.
 
 ## Examples
 
@@ -222,9 +212,9 @@ The fighter carrying your legion spell:
 
 ```python
 @on("spell.placed")
-def mark(ev):
+def placed(ev):
     if ev.player.is_local:
-        ui.nameplate(ev.unit, ev.spell.name, color="#ffd700")
+        log.info(f"{ev.spell.name} is on {ev.unit.name}")
 ```
 
 A warning when your team leaks:

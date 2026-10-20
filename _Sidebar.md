@@ -9,8 +9,8 @@
 
 **Features**
 
-- [Replaying your games](Replaying-your-games)
-- [Streaming events](Streaming-events)
+- [Replay your games](Replay-your-games)
+- [Stream events](Stream-events)
 - [Local games](Local-games)
 
 **Tutorial**
