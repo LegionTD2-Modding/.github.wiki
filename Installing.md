@@ -30,8 +30,8 @@ The override makes Proton load BepInEx's `winhttp.dll` instead of its own.
 
 | [install.ps1](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.ps1) | [install.sh](https://github.com/LegionTD2-Modding/ProLeak/blob/main/install.sh) | Effect |
 |---|---|---|
-| `-Game DIR` | `--game DIR` | Game folder. Without it, the installer reads Steam's `libraryfolders.vdf`. |
-| `-Version vX.Y.Z` | `--version vX.Y.Z` | Release to install. The default is the latest release. |
+| <code>-Game&nbsp;DIR</code> | <code>--game&nbsp;DIR</code> | Game folder. Without it, the installer reads Steam's `libraryfolders.vdf`. |
+| <code>-Version&nbsp;vX.Y.Z</code> | <code>--version&nbsp;vX.Y.Z</code> | Release to install. The default is the latest release. |
 | `-Uninstall` | `--uninstall` | Remove the files the installer put in place. |
 | `-Purge` | `--purge` | With uninstall: remove the whole `ProLeak` folder too. |
 
@@ -39,8 +39,8 @@ The override makes Proton load BepInEx's `winhttp.dll` instead of its own.
 
 At startup ProLeak checks GitHub for a newer ProLeak release and for newer releases of the
 plugins installed from the registry. The Mods menu title then reads "ProLeak x.y.z
-available", and the About tab shows the address of the release notes and an **Update
-ProLeak** button.
+available", and its last tab (the ProLeak logo, at the right end of the tabs) shows the address
+of the release notes and an **Update ProLeak** button.
 
 The update checks that the release is signed with a ProLeak release key and that every
 download matches its sum, and refuses it otherwise. It replaces only ProLeak's own files: your
@@ -70,7 +70,7 @@ The installer installs BepInEx only when `winhttp.dll` is missing. It records wh
 installed in `ProLeak/.installed`, so uninstalling removes BepInEx too when the installer
 put it there, and leaves a BepInEx you installed yourself in place.
 
-The installer also sets `HideManagerGameObject = true` in `BepInEx/config/BepInEx.cfg`, which
+The installer also sets <code>HideManagerGameObject&nbsp;=&nbsp;true</code> in `BepInEx/config/BepInEx.cfg`, which
 ProLeak needs to run alongside the game.
 
 ## Uninstalling

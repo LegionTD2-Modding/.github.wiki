@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Import | `from proleak import log` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;log</code> |
 
-Unified logging. `from proleak import log` then `log.info("...")`.
+Unified logging. <code>from&nbsp;proleak&nbsp;import&nbsp;log</code> then `log.info("...")`.
 
 ## Classes
 

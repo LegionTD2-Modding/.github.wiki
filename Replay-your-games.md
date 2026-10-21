@@ -13,17 +13,17 @@ and share.
 
 ## Recording your games
 
-Turn on Mods > Recordings > **Start recording games**, or set `record: true` in
+Turn on <code>Mods&nbsp;&gt;&nbsp;Recordings&nbsp;&gt;&nbsp;Start&nbsp;recording&nbsp;games</code>, or set <code>record:&nbsp;true</code> in
 `ProLeak/config/proleak.yml`. The setting applies from the next game, so a recording always
 starts at the start of its game. If the connection drops and you rejoin the same game, the
 recording goes on in the same file.
 
-Each game becomes `ProLeak/recordings/<date>-<time>-<game id>.ltd2demo`. A toast ("Game saved")
+Each game becomes <code>ProLeak/recordings/&lt;date&gt;-&lt;time&gt;-&lt;game&nbsp;id&gt;.ltd2demo</code>. A toast ("Game saved")
 says when the file is complete, or why it could not be written.
 
 ## Watching a recording
 
-Mods > Recordings lists your newest recordings like the game's match history: the result, the
+<code>Mods&nbsp;&gt;&nbsp;Recordings</code> lists your newest recordings like the game's match history: the result, the
 queue, the last wave and the date, then your value, workers, income, leaks, build and legion.
 Each game has three buttons:
 
@@ -31,11 +31,11 @@ Each game has three buttons:
 - **Watch as player** shows it from the recorded player's seat, with their HUD.
 - **Delete** removes the file, after asking.
 
-The game's own match history (Profile > Match History) also gets a **Watch** button at the right
+The game's own match history (<code>Profile&nbsp;&gt;&nbsp;Match&nbsp;History</code>) also gets a **Watch** button at the right
 end of each game that has a recording.
 
 During playback a bar beside the top bar has **Pause**, **Play**, **Slower** and **Faster**
-(0.5x to 8x). Chat commands do the same: `-speed 2`, `-pause`, `-resume` and `-leave`. Once the
+(0.5x to 8x). Chat commands do the same: <code>-speed&nbsp;2</code>, `-pause`, `-resume` and `-leave`. Once the
 recording has run out, **Quit** appears. Seeking back is not supported yet: leave and watch
 again to start over.
 
@@ -89,7 +89,7 @@ message.
     dotnet run --project tools/DemoInfo -- recordings/20261014-213005-abc123.ltd2demo
 
 It exits with 0 for a whole file, 1 for a cut or damaged one and 2 for a file it cannot read.
-With `--against 26.10a` it also says whether the recording plays on that game version, from the
+With <code>--against&nbsp;26.10a</code> it also says whether the recording plays on that game version, from the
 message formats ProLeak recorded for it.
 
 ### The file format
@@ -97,7 +97,7 @@ message formats ProLeak recorded for it.
 All integers are little endian; a varint is an unsigned LEB128 number and a
 signed varint is its zigzag form.
 
-```
+```ebnf
 file    := magic header chunk* index footer trailer
 magic   := "LTD2DEMO" u16(version, 1)
 header  := u32(length) JSON
@@ -114,10 +114,10 @@ or 256 KiB of records.
 
 | Kind | Body |
 |---|---|
-| 0, a server message | `u8(tag) varint(subject) varint(length) bytes`: the message's payload as received |
+| 0, a server message | <code>u8(tag)&nbsp;varint(subject)&nbsp;varint(length)&nbsp;bytes</code>: the message's payload as received |
 | 1, a client message | the same, with the payload as the game encodes it |
-| 2, a dev line | `varint(length) UTF-8 JSON`: the decoded message, written in dev mode only |
-| 3 to 15 | `varint(length) bytes`, reserved: a reader skips them |
+| 2, a dev line | <code>varint(length)&nbsp;UTF-8&nbsp;JSON</code>: the decoded message, written in dev mode only |
+| 3 to 15 | <code>varint(length)&nbsp;bytes</code>, reserved: a reader skips them |
 
 The header's keys are `format`, `game_version`, `proleak_version`, `map`, `queue`, `slot`
 (the local player's index in `slot_ids`), `slot_ids`, `local`, `dev`, `builder_types` and

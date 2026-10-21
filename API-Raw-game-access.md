@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import advanced` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;advanced</code> |
 
 Raw access to the game, for what the event API does not cover.
 
@@ -36,7 +36,7 @@ Names follow the game and change between game versions.
 
 Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix.
 
-`pre(instance, args)` may return False to skip the original; `post(instance, args,
+<code>pre(instance,&nbsp;args)</code> may return False to skip the original; `post(instance, args,
 result)` sees the return value.
 
 <a id="type"></a>

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import errors` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;errors</code> |
 
 Exceptions raised by the ProLeak API.
 
@@ -121,7 +121,7 @@ Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 ### Detailed description
 
-The player can run it anyway from Mods > Advanced > Game version.
+The player can run it anyway from <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code>.
 
 <a id="actionunavailable-class"></a>
 
@@ -173,7 +173,7 @@ Inherits <code>BaseException</code>.
 
 ### Detailed description
 
-Derives from BaseException so `except Exception` cannot swallow it.
+Derives from BaseException so <code>except&nbsp;Exception</code> cannot swallow it.
 
 <a id="modeerror-class"></a>
 
@@ -201,4 +201,4 @@ Inherits <code>BaseException</code>.
 
 ---
 
-[Previous: Chat](API-Chat) | [Next: Game data](API-Game-data)
+[Previous: Cosmetics](API-Cosmetics) | [Next: Game data](API-Game-data)

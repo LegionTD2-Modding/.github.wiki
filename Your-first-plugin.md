@@ -62,7 +62,7 @@ After a change to `main.py`, press **Reload** on the plugin in the Mods page.
 > [!TIP]
 > **Reload on save**
 >
-> With `dev: true` in `ProLeak/config/proleak.yml`, ProLeak reloads a plugin each time a file
+> With <code>dev:&nbsp;true</code> in `ProLeak/config/proleak.yml`, ProLeak reloads a plugin each time a file
 > in its folder changes. Save `main.py` and the new code runs at once.
 
 When something goes wrong the plugin shows another state with the reason, and its traceback

@@ -8,7 +8,7 @@ game.
 > [!NOTE]
 > **Developer mode**
 >
-> Local games are part of developer mode for now: set `dev: true` in
+> Local games are part of developer mode for now: set <code>dev:&nbsp;true</code> in
 > `ProLeak/config/proleak.yml` (see [Settings](Settings#developer-mode)).
 
 **Contents**
@@ -24,9 +24,9 @@ game.
 
 ## Starting a game
 
-1. In the main menu, open **More game modes**.
-2. Pick a card: **Legion TD 2** plays the game as the official server does; each other card is a
-   [game mode](Game-modes) from a plugin.
+1. In the main menu, open **Solo & Co-op**.
+2. Pick a card after the game's own: **Legion TD 2** plays the game as the official server does;
+   each other card is a [game mode](Game-modes) from a plugin.
 3. The game is prepared, and the loading screen opens with ProLeak's logo.
 
 The `local_*` keys of `ProLeak/config/proleak.yml` set up local games. ProLeak reads the file as
@@ -76,18 +76,18 @@ bot is the Mastermind with one of a bot's fourteen playstyles at random.
 
 ## Sandbox
 
-`local_sandbox: true` plays the game as the official sandbox: 10000 gold and mythium, a supply
+<code>local&#95;sandbox:&nbsp;true</code> plays the game as the official sandbox: 10000 gold and mythium, a supply
 cap of 100, an hour to build before the first wave, sales at full value and the debug bar. Its
 chat commands work as they do there:
 
 | Command | Does |
 |---|---|
 | `greedisgood` | +10000 gold and mythium, supply cap 100 |
-| `-gold N`, `-mythium N`, `-workers N`, `-income N` | sets that value |
-| `-supply N` | sets the supply cap, up to 100 |
-| `-builder N` | picks the legion of index N, again at any time |
-| `-wave N` | sets the wave to N at any time, with an hour on the timer |
-| `-mana N` | sets the selected unit's mana to N percent of its most |
+| <code>-gold&nbsp;N</code>, <code>-mythium&nbsp;N</code>, <code>-workers&nbsp;N</code>, <code>-income&nbsp;N</code> | sets that value |
+| <code>-supply&nbsp;N</code> | sets the supply cap, up to 100 |
+| <code>-builder&nbsp;N</code> | picks the legion of index N, again at any time |
+| <code>-wave&nbsp;N</code> | sets the wave to N at any time, with an hour on the timer |
+| <code>-mana&nbsp;N</code> | sets the selected unit's mana to N percent of its most |
 | `-nodouble` | turns double workers (from wave 15) on or off |
 | `-start` | starts the wave in a second |
 | `-clear` | removes the wave's units once all have spawned |
@@ -107,9 +107,9 @@ game lets every player build there from the start.
 
 | Key | Mode |
 |---|---|
-| `local_special_mode: giga_mercs` | Giga Mercs |
-| `local_gold_rush: true` | Gold Rush (any map but the 2v2 one) |
-| `local_income_and_chill: true` | Income and Chill |
+| <code>local&#95;special&#95;mode:&nbsp;giga&#95;mercs</code> | Giga Mercs |
+| <code>local&#95;gold&#95;rush:&nbsp;true</code> | Gold Rush (any map but the 2v2 one) |
+| <code>local&#95;income&#95;and&#95;chill:&nbsp;true</code> | Income and Chill |
 
 The mode and any special mode are announced a few seconds after the legion is picked.
 

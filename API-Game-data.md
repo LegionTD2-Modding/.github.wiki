@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import data` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;data</code> |
 
 The game's data: units, legions, waves, mercenaries, legion spells, masterminds, king upgrades.
 

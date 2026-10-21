@@ -58,17 +58,17 @@ reads the world once per frame.
 | `mastermind` | `MastermindInfo` of the playstyle, or None |
 | `spell` | `SpellInfo` of the chosen legion spell, or None |
 | `rolls` | `[UnitInfo]` the player can build (Mastermind roll) |
-| `king_upgrades` | `{"attack": n, "regen": n, "spell": n}`, the levels bought |
+| `king_upgrades` | <code>{"attack":&nbsp;n,&nbsp;"regen":&nbsp;n,&nbsp;"spell":&nbsp;n}</code>, the levels bought |
 | `lane` | the player's lane as an [`Area`](#units) |
 | `units(**filters)` | the units the player owns |
-| `fighters(**filters)` | the placed fighters, as `units(kind="fighter", ...)` |
+| `fighters(**filters)` | the placed fighters, as <code>units(kind="fighter",&nbsp;...)</code> |
 | `workers_units()` | the worker units |
 | `mercenaries_sent(wave=None)`, `mercenaries_received(wave=None)` | `[UnitInfo]` for one wave, or for all |
 | `leaked(wave=None)` | leaked percent for a wave (the current one by default) |
 | `selected()` | the units you have selected; empty for other players, whose selection the client never receives |
 
 A `Player` compares equal to its slot number and converts with `int()`, so
-`ev.player == 3` and `world.player(3) == 3` both hold.
+<code>ev.player&nbsp;==&nbsp;3</code> and <code>world.player(3)&nbsp;==&nbsp;3</code> both hold.
 
 `Team` has `id`, `players`, `king` (a `Unit`) and `leaked(wave=None)`, the sum of its players'
 leak percent.
@@ -89,7 +89,7 @@ mercenaries count too, so it can pass 100.
 | `hp`, `max_hp`, `mana`, `max_mana`, `x`, `z`, `alive` | state now |
 | `upgrades` | the unit's upgrade ids |
 | `researches` | the game's ids (research ids) of the upgrades that apply to the unit, such as the king upgrades |
-| `buffs` | `{buff_type: stacks}` |
+| `buffs` | <code>{buff&#95;type:&nbsp;stacks}</code> |
 | `abilities` | abilities added to the unit, legion spells among them |
 | `spell` | the `SpellInfo` of the legion spell placed on this fighter, or None |
 | `target`, `targeted_by` | the unit it attacks (or None), the units attacking it |
@@ -97,8 +97,8 @@ mercenaries count too, so it can pass 100.
 | `area` | the lane the unit stands in, or None |
 | `valid` | False once the unit died or its id went to another unit |
 
-A placed fighter (`kind == "fighter"`) stays on its tile, hidden, during a wave and sends a
-separate unit (`kind == "wave_fighter"`) to fight. `unit.wave_fighter` and `unit.placed` link the two.
+A placed fighter (<code>kind&nbsp;==&nbsp;"fighter"</code>) stays on its tile, hidden, during a wave and sends a
+separate unit (<code>kind&nbsp;==&nbsp;"wave&#95;fighter"</code>) to fight. `unit.wave_fighter` and `unit.placed` link the two.
 The placed fighter keeps its handle through the wave, and through an upgrade or a downgrade.
 
 A `Unit` keeps naming the unit it was created for. Once that unit dies, or the game gives its id
@@ -106,7 +106,7 @@ to a new unit, `valid` is False and every other member raises `proleak.errors.Un
 upgrade or a downgrade keeps the unit: its `type` changes and the handle stays valid. A `Unit`
 compares equal to its id and hashes by it, so it works as a dictionary key.
 
-An `Area` has `name`, `owner`, `contains(x, z)` and `units(**filters)`.
+An `Area` has `name`, `owner`, <code>contains(x,&nbsp;z)</code> and `units(**filters)`.
 
 ## Filters
 
@@ -124,12 +124,12 @@ optional and combined with "and":
 | `buff` | units carrying that buff type |
 | `owner` | units of that `Player` or slot |
 | `wave=True` | wave units, the same as `kind="wave"` (mercenaries have their own kind) |
-| `near=(x, z, radius)` | units within `radius` of the point |
+| <code>near=(x,&nbsp;z,&nbsp;radius)</code> | units within `radius` of the point |
 | `where` | units for which the callable returns True |
 
 Name comparisons ignore case.
 
-To find the units an aura touches, look for its buff: `world.units(buff="<buff type>")`.
+To find the units an aura touches, look for its buff: <code>world.units(buff="&lt;buff&nbsp;type&gt;")</code>.
 
 ## Game data
 

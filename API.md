@@ -7,11 +7,12 @@ Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/Leg
 | [Background tasks](API-Background-tasks) | `proleak.tasks` | Background work that never blocks the game. |
 | [Camera](API-Camera) | `proleak.camera` | Read the game camera; moving it, and riding a unit in first person, needs the `actions` capability (local games only). |
 | [Chat](API-Chat) | `proleak.chat` | Chat commands and messages. |
+| [Cosmetics](API-Cosmetics) | `proleak.cosmetics` | What this player hears and sees of the game: music, sounds, the map's decorations and effects. |
 | [Errors](API-Errors) | `proleak.errors` | Exceptions raised by the ProLeak API. |
 | [Game data](API-Game-data) | `proleak.data` | The game's data: units, legions, waves, mercenaries, legion spells, masterminds, king upgrades. |
 | [Game modes](API-Game-modes) | `proleak.modes` | Game modes: your own rules on ProLeak's local server. |
 | [Game state](API-Game-state) | `proleak.game` | Read-only view of the game: players and units. Main thread only. |
-| [Logging](API-Logging) | `proleak.log` | Unified logging. `from proleak import log` then `log.info("...")`. |
+| [Logging](API-Logging) | `proleak.log` | Unified logging. <code>from&nbsp;proleak&nbsp;import&nbsp;log</code> then `log.info("...")`. |
 | [Mouse and keyboard](API-Mouse-and-keyboard) | `proleak.input` | Mouse and keyboard hooks. Handlers observe; they cannot block the game's own input. |
 | [Player actions](API-Player-actions) | `proleak.actions` | Act as the player. Needs the `actions` capability (local servers). |
 | [Plugin lifecycle](API-Plugin-lifecycle) | `proleak.plugins` | The calling plugin's own lifecycle. |
@@ -76,7 +77,7 @@ One dispatch of an event, given to each handler.
 
 ### Detailed description
 
-Read and write the event's fields as attributes (`ev.unit`, `ev.gold = 0`); the events pages
+Read and write the event's fields as attributes (`ev.unit`, <code>ev.gold&nbsp;=&nbsp;0</code>); the events pages
 list each event's fields. The object is valid only while the handler runs.
 
 ### Property documentation

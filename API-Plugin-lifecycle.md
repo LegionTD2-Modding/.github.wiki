@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import plugins` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;plugins</code> |
 
 The calling plugin's own lifecycle.
 

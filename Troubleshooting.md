@@ -41,16 +41,16 @@ The Mods menu shows each plugin's state, with a reason for every state except `l
 
 | Message | Meaning |
 |---|---|
-| `the plugin registry could not be reached` | GitHub did not answer. Installed plugins keep running; the Browse tab lists nothing until the next start. |
-| `needs ProLeak >=x.y` | The release's `proleak:` range excludes this ProLeak version. Update ProLeak first. |
-| `tag vX does not match plugin.yml Y` | The plugin's author tagged the release wrongly. Nothing was installed. |
-| `a plugin with the id X is already installed by hand` | Remove `ProLeak/plugins/<id>` to install the registry version. |
-| `Install failed: ...` in the Browse tab | The download failed or the release was refused. Nothing was installed. |
-| `Update failed: ...` on a plugin | The download failed or the release was refused, and nothing changed; or the new version did not load, and the previous version was put back and loaded again. The text after the colon says which. |
-| `SHA256SUMS does not carry a valid signature from a ProLeak release key` | The release was not signed with a ProLeak release key. Nothing was installed or changed. |
-| `this ProLeak build has no release key to check updates with` | This copy of ProLeak cannot check signatures. Run the installer to update. |
-| `checksum mismatch` on a ProLeak update | The download was damaged or altered. Nothing changed; try again later. |
-| `a ProLeak update was interrupted; the previous version was restored; restart the game to run it` | The game closed while files were being replaced. This start put the previous version back and left ProLeak off for the session; the next start runs it. |
+| <code>the&nbsp;plugin&nbsp;registry&nbsp;could&nbsp;not&nbsp;be&nbsp;reached</code> | GitHub did not answer. Installed plugins keep running; the Browse tab lists nothing until the next start. |
+| <code>needs&nbsp;ProLeak&nbsp;&gt;=x.y</code> | The release's `proleak:` range excludes this ProLeak version. Update ProLeak first. |
+| <code>tag&nbsp;vX&nbsp;does&nbsp;not&nbsp;match&nbsp;plugin.yml&nbsp;Y</code> | The plugin's author tagged the release wrongly. Nothing was installed. |
+| <code>a&nbsp;plugin&nbsp;with&nbsp;the&nbsp;id&nbsp;X&nbsp;is&nbsp;already&nbsp;installed&nbsp;by&nbsp;hand</code> | Remove `ProLeak/plugins/<id>` to install the registry version. |
+| <code>Install&nbsp;failed:&nbsp;...</code> in the Browse tab | The download failed or the release was refused. Nothing was installed. |
+| <code>Update&nbsp;failed:&nbsp;...</code> on a plugin | The download failed or the release was refused, and nothing changed; or the new version did not load, and the previous version was put back and loaded again. The text after the colon says which. |
+| <code>SHA256SUMS&nbsp;does&nbsp;not&nbsp;carry&nbsp;a&nbsp;valid&nbsp;signature&nbsp;from&nbsp;a&nbsp;ProLeak&nbsp;release&nbsp;key</code> | The release was not signed with a ProLeak release key. Nothing was installed or changed. |
+| <code>this&nbsp;ProLeak&nbsp;build&nbsp;has&nbsp;no&nbsp;release&nbsp;key&nbsp;to&nbsp;check&nbsp;updates&nbsp;with</code> | This copy of ProLeak cannot check signatures. Run the installer to update. |
+| <code>checksum&nbsp;mismatch</code> on a ProLeak update | The download was damaged or altered. Nothing changed; try again later. |
+| <code>a&nbsp;ProLeak&nbsp;update&nbsp;was&nbsp;interrupted;&nbsp;the&nbsp;previous&nbsp;version&nbsp;was&nbsp;restored;&nbsp;restart&nbsp;the&nbsp;game&nbsp;to&nbsp;run&nbsp;it</code> | The game closed while files were being replaced. This start put the previous version back and left ProLeak off for the session; the next start runs it. |
 
 ## Another game version
 
@@ -59,8 +59,8 @@ The Mods menu shows each plugin's state, with a reason for every state except `l
 
 The game updated after this ProLeak was built. At start ProLeak checks every part of the game it
 uses, and switches off only the features that depend on a part that changed (an event, a
-player action, the recorder, and so on). The rest works as usual. Mods > Advanced > Game
-version lists each feature that is off and why.
+player action, the recorder, and so on). The rest works as usual.
+<code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code> lists each feature that is off and why.
 
 | State | Meaning |
 |---|---|
@@ -82,8 +82,8 @@ anyway in `ProLeak/config/run-anyway.json`:
 The recorder is the exception: if the game changed how it logs in, recording stays off and
 cannot be run anyway, so a recording never holds your login.
 
-`the server sent X (2, 371), which ProLeak does not know` means the server sends a message this
-ProLeak was not built for. `the game left 4 bytes of X unread` means a message's format changed;
+<code>the&nbsp;server&nbsp;sent&nbsp;X&nbsp;(2,&nbsp;371),&nbsp;which&nbsp;ProLeak&nbsp;does&nbsp;not&nbsp;know</code> means the server sends a message this
+ProLeak was not built for. <code>the&nbsp;game&nbsp;left&nbsp;4&nbsp;bytes&nbsp;of&nbsp;X&nbsp;unread</code> means a message's format changed;
 recordings that hold it do not play back. A ProLeak release built for the new game version
 fixes all of these.
 

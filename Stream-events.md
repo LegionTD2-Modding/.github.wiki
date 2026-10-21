@@ -14,7 +14,7 @@ and a slow client never slows the game.
 
 ## Turning it on
 
-In the game, Mods > Advanced > **Turn on the stream**. The setting is saved, so the stream starts
+In the game, <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Turn&nbsp;on&nbsp;the&nbsp;stream</code>. The setting is saved, so the stream starts
 with the game from then on. In `ProLeak/config/proleak.yml`:
 
 ```yaml
@@ -30,7 +30,7 @@ While the stream listens, ProLeak keeps `ProLeak/data/stream.json`:
 ```
 
 The file is removed when the stream stops. The token is made the first time the stream starts
-and kept, as `stream_token` in `proleak.yml`, until you press **New token** in Mods > Advanced.
+and kept, as `stream_token` in `proleak.yml`, until you press **New token** in <code>Mods&nbsp;&gt;&nbsp;Advanced</code>.
 A new token disconnects every client that used the old one; clients connect again with the
 new token from `stream.json`.
 

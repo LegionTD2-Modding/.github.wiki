@@ -60,10 +60,10 @@ In the form, a right click on a control puts it back to its default.
 | Code | Does |
 |---|---|
 | `setting.value` | The saved value. |
-| `setting.value = x` | Validates and saves a new value (`ValueError` when it is out of range). |
+| <code>setting.value&nbsp;=&nbsp;x</code> | Validates and saves a new value (`ValueError` when it is out of range). |
 | `@setting.on_change` | Calls `fn(value)` after the setting changes, from code or from the Mods menu. |
-| `settings.get(key)`, `settings.set(key, value)`, `settings.as_dict()` | The same by key. |
-| `@settings.on_change` | Calls `fn(key, value)` after any of the plugin's settings changes. |
+| `settings.get(key)`, <code>settings.set(key,&nbsp;value)</code>, `settings.as_dict()` | The same by key. |
+| `@settings.on_change` | Calls <code>fn(key,&nbsp;value)</code> after any of the plugin's settings changes. |
 
 With `on_change` a plugin applies a change at once, during a game too.
 

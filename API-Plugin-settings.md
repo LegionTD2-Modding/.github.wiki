@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import settings` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;settings</code> |
 
 Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml), saved between sessions and editable from the plugin's Settings form in the Mods menu.
 
@@ -21,11 +21,11 @@ Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml)
 | <code>object</code> | <code><a href="#get"><b>get</b></a>(key: str, default: object = None)</code> | Value of `key` for the calling plugin. |
 | <code>None</code> | <code><a href="#set"><b>set</b></a>(key: str, value: object)</code> | Set `key` for the calling plugin. |
 | <code>dict[str, object]</code> | <code><a href="#as_dict"><b>as_dict</b></a>()</code> | All settings of the calling plugin. |
-| <code>Callable[[str, object], None]</code> | <code><a href="#on_change"><b>on_change</b></a>(fn: Callable[[str, object], None])</code> | Decorator: call `fn(key, value)` after one of the calling plugin's settings changes, from code or from the Mods menu. |
+| <code>Callable[[str, object], None]</code> | <code><a href="#on_change"><b>on_change</b></a>(fn: Callable[[str, object], None])</code> | Decorator: call <code>fn(key,&nbsp;value)</code> after one of the calling plugin's settings changes, from code or from the Mods menu. |
 
 ## Detailed description
 
-`settings.<key>` reads the calling plugin's value; `settings.set(key, value)`
+`settings.<key>` reads the calling plugin's value; <code>settings.set(key,&nbsp;value)</code>
 validates and saves it.
 
 ## Function documentation
@@ -82,7 +82,7 @@ All settings of the calling plugin.
 
 <pre><b>on_change</b>(fn: Callable[[str, object], None]) -&gt; Callable[[str, object], None]</pre>
 
-Decorator: call `fn(key, value)` after one of the calling plugin's settings changes, from
+Decorator: call <code>fn(key,&nbsp;value)</code> after one of the calling plugin's settings changes, from
 code or from the Mods menu.
 
 <a id="settings-class"></a>

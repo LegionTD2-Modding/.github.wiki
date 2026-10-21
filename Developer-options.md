@@ -1,6 +1,6 @@
 # Developer options
 
-These keys of `ProLeak/config/proleak.yml` apply in developer mode only (`dev: true`, see
+These keys of `ProLeak/config/proleak.yml` apply in developer mode only (<code>dev:&nbsp;true</code>, see
 [Settings](Settings#developer-mode)). They help with work on ProLeak itself and on the local
 server.
 
@@ -14,7 +14,7 @@ In developer mode a [recording](Replay-your-games) also holds each message's dec
 
 ## Captures
 
-`capture: true` records each game to `ProLeak/captures/<date>-<time>-<game id>.jsonl`, one JSON
+<code>capture:&nbsp;true</code> records each game to <code>ProLeak/captures/&lt;date&gt;-&lt;time&gt;-&lt;game&nbsp;id&gt;.jsonl</code>, one JSON
 object per line:
 
 | Line | Holds |
@@ -38,12 +38,12 @@ extracts for the capture's game version.
 
 ## Drift dumps
 
-`drift_dump: true` fingerprints every game member and message ProLeak depends on again at
+<code>drift&#95;dump:&nbsp;true</code> fingerprints every game member and message ProLeak depends on again at
 startup, whatever the game files' hashes say, and writes those whose print differs from the
 build's to `ProLeak/logs/drift-dump.txt`, each with the lines behind every hash. The check adds
 about a second to startup.
 
-`tools/Fingerprints ... --dump FILE` writes the same dump on .NET, and
+<code>tools/Fingerprints&nbsp;...&nbsp;--dump&nbsp;FILE</code> writes the same dump on .NET, and
 [`tools/drift-diff.py`](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/drift-diff.py) prints the lines the two disagree on.
 
 ---

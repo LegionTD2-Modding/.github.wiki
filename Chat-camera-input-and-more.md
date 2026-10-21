@@ -43,13 +43,13 @@ def hello(cmd):
 ```
 
 A command stays on this client: teammates never see `!hello`. `cmd.name`, `cmd.args` and
-`cmd.raw` describe what was typed, and `cmd.reply(text, color=None)` answers in your own chat.
+`cmd.raw` describe what was typed, and <code>cmd.reply(text,&nbsp;color=None)</code> answers in your own chat.
 
-- `send=True` (`@chat.command("hello", send=True)`) lets the message reach the server as typed
+- `send=True` (<code>@chat.command("hello",&nbsp;send=True)</code>) lets the message reach the server as typed
   and still runs the handler.
 - When two plugins register the same name, the first keeps `!name`, and both stay reachable as
-  `!<plugin id>:name`.
-- `chat.say(text, color=None)` shows a line in your own chat.
+  <code>!&lt;plugin&nbsp;id&gt;:name</code>.
+- <code>chat.say(text,&nbsp;color=None)</code> shows a line in your own chat.
 - `chat.send(text)` sends a message as the player and needs `actions`.
 
 Colors are `"#rrggbb"`. The prefix (`!` by default) is `chat_prefix` in [Settings](Settings).
@@ -68,15 +68,15 @@ def poll():
 timers.after(1.5, lambda: print("later"))
 ```
 
-`timers.every(seconds, fn)`, `timers.after(seconds, fn)` and `timers.on_frame(fn)` work as
+<code>timers.every(seconds,&nbsp;fn)</code>, <code>timers.after(seconds,&nbsp;fn)</code> and `timers.on_frame(fn)` work as
 decorators or calls and return a timer with `cancel()`. Callbacks run on the main thread.
 
 ## tasks
 
 | Call | Does |
 |---|---|
-| `tasks.run_in_thread(fn, *args)` | Runs `fn` on a worker thread and returns a `concurrent.futures.Future`. |
-| `tasks.call_soon_main(fn, *args)` | Queues `fn` for the main thread at the next frame. Works from any thread. |
+| <code>tasks.run&#95;in&#95;thread(fn,&nbsp;&#42;args)</code> | Runs `fn` on a worker thread and returns a `concurrent.futures.Future`. |
+| <code>tasks.call&#95;soon&#95;main(fn,&nbsp;&#42;args)</code> | Queues `fn` for the main thread at the next frame. Works from any thread. |
 | `tasks.spawn(coro)` | Runs a coroutine on a shared asyncio loop. |
 
 Worker threads receive `PluginUnloaded` when the plugin unloads.
@@ -98,7 +98,7 @@ tasks.run_in_thread(fetch)
 | Call | Returns |
 |---|---|
 | `game.local_player()` | Your player slot (1 to 8). [`world.player()`](Players-units-and-game-data) gives the `Player` object. |
-| `game.unit(unit_id)` | `{id, type, owner, x, z, alive, placed, wave_fighter}`, or `None`. |
+| `game.unit(unit_id)` | <code>{id,&nbsp;type,&nbsp;owner,&nbsp;x,&nbsp;z,&nbsp;alive,&nbsp;placed,&nbsp;wave&#95;fighter}</code>, or `None`. |
 | `game.units()` | Every unit, as those records. |
 | `game.version()` | The running game's version. |
 | `game.built_for()` | The game version this ProLeak was built for. |
@@ -111,10 +111,10 @@ tasks.run_in_thread(fetch)
 
 | Call | Acts |
 |---|---|
-| `actions.build(builder_unit, unit_type, x, z)` | Places a fighter at map point `(x, z)`. |
-| `actions.train(unit, unit_type)` | Upgrades a fighter, or trains a unit. |
-| `actions.hire(unit, unit_type)` | Hires a mercenary from your king or barracks. |
-| `actions.upgrade(upgrade_id, level)` | Buys a king upgrade or Upgrade Supply. |
+| <code>actions.build(builder&#95;unit,&nbsp;unit&#95;type,&nbsp;x,&nbsp;z)</code> | Places a fighter at map point <code>(x,&nbsp;z)</code>. |
+| <code>actions.train(unit,&nbsp;unit&#95;type)</code> | Upgrades a fighter, or trains a unit. |
+| <code>actions.hire(unit,&nbsp;unit&#95;type)</code> | Hires a mercenary from your king or barracks. |
+| <code>actions.upgrade(upgrade&#95;id,&nbsp;level)</code> | Buys a king upgrade or Upgrade Supply. |
 
 They need `actions`, so they work in local games only (see [Plugin
 permissions](Plugin-permissions)), and return whether the game accepted the
@@ -143,7 +143,7 @@ sfx.play_global(path)             # a sound bank path, heard everywhere
 
 ## camera
 
-`camera.get()` returns `{x, y, z, yaw, pitch, fov}`. `camera.set(...)`,
+`camera.get()` returns <code>{x,&nbsp;y,&nbsp;z,&nbsp;yaw,&nbsp;pitch,&nbsp;fov}</code>. `camera.set(...)`,
 `camera.focus_unit(unit_id)`, `camera.reset()`, `camera.pov(...)` and
 `camera.third_person(...)` need `actions`.
 
@@ -154,8 +154,8 @@ camera.pov(unit, offset=(0, 0, 0), pitch=0, show_unit=False, look=None)
 ```
 
 Rides a unit in first person: the camera sits at the unit's head, moved by `offset`
-(`(right, up, forward)` in the unit's own frame), and looks where the unit faces. With
-`look=(horizontal, vertical)` the player can look around by dragging with the middle mouse
+(<code>(right,&nbsp;up,&nbsp;forward)</code> in the unit's own frame), and looks where the unit faces. With
+<code>look=(horizontal,&nbsp;vertical)</code> the player can look around by dragging with the middle mouse
 button, within those angles in degrees.
 
 ```python
@@ -219,7 +219,7 @@ def right_click(ev):
 
 | Decorator | Fires |
 |---|---|
-| `input.key(name, shift=False, ctrl=False, alt=False)` | For a Unity KeyCode name with exactly the given modifiers, also while the chat box has focus. |
+| <code>input.key(name,&nbsp;shift=False,&nbsp;ctrl=False,&nbsp;alt=False)</code> | For a Unity KeyCode name with exactly the given modifiers, also while the chat box has focus. |
 | `input.click(button=0)` | For a click of that mouse button (0 left, 1 right); `ev` has the screen and map positions (`ev.world_x`, `ev.world_z`). |
 | `input.hover(fn)` | When the cursor moves onto a unit. |
 
@@ -237,9 +237,9 @@ permissions](Plugin-permissions) describes both.
 > [!WARNING]
 > Names in both calls follow the game's code and change between game versions.
 
-`advanced.patch("Namespace.Type:Method", pre=None, post=None)` installs a Harmony patch with
-Python callbacks: `pre(instance, args)` may return `False` to skip the original, and
-`post(instance, args, result)` sees the return value. It needs `actions`, at install and at every
+<code>advanced.patch("Namespace.Type:Method",&nbsp;pre=None,&nbsp;post=None)</code> installs a Harmony patch with
+Python callbacks: <code>pre(instance,&nbsp;args)</code> may return `False` to skip the original, and
+<code>post(instance,&nbsp;args,&nbsp;result)</code> sees the return value. It needs `actions`, at install and at every
 call, so it works in local games only, and it refuses the types of ProLeak and its mod loader.
 
 `advanced.type("Assets.Api.UnitApi")` returns a .NET class to call directly and works on local
@@ -247,4 +247,4 @@ servers only.
 
 ---
 
-[Previous: Purchases, signals and pings](Purchases-signals-and-pings) | [Next: Game modes](Game-modes)
+[Previous: Purchases, signals and pings](Purchases-signals-and-pings) | [Next: Cosmetics](Cosmetics)

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import chat` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;chat</code> |
 
 Chat commands and messages.
 
@@ -10,7 +10,7 @@ Chat commands and messages.
 
 | Class | |
 |---|---|
-| <code><a href="#command-class"><b>Command</b></a></code> | A chat command as typed by the player: `!name arg1 arg2`. |
+| <code><a href="#command-class"><b>Command</b></a></code> | A chat command as typed by the player: <code>!name&nbsp;arg1&nbsp;arg2</code>. |
 
 ## Functions
 
@@ -33,9 +33,9 @@ Register `<prefix>name` (prefix `!` by default).
 By default the message stays on this client: teammates never see it. `send=True`
 lets it go to the server as typed and still runs the handler.
 
-Use as `@chat.command("hello")` or `chat.command("hello", fn)`. The handler gets a
+Use as `@chat.command("hello")` or <code>chat.command("hello",&nbsp;fn)</code>. The handler gets a
 [Command](API-Chat#command-class). When two plugins register the same name, the first keeps `!name` and
-both stay reachable as `!<plugin id>:name`.
+both stay reachable as <code>!&lt;plugin&nbsp;id&gt;:name</code>.
 
 <a id="say"></a>
 
@@ -57,7 +57,7 @@ Send a chat message as the player. Needs the `actions` capability.
 
 ## Command class
 
-A chat command as typed by the player: `!name arg1 arg2`.
+A chat command as typed by the player: <code>!name&nbsp;arg1&nbsp;arg2</code>.
 
 | Type | Property | |
 |---|---|---|
@@ -116,4 +116,4 @@ Answer in the player's own chat (nobody else sees it). `color` is `"#rrggbb"`.
 
 ---
 
-[Previous: Camera](API-Camera) | [Next: Errors](API-Errors)
+[Previous: Camera](API-Camera) | [Next: Cosmetics](API-Cosmetics)

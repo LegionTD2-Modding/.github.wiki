@@ -37,7 +37,7 @@ disconnect. A queue type it does not know is `unknown`.
 
 | Capability | Allows | menu | official, unknown | local |
 |---|---|---|---|---|
-| `observe` | Events, editing incoming messages and game events, UI, sounds, reading the game | yes | yes | yes |
+| `observe` | Events, editing incoming messages and game events, UI, sounds, the plugin's own [music, sounds, map decorations and effects](Cosmetics), reading the game | yes | yes | yes |
 | `actions` | Editing or cancelling `net.out.*` and this player's [purchases, send mode, signals, pings and emotes](Purchases-signals-and-pings), `actions.*`, `chat.send(text)`, camera moves, `advanced.patch` | no | no | yes |
 | `cosmetics.modify` | Editing cosmetic fields and messages | no | no | yes |
 | `raw.access` | `advanced.type` | no | no | yes |
@@ -47,7 +47,9 @@ commands work in official games too.
 
 ## Cosmetics
 
-Skins, avatars, monuments and other paid or earned looks are cosmetic.
+Skins, avatars, monuments and other paid or earned looks are cosmetic. The music, sounds, map
+decorations and effects of [`proleak.cosmetics`](Cosmetics) are none of those: they change
+only what this player hears and sees, and units keep their own sounds and effects.
 [src/ProLeak.Core/Net/cosmetics.yml](https://github.com/LegionTD2-Modding/ProLeak/blob/main/src/ProLeak.Core/Net/cosmetics.yml) lists the
 cosmetic messages, fields and game types. Outside local servers those fields are read-only and
 those messages cannot be edited or cancelled. [Events](Events) marks every cosmetic

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import world` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;world</code> |
 
 The game world as live objects: players, teams, units and areas. Read-only. Main thread only.
 
@@ -85,7 +85,7 @@ The [Unit](API-World#unit-class) with this id now, or None.
 Every unit matching the filters.
 
 `owner` takes a [Player](API-World#player-class) or a slot; `wave=True` keeps this wave's units (as `kind="wave"`);
-`near=(x, z, radius)`; `where` any predicate. Name-like filters ignore case and take the
+<code>near=(x,&nbsp;z,&nbsp;radius)</code>; `where` any predicate. Name-like filters ignore case and take the
 display name or the id.
 
 ## Value documentation
@@ -122,12 +122,12 @@ A rectangle of the map, such as a player's lane.
 
 | Type | Property | |
 |---|---|---|
-| <code>str</code> | <code><a href="#area-name"><b>name</b></a></code> | Its name, such as `lane 1`. |
+| <code>str</code> | <code><a href="#area-name"><b>name</b></a></code> | Its name, such as <code>lane&nbsp;1</code>. |
 | <code><a href="#player-class">Player</a> &#124; None</code> | <code><a href="#area-owner"><b>owner</b></a></code> | The player it belongs to, or None. |
 
 | Returns | Method | |
 |---|---|---|
-| <code>bool</code> | <code><a href="#area-contains"><b>contains</b></a>(x: float, z: float)</code> | True when map point `(x, z)` is inside. |
+| <code>bool</code> | <code><a href="#area-contains"><b>contains</b></a>(x: float, z: float)</code> | True when map point <code>(x,&nbsp;z)</code> is inside. |
 | <code>list[<a href="#unit-class">Unit</a>]</code> | <code><a href="#area-units"><b>units</b></a>(**filters)</code> | The units standing in this area; `filters` are those of [units](API-World#units). |
 
 ### Property documentation
@@ -138,7 +138,7 @@ A rectangle of the map, such as a player's lane.
 
 <pre><b>name</b>: str</pre>
 
-Its name, such as `lane 1`.
+Its name, such as <code>lane&nbsp;1</code>.
 
 <a id="area-owner"></a>
 
@@ -156,7 +156,7 @@ The player it belongs to, or None.
 
 <pre><b>contains</b>(x: float, z: float) -&gt; bool</pre>
 
-True when map point `(x, z)` is inside.
+True when map point <code>(x,&nbsp;z)</code> is inside.
 
 <a id="area-units"></a>
 
@@ -198,7 +198,7 @@ One unit on the map. Members read this frame's values.
 | <code>list[str]</code> | <code><a href="#unit-upgrades"><b>upgrades</b></a></code> <sub>read-only</sub> | Upgrade ids bought for this unit. |
 | <code>list[str]</code> | <code><a href="#unit-researches"><b>researches</b></a></code> <sub>read-only</sub> | Research ids that apply to this unit. |
 | <code>list[str]</code> | <code><a href="#unit-abilities"><b>abilities</b></a></code> <sub>read-only</sub> | Extra abilities on the unit, such as the one a legion spell grants. |
-| <code>dict[str, int]</code> | <code><a href="#unit-buffs"><b>buffs</b></a></code> <sub>read-only</sub> | `{buff_type: stacks}` on the unit now. |
+| <code>dict[str, int]</code> | <code><a href="#unit-buffs"><b>buffs</b></a></code> <sub>read-only</sub> | <code>{buff&#95;type:&nbsp;stacks}</code> on the unit now. |
 | <code><a href="API-Game-data#spellinfo-class">SpellInfo</a> &#124; None</code> | <code><a href="#unit-spell"><b>spell</b></a></code> <sub>read-only</sub> | The [SpellInfo](API-Game-data#spellinfo-class) of the legion spell placed on this fighter, or None. |
 | <code><a href="#unit-class">Unit</a> &#124; None</code> | <code><a href="#unit-target"><b>target</b></a></code> <sub>read-only</sub> | The unit this one attacks, or None. |
 | <code>list[<a href="#unit-class">Unit</a>]</code> | <code><a href="#unit-targeted_by"><b>targeted_by</b></a></code> <sub>read-only</sub> | The units attacking this one. |
@@ -406,7 +406,7 @@ Extra abilities on the unit, such as the one a legion spell grants.
 
 <pre><b>buffs</b>: dict[str, int] [read-only]</pre>
 
-`{buff_type: stacks}` on the unit now.
+<code>{buff&#95;type:&nbsp;stacks}</code> on the unit now.
 
 <a id="unit-spell"></a>
 
@@ -484,7 +484,7 @@ A player in the game. Members read this frame's values.
 | <code><a href="API-Game-data#mastermindinfo-class">MastermindInfo</a> &#124; None</code> | <code><a href="#player-mastermind"><b>mastermind</b></a></code> <sub>read-only</sub> | The [MastermindInfo](API-Game-data#mastermindinfo-class) of the playstyle, or None. |
 | <code><a href="API-Game-data#spellinfo-class">SpellInfo</a> &#124; None</code> | <code><a href="#player-spell"><b>spell</b></a></code> <sub>read-only</sub> | The [SpellInfo](API-Game-data#spellinfo-class) of the chosen legion spell, or None. |
 | <code>list[<a href="API-Game-data#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#player-rolls"><b>rolls</b></a></code> <sub>read-only</sub> | The fighters this player can build (a Mastermind roll). |
-| <code>dict[str, int]</code> | <code><a href="#player-king_upgrades"><b>king_upgrades</b></a></code> <sub>read-only</sub> | `{"attack": n, "regen": n, "spell": n}` levels bought. |
+| <code>dict[str, int]</code> | <code><a href="#player-king_upgrades"><b>king_upgrades</b></a></code> <sub>read-only</sub> | <code>{"attack":&nbsp;n,&nbsp;"regen":&nbsp;n,&nbsp;"spell":&nbsp;n}</code> levels bought. |
 | <code><a href="#area-class">Area</a></code> | <code><a href="#player-lane"><b>lane</b></a></code> <sub>read-only</sub> | The player's lane as an [Area](API-World#area-class). |
 
 | Returns | Method | |
@@ -665,7 +665,7 @@ The fighters this player can build (a Mastermind roll).
 
 <pre><b>king_upgrades</b>: dict[str, int] [read-only]</pre>
 
-`{"attack": n, "regen": n, "spell": n}` levels bought.
+<code>{"attack":&nbsp;n,&nbsp;"regen":&nbsp;n,&nbsp;"spell":&nbsp;n}</code> levels bought.
 
 <a id="player-lane"></a>
 

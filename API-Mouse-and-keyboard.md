@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import input` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;input</code> |
 
 Mouse and keyboard hooks. Handlers observe; they cannot block the game's own input.
 

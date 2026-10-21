@@ -34,7 +34,7 @@ rest of the file still applies. An unknown key is ignored with a warning.
 | `stream` | `false` | Start the event stream with the game. See [Stream events](Stream-events). |
 | `chat_prefix` | `"!"` | The prefix of chat commands: 1 to 3 characters, without spaces. |
 | `disabled` | `[]` | Plugin ids that stay unloaded. **Disable** in the Mods menu adds to it. |
-| `run_anyway` | `[]` | Parts of ProLeak to run on a game version they were not built for. Mods > Advanced > Game version sets it. See [Troubleshooting](Troubleshooting#another-game-version). |
+| `run_anyway` | `[]` | Parts of ProLeak to run on a game version they were not built for. <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code> sets it. See [Troubleshooting](Troubleshooting#another-game-version). |
 
 ## Event stream
 
@@ -42,7 +42,7 @@ rest of the file still applies. An unknown key is ignored with a warning.
 |---|---|---|
 | `stream_port` | `47600` | The stream's port on `127.0.0.1`, from 1024 to 65535. |
 | `stream_origins` | `[]` | Browser pages allowed to connect to the stream. |
-| `stream_token` | made at first start | The stream's token. Mods > Advanced > **New token** replaces it. |
+| `stream_token` | made at first start | The stream's token. <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;New&nbsp;token</code> replaces it. |
 
 ## Plugin time limits
 
@@ -65,10 +65,10 @@ Raise a limit only for a plugin you trust: a handler that takes 100 ms stalls th
 
 ## Developer mode
 
-`dev: true` turns on developer mode:
+<code>dev:&nbsp;true</code> turns on developer mode:
 
 - a plugin reloads when a file in its folder changes;
-- the main menu shows **More game modes**, which starts [local games](Local-games), and the
+- the **Solo & Co-op** screen shows the cards that start [local games](Local-games), and the
   `local_*` keys set them up;
 - the [developer options](Developer-options) apply.
 

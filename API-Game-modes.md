@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import modes` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;modes</code> |
 
 Game modes: your own rules on ProLeak's local server.
 
@@ -26,7 +26,7 @@ Game modes: your own rules on ProLeak's local server.
 
 | Returns | Function | |
 |---|---|---|
-| <code>Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</code> | <code><a href="#mode"><b>mode</b></a>(name: str, *, title: str, description: str, image: str &#124; None = None, map: str = 'legiontd2', players: int &#124; None = None)</code> | Registers a game mode of this plugin; decorates its `setup(game)`. |
+| <code>Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</code> | <code><a href="#mode"><b>mode</b></a>(name: str, *, title: str, subtitle: str, image: str &#124; None = None, tooltip: str &#124; None = None, hue: float &#124; None = None, info: str &#124; None = None, info_popup: str &#124; None = None, map: str = 'legiontd2', players: int &#124; None = None)</code> | Registers a game mode of this plugin; decorates its `setup(game)`. |
 | <code>Callable[[<a href="#serverhandler">ServerHandler</a>], <a href="#serverhandler">ServerHandler</a>]</code> | <code><a href="#on"><b>on</b></a>(event: str, pre: bool = False, priority: int = 0)</code> | Subscribes a server-scope handler, called while this plugin's mode runs. |
 | <code>None</code> | <code><a href="#play"><b>play</b></a>(name: str)</code> | Starts a local game with this plugin's mode `name`; raises `ModeError` with the reason. |
 | <code>list[dict]</code> | <code><a href="#list_modes"><b>list_modes</b></a>()</code> | Every mode: the default game first, then each plugin's, as dicts (id, owner, name, title, map, players). |
@@ -55,15 +55,25 @@ Server scope must be deterministic: use `game.random` and the server clock (`gam
 
 ### mode
 
-<pre><b>mode</b>(name: str, *, title: str, description: str, image: str | None = None, map: str = 'legiontd2', players: int | None = None) -&gt; Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</pre>
+<pre><b>mode</b>(name: str, *, title: str, subtitle: str, image: str | None = None, tooltip: str | None = None, hue: float | None = None, info: str | None = None, info_popup: str | None = None, map: str = 'legiontd2', players: int | None = None) -&gt; Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</pre>
 
 Registers a game mode of this plugin; decorates its `setup(game)`.
 
 `setup` runs on the server once, before the first client connects: it sets the lanes, switches
-systems off and replaces policies. The mode gets a card on the More game modes screen with its
-`title`, its `description` and its `image` (a PNG or JPG in the plugin's folder, at most 2 MB;
-the game's custom game picture when none is given). `play(name)` starts it from code.
-`players` is the players a side the mode is made for.
+systems off and replaces policies. The mode gets a card on the game's Solo & Co-op screen, after
+the game's own cards:
+
+- `title` and `subtitle`, its name and the line under it;
+- `image`, a PNG or JPG in the plugin's folder, at most 2 MB (ProLeak's helmet when none is
+  given);
+- `tooltip`, shown over the card while the pointer is on it;
+- `hue`, the colour of the glow round the card under the pointer, in degrees on the colour
+  wheel (0 red, 120 green, 240 blue; purple, 275, when none is given);
+- `info` and `info_popup`: a link under the card, as the game's Ranked FAQ, that opens
+  `info_popup` in a popup. A blank line starts a paragraph, and a paragraph whose lines all
+  start with <code>-&nbsp;</code> is a list. Each needs the other.
+
+`play(name)` starts the mode from code. `players` is the players a side the mode is made for.
 
 <a id="on"></a>
 
@@ -298,7 +308,7 @@ A server unit by id.
 
 | Returns | Method | |
 |---|---|---|
-| <code>None</code> | <code><a href="#unit-order_move"><b>order_move</b></a>(x: float, z: float)</code> | Walk to map point `(x, z)`. |
+| <code>None</code> | <code><a href="#unit-order_move"><b>order_move</b></a>(x: float, z: float)</code> | Walk to map point <code>(x,&nbsp;z)</code>. |
 | <code>None</code> | <code><a href="#unit-order_attack"><b>order_attack</b></a>(target: <a href="#unit-class">Unit</a>)</code> | Attack `target`, even one this unit ignores (the order lifts the ignore). |
 | <code>None</code> | <code><a href="#unit-ignore"><b>ignore</b></a>(target: <a href="#unit-class">Unit</a>)</code> | Never take `target` as a target, and drop it at once if attacking it. |
 | <code>None</code> | <code><a href="#unit-unignore"><b>unignore</b></a>(target: <a href="#unit-class">Unit</a>)</code> | Let the unit take `target` as a target again. |
@@ -386,7 +396,7 @@ True: the mode drives it, it follows only the mode's orders.
 
 <pre><b>order_move</b>(x: float, z: float) -&gt; None</pre>
 
-Walk to map point `(x, z)`.
+Walk to map point <code>(x,&nbsp;z)</code>.
 
 <a id="unit-order_attack"></a>
 

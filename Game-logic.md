@@ -27,15 +27,15 @@ game keeps in its code rather than its data files are read from game version
 The power score drives the scoreboard's stack rank, the shutdown bounty and the team gold split.
 The game takes it at the start of a wave and again as its rewards are given.
 
-```
+```python
 PowerScore = NetWorth + PowerScoreValueOffset
            - IncomeGainedThisWave
            + 1.25 * (Mythium + MythiumSentForNextWave)
            + IncomeMultiplier
            + ExtraPowerScore + ExtraPowerScoreFromMastermind + ExtraPowerScoreFromFighters
            + ExtraPowerScoreOnWave[wave]
-           + 25                 (wave 1 only)
-           + 0.08 * Gold        (wave 2 only)
+           + 25                 # wave 1 only
+           + 0.08 * Gold        # wave 2 only
            + PlaystyleBias
            + ClassicIncomeBias
 ```
@@ -49,10 +49,10 @@ PowerScore = NetWorth + PowerScoreValueOffset
 - `IncomeMultiplier` weighs the income held as the last wave spawned (`I`) by the waves left to
   earn it, with `w` the wave number:
 
-  ```
-  1v1:       I * (3.49 + 1.38  * (1 - e^(0.06  * (w + 1))))
-  4v4 full:  I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))
-  otherwise: I * (3.49 + 0.8   * (1 - e^(0.08  * (w + 1))))
+  ```python
+  I * (3.49 + 1.38  * (1 - e^(0.06  * (w + 1))))    # 1v1
+  I * (3.49 + 0.403 * (1 - e^(0.108 * (w + 1))))    # 4v4 full
+  I * (3.49 + 0.8   * (1 - e^(0.08  * (w + 1))))    # otherwise
   ```
 
   "4v4 full" means all eight seats are playing; a 2v2 or an uneven game takes the last line.
@@ -69,9 +69,22 @@ PowerScore = NetWorth + PowerScoreValueOffset
 - `ClassicIncomeBias` takes off the matchmaking income bonus (`B`), only while
   `IncomeMultiplier` is above 0. `k` is 2 in classic special mode 9 and 0 otherwise:
 
-  ```
+  ```python
   -((3.49 + 0.403 * (1 - e^(0.108 * (w + 1)))) * B + B * (w - k))
   ```
+
+The factor that weighs `I` in `IncomeMultiplier`, by wave (orange 1v1, blue 4v4 full, green
+otherwise):
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#e6b44c, #4c9be6, #6cc24a"}}}}%%
+xychart-beta
+    x-axis "Wave" [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
+    y-axis "Factor" -0.5 --> 3.5
+    line [3.31, 3.12, 2.89, 2.64, 2.36, 2.03, 1.67, 1.27, 0.81, 0.29, -0.30]
+    line [3.39, 3.27, 3.12, 2.94, 2.71, 2.42, 2.07, 1.62, 1.08, 0.40, -0.44]
+    line [3.35, 3.19, 3.00, 2.77, 2.51, 2.20, 1.84, 1.41, 0.91, 0.33, -0.36]
+```
 
 ## Shutdown bounty
 
@@ -80,39 +93,61 @@ per player per wave. A player has a bounty only when their team is ahead.
 
 The bounty of a player `p` on a wave, from the power scores of that wave:
 
+```mermaid
+flowchart TD
+    A[Power scores of the wave] --> B[Average of each team]
+    B --> C{Higher average}
+    C -- ahead --> D["Pot: |avgLeft - avgRight| / 5.75 * players"]
+    C -- behind --> X[No bounty]
+    D --> E["Weight: max(0, PowerScore - avgBehind)"]
+    E --> F[Pot times the share of the weights, down to 25]
+```
+
 1. Average the power scores of the playing players of each team (seats 1 to 4, 5 to 8). The
    team whose average is higher (left on a tie) is ahead; the other team's players have no
    bounty. Neither team has any when a team has nobody playing, in co-op games and on wave 1.
-2. The ahead team's pot is `|avgLeft - avgRight| / 5.75` times its number of playing players.
-3. Each player of the ahead team weighs `max(0, PowerScore - avgBehind)`, where `avgBehind` is
+2. The ahead team's pot is <code>&#124;avgLeft&nbsp;-&nbsp;avgRight&#124;&nbsp;/&nbsp;5.75</code> times its number of playing players.
+3. Each player of the ahead team weighs <code>max(0,&nbsp;PowerScore&nbsp;-&nbsp;avgBehind)</code>, where `avgBehind` is
    the other team's average. If the weights add up to 0, nobody has a bounty.
 4. `p` gets the pot times their share of the weights, rounded down to a multiple of 25:
 
-   ```
+   ```python
    bounty = 25 * floor(pot * weight[p] / sum(weights) / 25)
    ```
 
 Paying it, each player of the other team receives
 
-```
+```python
 round(bounty * receivingTeamSize * TeamGoldMultiplier(receiver))
 ```
 
 The team gold multiplier splits team gold by power score. It is taken again each time a wave
 finishes spawning (0.25 until the first one). On the classic map a team of 3 takes 0.33 each, a
 team of 2 takes 0.5 each and a player alone takes 1. A team of 4 uses
-`s = clamp(lowestPowerScore / sumOfTeamPowerScores, 0.1, 1)`:
+<code>s&nbsp;=&nbsp;clamp(lowestPowerScore&nbsp;/&nbsp;sumOfTeamPowerScores,&nbsp;0.1,&nbsp;1)</code>:
 
 | Player | Classic map | 2v2 map |
 |---|---|---|
-| Richest | `5/3 * s - 1/6` | `5 * s - 2` |
-| Poorest | `1.5 - 5 * s` | `3 - 5 * s` |
-| Others | `5/3 * s - 1/6` | 1 |
+| Richest | <code>5/3&nbsp;&#42;&nbsp;s&nbsp;-&nbsp;1/6</code> | <code>5&nbsp;&#42;&nbsp;s&nbsp;-&nbsp;2</code> |
+| Poorest | <code>1.5&nbsp;-&nbsp;5&nbsp;&#42;&nbsp;s</code> | <code>3&nbsp;-&nbsp;5&nbsp;&#42;&nbsp;s</code> |
+| Others | <code>5/3&nbsp;&#42;&nbsp;s&nbsp;-&nbsp;1/6</code> | 1 |
+
+On the classic map the richest and poorest shares meet at 0.25 as the team evens out (orange
+richest, blue poorest):
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#e6b44c, #4c9be6"}}}}%%
+xychart-beta
+    x-axis "s" [0.10, 0.13, 0.16, 0.19, 0.22, 0.25]
+    y-axis "Share" 0 --> 1
+    line [0.00, 0.05, 0.10, 0.15, 0.20, 0.25]
+    line [1.00, 0.85, 0.70, 0.55, 0.40, 0.25]
+```
 
 On the 2v2 map, `s` is clamped from 0.4 instead of 0.1, and a player alone takes 1. Where two
 players tie, the first one checked takes the richest or poorest share.
 
-The attacker of the player shut down earns a shutdown factor of `paid / 1.1^(wave - 1)`, where
+The attacker of the player shut down earns a shutdown factor of <code>paid&nbsp;/&nbsp;1.1^(wave&nbsp;-&nbsp;1)</code>, where
 `paid` is the total gold the other team received. The MVP score uses the sum of these factors
 without the last wave's.
 
@@ -133,9 +168,29 @@ wave's row in the map data sets the shares:
 The fields are `goldbountyleakleakerpercent`, `leakpercent1v1`, `goldbountyleakkillpercent`
 and `goldbountyleakhgpercent`, and every wave has its own values; the table shows some.
 
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#e6b44c"}}}}%%
+xychart-beta
+    title "Hourglass share by wave"
+    x-axis "Wave" [1, 5, 10, 11, 15, 21]
+    y-axis "Share of the bounty" 0 --> 4.5
+    bar [0.20, 0.34, 0.94, 1.12, 2.04, 4.02]
+```
+
+Where the bounty of a leaked unit goes as it dies:
+
+```mermaid
+flowchart LR
+    U["Leaked unit dies (bounty B)"] --> H["Other team: round(B * hourglass)"]
+    U --> L["Leaker: round(B * share)"]
+    U --> K{Killed by}
+    K -- a unit --> KU["Killer: B * catch"]
+    K -- a king --> KK["King's team: round(0.10 * B)"]
+```
+
 As a leaked unit with bounty `B` dies:
 
-1. The other team shares the hourglass gold, `round(B * hourglass)` (half of that one against
+1. The other team shares the hourglass gold, <code>round(B&nbsp;&#42;&nbsp;hourglass)</code> (half of that one against
     one). Each of its players takes the gold times their team gold multiplier (see [Shutdown
     bounty](#shutdown-bounty)) times a weight, rounded. The leaker's attacker takes at least 1.
 
@@ -146,24 +201,24 @@ As a leaked unit with bounty `B` dies:
     | 2 against 2 | 1.34 | 0.66 |
     | Any other | 1 | 1 |
 
-2. The leaker gets `round(B * share)` back. A player whose worker score is below the game's
+2. The leaker gets <code>round(B&nbsp;&#42;&nbsp;share)</code> back. A player whose worker score is below the game's
     average gets more:
 
-    ```
-    share = min(1, leakerShare + 2.5 * (1 - w))      when w < 1
+    ```python
+    share = min(1, leakerShare + 2.5 * (1 - w))      # when w < 1
     ```
 
     `w` is the player's worker score over the average of every player's. The worker score is the
     power score, plus 50 for each worker, plus `ExtraNetWorth`, taken with the power scores.
 
 3. The unit's killer earns its bounty times the catch share. When a king kills it,
-    `round(0.10 * B)` goes to the king's team instead: each player takes it times their team gold
+    <code>round(0.10&nbsp;&#42;&nbsp;B)</code> goes to the king's team instead: each player takes it times their team gold
     multiplier and the "Others" weight above, and the leaker's share back is added to the
     leaker's part.
 
 Waves 10 and 20 hold a boss with a fixed part `C` of its bounty (`goldbountybossconstfactor`: 25
 and 50). With `L` the boss's share of life left as it leaked, the hourglass gold and the share
-back use `C + L * (B - C)` in place of `B`.
+back use <code>C&nbsp;+&nbsp;L&nbsp;&#42;&nbsp;(B&nbsp;-&nbsp;C)</code> in place of `B`.
 
 ## Target choice
 
@@ -173,13 +228,13 @@ lowest wins. A [game mode](Game-modes#policies) can replace the choice.
 
 A king (or any other building) scores a target by the hits it needs to kill it:
 
-```
+```python
 score = (100 * hits + 100 * life / maxLife) / threat
-        + 1000 + distance^2          (out of range only)
+        + 1000 + distance^2          # out of range only
 ```
 
-`hits` is `ceil(life / attack)`, with the king's upgrades in its attack. With Giant Slayer each
-hit counts `attack + 0.24 * lifeLeft`. `threat` is the target's `effectivethreat`; a merged
+`hits` is <code>ceil(life&nbsp;/&nbsp;attack)</code>, with the king's upgrades in its attack. With Giant Slayer each
+hit counts <code>attack&nbsp;+&nbsp;0.24&nbsp;&#42;&nbsp;lifeLeft</code>. `threat` is the target's `effectivethreat`; a merged
 mercenary of Giga Mercs counts once for each mercenary it stands for.
 
 Any other unit adds these terms:
@@ -187,11 +242,11 @@ Any other unit adds these terms:
 | Term | Value |
 |---|---|
 | Dead target | 100000 |
-| Out of range | `10000 + 10 * distance` |
-| Health | 10000 for a target out of range or unhurt. Otherwise, for a wave unit or a mercenary, `10000 - 2 * missing / typeLife`; for a fighter, `9000 - 5000 * missing / typeLife`. |
+| Out of range | <code>10000&nbsp;+&nbsp;10&nbsp;&#42;&nbsp;distance</code> |
+| Health | 10000 for a target out of range or unhurt. Otherwise, for a wave unit or a mercenary, <code>10000&nbsp;-&nbsp;2&nbsp;&#42;&nbsp;missing&nbsp;/&nbsp;typeLife</code>; for a fighter, <code>9000&nbsp;-&nbsp;5000&nbsp;&#42;&nbsp;missing&nbsp;/&nbsp;typeLife</code>. |
 | Distance to the cave | Wave units and mercenaries only, for a target in range: how far the target's fighter (or the fighter that summoned it) stands from the top of its lane, up to 20. A Great Boar or Red Eyes counts 14 further, a Sea Serpent or Deepcoiler 6.5 nearer. |
 | Back of the send | For a mercenary target in range whose `spawnbias` is 0.75 or more: 5 up to wave 3, falling to 0 at wave 8. |
-| Tie break | For a target in range: `0.01 * distance` when the two units touch (less than 1.05 apart beyond both radii), otherwise `10 * distance`. A Sea Serpent or Deepcoiler target counts at least 60. |
+| Tie break | For a target in range: <code>0.01&nbsp;&#42;&nbsp;distance</code> when the two units touch (less than 1.05 apart beyond both radii), otherwise <code>10&nbsp;&#42;&nbsp;distance</code>. A Sea Serpent or Deepcoiler target counts at least 60. |
 
 `missing` is the type's base life less the target's life now. A fighter therefore goes for the
 most hurt enemy in range. A wave unit weighs a fighter's distance to the top of the lane (up to
@@ -220,7 +275,7 @@ After each wave's rewards, and at the end of each sudden death wave, the server 
 player's extra recommended value. The HUD adds it to the next wave's own recommended value. It
 is what the player's attacker can send next:
 
-```
+```python
 extra = 1.5 * (M + T * r * 0.1 * W) + 0.1 * G
 ```
 
@@ -230,9 +285,9 @@ extra = 1.5 * (M + T * r * 0.1 * W) + 0.1 * G
 - `T` is the next wave's build time in seconds, and `r` and `W` the attacker's mythium gather
   rate (1 by default) and workers. `G` is the attacker's gold.
 - Around waves 11 to 13 the legion spells' extra values are added, and from wave 20 the growth of
-  sudden death: `R * (1.1^g - 1)`, rounded, with `R` the wave's recommended value and `g` the
+  sudden death: <code>R&nbsp;&#42;&nbsp;(1.1^g&nbsp;-&nbsp;1)</code>, rounded, with `R` the wave's recommended value and `g` the
   number of sudden deaths on the 2v2 map, or twice that plus 2 on the classic map.
-- After wave 10 a bot's extra is at most `25 * wave`.
+- After wave 10 a bot's extra is at most <code>25&nbsp;&#42;&nbsp;wave</code>.
 
 The result is rounded to tens. Allies see the new values at once, and enemies as the
 mercenaries warp to the lanes.
@@ -242,7 +297,7 @@ mercenaries warp to the lanes.
 Each team's MVP is the player with the highest MVP score at the end of the game. The score is
 truncated to a whole number:
 
-```
+```python
 MvpScore = 1.0 * WavesSavedFactor(you)
          + 1.0 * WavesSavedFactor(your attacker)
          + 1.0 * MythiumSpentOnKingUpgrades
@@ -255,15 +310,15 @@ MvpScore = 1.0 * WavesSavedFactor(you)
 ```
 
 The code also lists the end value, total mythium, leak values and the power score, each weighed
-0. In classic special mode 11 the weights become `0.2 * TotalMythium`, `-5 * LeakPercentValue`,
-`3 * LeakCaughtPercentValue` and `-4 * ShutdownGoldEarnedFactor(your attacker)`, plus the Spread
+0. In classic special mode 11 the weights become <code>0.2&nbsp;&#42;&nbsp;TotalMythium</code>, <code>-5&nbsp;&#42;&nbsp;LeakPercentValue</code>,
+<code>3&nbsp;&#42;&nbsp;LeakCaughtPercentValue</code> and <code>-4&nbsp;&#42;&nbsp;ShutdownGoldEarnedFactor(your&nbsp;attacker)</code>, plus the Spread
 the Wealth term.
 
 - `WavesSavedFactor(N)` adds, over waves `k` from 1 to `N`, the mythium the player kept
   unsent as wave `k`'s mercenaries warped to the lanes, weighed by how early that was:
 
-  ```
-  WavesSavedFactor(N) = sum over k of MythiumKept_k * 1.17^(21 - k) / 7
+  ```python
+  WavesSavedFactor(N) = sum(MythiumKept[k] * 1.17^(21 - k) / 7 for k in 1..N)
   ```
 
 - `LeakPercentValue` adds, for each wave a player's lane leaked, the share of the wave's bounty
@@ -272,7 +327,7 @@ the Wealth term.
   its hit points instead.
 - `LeakCaughtPercentValue` adds, for each leaked enemy a player kills, the bounty that kill
   catches as a percentage of the leaking player's wave bounty.
-- `SpreadTheWealth` is `5 * wave + 15` if the player took the Spread the Wealth spell, and the
+- `SpreadTheWealth` is <code>5&nbsp;&#42;&nbsp;wave&nbsp;+&nbsp;15</code> if the player took the Spread the Wealth spell, and the
   same amount taken off if their cross partner did.
 
 ## Auto Power send
@@ -287,7 +342,7 @@ those the player can buy, with at most 8 of one type for the wave:
 
 - 10, less 0.02 for each place the mercenary takes in the wave's preference list (`mercpref`
   in its row); 8 for a mercenary not in the list.
-- Plus `(cost / 20 - min(20, mythium / 20)) / 4`, so a dearer mercenary scores higher.
+- Plus <code>(cost&nbsp;/&nbsp;20&nbsp;-&nbsp;min(20,&nbsp;mythium&nbsp;/&nbsp;20))&nbsp;/&nbsp;4</code>, so a dearer mercenary scores higher.
 - Less 0.4 for each of the same type already sent, from wave 10.
 - Less 0.5 (20 from wave 10) when the send would leave 20 to 39 mythium.
 - Plus the fit with the defending build, from its fighters' values by attack type, armor type
@@ -311,9 +366,9 @@ those the player can buy, with at most 8 of one type for the wave:
 | Ogre, up to wave 10 | 2.5 |
 | Imp, on wave 7 | -1 |
 | Shaman | 50 on wave 21, 15 on wave 20, 3 on waves 15 and 18, -2 otherwise |
-| Witch, from wave 10 | `1.5 * n` |
-| Mimic, before wave 17 | `5 * n` |
-| Four Eyes, from wave 10 | `1.5 * (1 - n)`, plus 12 times the healing share |
+| Witch, from wave 10 | <code>1.5&nbsp;&#42;&nbsp;n</code> |
+| Mimic, before wave 17 | <code>5&nbsp;&#42;&nbsp;n</code> |
+| Four Eyes, from wave 10 | <code>1.5&nbsp;&#42;&nbsp;(1&nbsp;-&nbsp;n)</code>, plus 12 times the healing share |
 | Centaur | 1.5 times the melee share |
 | Ghost Knight | 2 times the build's damage per second over its value |
 | Siege Ram | 1.5 times the ranged share |
@@ -339,12 +394,29 @@ come at the stated rate but more evenly:
 | 20% | 5.57% |
 | 25% | 8.47% |
 
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#e6b44c"}}}}%%
+xychart-beta
+    title "Pseudo random step C by stated chance"
+    x-axis "Stated chance (%)" [5, 10, 15, 20, 25]
+    y-axis "C (%)" 0 --> 10
+    bar [0.2, 1.47, 3.22, 5.57, 8.47]
+```
+
 Above 5%, `C` is the value whose average proc rate equals the stated chance. The 26.10 rows of
 some of these abilities count hits instead (every so many attacks), with no roll.
 
 ## Mastermind draws
 
 A Mastermind offer holds 11 fighters from every legion, drawn in this order:
+
+```mermaid
+flowchart LR
+    G[Guaranteed fighters] --> R[3 damage dealers, 3 tanks]
+    R --> P[One per missing roll group]
+    P --> W[The rest by roll weight]
+    W --> S[Sorted by gold cost]
+```
 
 1. The guaranteed fighters (a Lock In).
 2. Three damage dealers of different attack types and three tanks of different armor types, no
@@ -411,7 +483,7 @@ The game announces swings of the spectators' win chance across the screen:
   wave 4, when the west's chance moved by 0.25 or more since the last refresh. Game changer
   when the favourite changed, Power play otherwise.
 - **Not even close**: 0.3 seconds after a side clears its enemies, when its king is low and was
-  hurt this wave (with `left` and `taken` in percent, `left * 20 - taken < 30` and `taken >
+  hurt this wave (with `left` and `taken` in percent, <code>left&nbsp;&#42;&nbsp;20&nbsp;-&nbsp;taken&nbsp;&lt;&nbsp;30</code> and `taken >
   0.1`). Once a wave.
 
 One announcement shows every 2.5 seconds at most. The sandbox's `-wave` command stops them for
@@ -427,6 +499,17 @@ death wave ends, the mythium sent for it stops counting toward it.
 
 At the end of the fourteenth sudden death, 30 Dire Toads appear at the west king's waypoint,
 whatever the teams.
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    Wave21: Wave 21
+    SD: Sudden death n (wave 21 again, n Indomitable stacks)
+    Toads: 30 Dire Toads at the west king
+    Wave21 --> SD: no king fell
+    SD --> SD: n + 1
+    SD --> Toads: end of n = 14
+```
 
 ---
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import actions` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;actions</code> |
 
 Act as the player. Needs the `actions` capability (local servers).
 
@@ -10,7 +10,7 @@ Act as the player. Needs the `actions` capability (local servers).
 
 | Returns | Function | |
 |---|---|---|
-| <code>bool</code> | <code><a href="#build"><b>build</b></a>(builder_unit: int, unit_type: str, x: float, z: float)</code> | Place `unit_type` at map point `(x, z)` with your builder unit. |
+| <code>bool</code> | <code><a href="#build"><b>build</b></a>(builder_unit: int, unit_type: str, x: float, z: float)</code> | Place `unit_type` at map point <code>(x,&nbsp;z)</code> with your builder unit. |
 | <code>bool</code> | <code><a href="#train"><b>train</b></a>(unit: int, unit_type: str)</code> | Upgrade or train `unit` into `unit_type`. |
 | <code>bool</code> | <code><a href="#hire"><b>hire</b></a>(unit: int, unit_type: str)</code> | Hire mercenary `unit_type` from `unit` (your king or barracks). |
 | <code>bool</code> | <code><a href="#upgrade"><b>upgrade</b></a>(upgrade_id: str, level: int)</code> | Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches). |
@@ -28,7 +28,7 @@ and False when one of the client's own checks refuses it (not enough gold, a blo
 
 <pre><b>build</b>(builder_unit: int, unit_type: str, x: float, z: float) -&gt; bool</pre>
 
-Place `unit_type` at map point `(x, z)` with your builder unit.
+Place `unit_type` at map point <code>(x,&nbsp;z)</code> with your builder unit.
 
 <a id="train"></a>
 

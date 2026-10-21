@@ -4,12 +4,12 @@ A plugin is a folder in `ProLeak/plugins/` holding a `plugin.yml` and Python fil
 name is the plugin id. [Your first plugin](Your-first-plugin) makes one step by step; this page
 describes each part.
 
-```
+```sh
 ProLeak/plugins/my.wave-toast/
-  plugin.yml        the manifest
-  main.py           the entry file
-  waves.py          more modules, imported with relative imports
-  vendor/           pure-Python dependencies (optional)
+  plugin.yml        # the manifest
+  main.py           # the entry file
+  waves.py          # more modules, imported with relative imports
+  vendor/           # pure-Python dependencies (optional)
 ```
 
 **Contents**
@@ -48,8 +48,8 @@ settings:
 | `description` | no | One line for the Mods menu. |
 | `proleak` | yes | Range of ProLeak versions the plugin works with. Outside it the plugin is `unavailable`. |
 | `entry` | no | Python file to import, `main.py` by default. |
-| `depends` | no | List of `<id> <range>`. Dependencies load first. |
-| `update` | no | `github: owner/repo`, where releases are published. A registry install checks it against the registry entry (see [Publishing plugins](Publishing-plugins)). |
+| `depends` | no | List of <code>&lt;id&gt;&nbsp;&lt;range&gt;</code>. Dependencies load first. |
+| `update` | no | <code>github:&nbsp;owner/repo</code>, where releases are published. A registry install checks it against the registry entry (see [Publishing plugins](Publishing-plugins)). |
 | `settings` | no | Settings declared in the manifest, as an alternative to `settings.add` (see [Plugin settings](Plugin-settings#settings-in-pluginyml)). |
 
 ProLeak validates the manifest before running any Python. An unknown key, a missing required
@@ -66,7 +66,7 @@ key or a bad value refuses the plugin, and the Mods menu shows the key and the r
 
 ProLeak imports the entry file inside the package `proleak_plugins.<id>` (with `.` and `-` in
 the id turned into `_`), so files in the plugin folder import each other with relative imports
-(`from .waves import describe`). A `vendor/` folder inside the plugin goes on `sys.path` for
+(<code>from&nbsp;.waves&nbsp;import&nbsp;describe</code>). A `vendor/` folder inside the plugin goes on `sys.path` for
 pure-Python dependencies.
 
 Two optional functions in the entry file run as the plugin loads and unloads:
@@ -95,7 +95,7 @@ first.
 
 The Mods menu reloads, enables and disables plugins. `proleak.plugins.reload()` reloads the
 calling plugin at the next frame boundary; the handler that called it finishes first. In dev
-mode (`dev: true` in [Settings](Settings)) a plugin also reloads when a file in its folder
+mode (<code>dev:&nbsp;true</code> in [Settings](Settings)) a plugin also reloads when a file in its folder
 changes.
 
 ## Threads

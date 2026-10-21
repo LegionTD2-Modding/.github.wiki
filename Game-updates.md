@@ -9,8 +9,8 @@ it was built for. Anything that changed is off, and the rest runs as usual.
 | Calling an action | `ActionUnavailable` |
 | Calling a feature (`world`, `camera`, `chat`...) | `FeatureUnavailable` |
 
-Each names what changed. The player can run a changed item anyway from Mods > Advanced > Game
-version (see [Troubleshooting](Troubleshooting#another-game-version)).
+Each names what changed. The player can run a changed item anyway from
+<code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code> (see [Troubleshooting](Troubleshooting#another-game-version)).
 
 ## What a plugin needs
 
@@ -29,9 +29,9 @@ A use counts for what it reaches; an import that is never used needs nothing:
 | Code | Needs |
 |---|---|
 | `proleak.chat.say("hi")` | `chat` |
-| `from proleak.actions import hire` and `hire(...)` | `actions.hire` |
-| `from proleak.game import version` and `version()` | nothing |
-| `getattr(actions, name)`, or `actions` passed or stored | every action |
+| <code>from&nbsp;proleak.actions&nbsp;import&nbsp;hire</code> and `hire(...)` | `actions.hire` |
+| <code>from&nbsp;proleak.game&nbsp;import&nbsp;version</code> and `version()` | nothing |
+| <code>getattr(actions,&nbsp;name)</code>, or `actions` passed or stored | every action |
 | `proleak` passed or stored | everything the package reaches |
 
 When ProLeak cannot follow a use, it counts the whole module or package it came from.

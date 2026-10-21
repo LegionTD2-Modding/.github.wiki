@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import tasks` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;tasks</code> |
 
 Background work that never blocks the game.
 
@@ -10,7 +10,7 @@ Background work that never blocks the game.
 
 | Returns | Function | |
 |---|---|---|
-| <code>concurrent.futures.Future</code> | <code><a href="#run_in_thread"><b>run_in_thread</b></a>(fn: Callable, *args, **kwargs)</code> | Run `fn(*args, **kwargs)` on a worker thread; returns a `concurrent.futures.Future`. |
+| <code>concurrent.futures.Future</code> | <code><a href="#run_in_thread"><b>run_in_thread</b></a>(fn: Callable, *args, **kwargs)</code> | Run <code>fn(&#42;args,&nbsp;&#42;&#42;kwargs)</code> on a worker thread; returns a `concurrent.futures.Future`. |
 | <code>None</code> | <code><a href="#call_soon_main"><b>call_soon_main</b></a>(fn: Callable, *args)</code> | Queue `fn(*args)` for the game's main thread at the next frame. |
 | <code>concurrent.futures.Future</code> | <code><a href="#spawn"><b>spawn</b></a>(coro: Coroutine)</code> | Run a coroutine on ProLeak's shared asyncio loop; returns a `concurrent.futures.Future`. |
 
@@ -28,7 +28,7 @@ Background work that never blocks the game.
 
 <pre><b>run_in_thread</b>(fn: Callable, *args, **kwargs) -&gt; concurrent.futures.Future</pre>
 
-Run `fn(*args, **kwargs)` on a worker thread; returns a `concurrent.futures.Future`.
+Run <code>fn(&#42;args,&nbsp;&#42;&#42;kwargs)</code> on a worker thread; returns a `concurrent.futures.Future`.
 
 Pending work is cancelled when the plugin unloads, and running work receives
 `PluginUnloaded`. Game objects are not safe here; hand results back with

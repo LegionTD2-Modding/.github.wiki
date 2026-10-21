@@ -22,7 +22,7 @@ still loads; the Mods menu marks it "Not from the registry".
   1.2.0`. A release whose tag and manifest disagree is not installed.
 - Publish the tag as a GitHub release. ProLeak installs the release GitHub marks as latest
   (drafts and prereleases never are).
-- Set `update: github: owner/repo` to the repository the registry lists, or leave it out.
+- Set <code>update:&nbsp;github:&nbsp;owner/repo</code> to the repository the registry lists, or leave it out.
 - Set the `proleak:` range to the ProLeak versions the plugin works with. ProLeak refuses to
   install or update a plugin whose range excludes the running version, and the Browse tab
   shows the range.
@@ -66,7 +66,7 @@ allows 60 unauthenticated API calls per hour from one address.
 
 ## Testing an install locally
 
-With `dev: true` in `ProLeak/config/proleak.yml`, three more keys point ProLeak at local files
+With <code>dev:&nbsp;true</code> in `ProLeak/config/proleak.yml`, three more keys point ProLeak at local files
 instead of GitHub:
 
 ```yaml

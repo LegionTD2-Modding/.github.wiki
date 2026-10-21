@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import timers` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;timers</code> |
 
 Timers driven by the game's frame loop. All callbacks run on the main thread.
 

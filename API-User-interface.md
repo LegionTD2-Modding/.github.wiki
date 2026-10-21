@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import ui` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;ui</code> |
 
 Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML panels.
 
@@ -57,7 +57,7 @@ Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML
 | <code><a href="#scripthandle-class">ScriptHandle</a></code> | <code><a href="#script"><b>script</b></a>(path: str)</code> | Load `path` (a .js file inside the plugin folder) into the game page. |
 | <code><a href="#nameplate-class">Nameplate</a></code> | <code><a href="#nameplate"><b>nameplate</b></a>(unit_id: int, text: str, color: str &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None = None, size: float &#124; <a href="#settingbinding-class">SettingBinding</a> = 1.0, name_suffix: bool = False, spacing: float &#124; <a href="#settingbinding-class">SettingBinding</a> = 16)</code> | A text label above `unit_id`; one per unit for each plugin. |
 | <code>list[<a href="#nameplate-class">Nameplate</a>]</code> | <code><a href="#nameplates"><b>nameplates</b></a>(unit: int &#124; None = None)</code> | The calling plugin's labels the game still shows, or only the one on `unit`. |
-| <code><a href="#nameplate-class">Nameplate</a></code> | <code><a href="#world_text"><b>world_text</b></a>(x: float, z: float, text: str, color: str &#124; None = None, size: float = 1.0)</code> | A text label at map point `(x, z)`. |
+| <code><a href="#nameplate-class">Nameplate</a></code> | <code><a href="#world_text"><b>world_text</b></a>(x: float, z: float, text: str, color: str &#124; None = None, size: float = 1.0)</code> | A text label at map point <code>(x,&nbsp;z)</code>. |
 
 ## Values
 
@@ -225,7 +225,7 @@ A table of strings.
 
 One entry of a list: a framed box with a heading, lines of text and small buttons.
 
-`buttons` is a list of `(label, on_click)` pairs, or `(label, on_click, button_tone)` with
+`buttons` is a list of <code>(label,&nbsp;on&#95;click)</code> pairs, or <code>(label,&nbsp;on&#95;click,&nbsp;button&#95;tone)</code> with
 `primary` or `quiet` as for [button](API-User-interface#button). Empty lines are left out. `badge`
 is a short status shown small beside the title, coloured by `tone`: `neutral`, `good`
 (green), `bad` (red) or `busy` (amber). `author` and `version` close the entry as
@@ -351,7 +351,7 @@ The calling plugin's labels the game still shows, or only the one on `unit`.
 
 <pre><b>world_text</b>(x: float, z: float, text: str, color: str | None = None, size: float = 1.0) -&gt; <a href="#nameplate-class">Nameplate</a></pre>
 
-A text label at map point `(x, z)`. Returns a [Nameplate](API-User-interface#nameplate-class).
+A text label at map point <code>(x,&nbsp;z)</code>. Returns a [Nameplate](API-User-interface#nameplate-class).
 
 ## Value documentation
 
@@ -446,7 +446,7 @@ What a page builder receives. Add widgets with `p.add(...)` or `p.tabs(...)`.
 | Type | Property | |
 |---|---|---|
 | <code>str</code> | <code><a href="#page-owner"><b>owner</b></a></code> | The id of the plugin that owns it. |
-| <code>str</code> | <code><a href="#page-id"><b>id</b></a></code> | `"<plugin id>/<name>"`. |
+| <code>str</code> | <code><a href="#page-id"><b>id</b></a></code> | <code>"&lt;plugin&nbsp;id&gt;/&lt;name&gt;"</code>. |
 | <code>str</code> | <code><a href="#page-title"><b>title</b></a></code> | The title shown above it. |
 | <code><a href="#builder">Builder</a></code> | <code><a href="#page-builder"><b>builder</b></a></code> | The function that builds it. |
 | <code>bool</code> | <code><a href="#page-is_open"><b>is_open</b></a></code> | True while the page is shown. |
@@ -473,7 +473,7 @@ The id of the plugin that owns it.
 
 <pre><b>id</b>: str</pre>
 
-`"<plugin id>/<name>"`.
+<code>"&lt;plugin&nbsp;id&gt;/&lt;name&gt;"</code>.
 
 <a id="page-title"></a>
 
@@ -734,7 +734,7 @@ A raw HTML panel owned by a plugin.
 
 | Returns | Method | |
 |---|---|---|
-| <code>None</code> | <code><a href="#panel-send"><b>send</b></a>(evt: str, data: object = None)</code> | Deliver `evt` to this plugin's scripts (`api.on(evt, fn)`) and to the panel element as a `proleak` DOM event. |
+| <code>None</code> | <code><a href="#panel-send"><b>send</b></a>(evt: str, data: object = None)</code> | Deliver `evt` to this plugin's scripts (<code>api.on(evt,&nbsp;fn)</code>) and to the panel element as a `proleak` DOM event. |
 | <code>None</code> | <code><a href="#panel-remove"><b>remove</b></a>()</code> | Remove the panel now. |
 
 ### Property documentation
@@ -763,7 +763,7 @@ Its id.
 
 <pre><b>send</b>(evt: str, data: object = None) -&gt; None</pre>
 
-Deliver `evt` to this plugin's scripts (`api.on(evt, fn)`) and to the panel element as a `proleak` DOM event.
+Deliver `evt` to this plugin's scripts (<code>api.on(evt,&nbsp;fn)</code>) and to the panel element as a `proleak` DOM event.
 
 <a id="panel-remove"></a>
 

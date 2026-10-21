@@ -31,7 +31,7 @@ def spawned(ev):
 
 | Phase | Subscribe with | The handler may |
 |---|---|---|
-| pre | `@on(name, pre=True)` | change editable fields, cancel the event |
+| pre | <code>@on(name,&nbsp;pre=True)</code> | change editable fields, cancel the event |
 | post (default) | `@on(name)` | read the final values; it never sees a cancelled event |
 
 Higher `priority` runs first; ties go by plugin load order. `proleak.off(fn)` removes the

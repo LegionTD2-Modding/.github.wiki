@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import server` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;server</code> |
 
 What kind of server the game is connected to, and what that allows.
 

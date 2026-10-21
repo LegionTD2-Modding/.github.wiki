@@ -22,7 +22,7 @@ ui.game_menu.add("Say hi", on_click=lambda: ui.toast("hi"))
 ```
 
 `main_menu` is the launcher list and `game_menu` the in-game menu.
-`add(label, page=None, on_click=None, after=None, before=None, huge=False, badge=None)` takes
+<code>add(label,&nbsp;page=None,&nbsp;on&#95;click=None,&nbsp;after=None,&nbsp;before=None,&nbsp;huge=False,&nbsp;badge=None)</code> takes
 either a page name of the plugin or a callback, and returns an item with `remove()`.
 
 Without `after` or `before` the item goes at the end of the list, above the game's own last
@@ -39,7 +39,7 @@ ui.unit_menu.add("Follow", lambda unit: camera.third_person(unit),
                  when=lambda unit: unit.owner is not None and unit.owner.is_local)
 ```
 
-`ui.unit_menu.add(label, on_click, when=None, alt=False)` adds an entry to a menu that opens on
+<code>ui.unit&#95;menu.add(label,&nbsp;on&#95;click,&nbsp;when=None,&nbsp;alt=False)</code> adds an entry to a menu that opens on
 a right-click on a unit. `on_click(unit)` gets the [world](Players-units-and-game-data) `Unit` clicked, and
 `when(unit)` decides whether the entry shows for it. With `alt=True` the entry shows on
 Alt + right-click only. The call returns an item with `remove()`.
@@ -74,20 +74,20 @@ builder again.
 |---|---|---|
 | `text(s)` | | |
 | `heading(s)` | | |
-| `button(label, on_click=None, style="standard", tone=None)` | `style`: `standard`, `emphasized` or `text` (menu buttons), `small` (for lists); a small button's `tone` is `primary` (gold, the main action), `quiet` (dimmed) or `danger` (red, removes something) | `on_click()` |
-| `toggle(label, bind=None, on_change=None)` | an On/Off button like the game options | `on_change(value)` |
-| `slider(label, min, max, step=1, bind=None, on_change=None)` | the game's slider; the value is sent on release | `on_change(value)` |
-| `choice(label, options, bind=None, on_change=None)` | `options`: list of strings, in the game's drop-down | `on_change(value)` |
-| `multi(label, options, bind=None, on_change=None)` | a drop-down where any number of `options` are ticked; the value is the ticked list, in option order | `on_change(value)` |
-| `key(label, bind=None, on_change=None)` | a hotkey button: click it, then press a key (Escape cancels); the value is the Unity key name | `on_change(value)` |
-| `color(label, bind=None, on_change=None)` | a `#rrggbb` color with a color picker | `on_change(value)` |
-| `input(label, bind=None, on_change=None)` | reports on Enter or on losing focus | `on_change(value)` |
+| <code>button(label,&nbsp;on&#95;click=None,&nbsp;style="standard",&nbsp;tone=None)</code> | `style`: `standard`, `emphasized` or `text` (menu buttons), `small` (for lists); a small button's `tone` is `primary` (gold, the main action), `quiet` (dimmed) or `danger` (red, removes something) | `on_click()` |
+| <code>toggle(label,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | an On/Off button like the game options | `on_change(value)` |
+| <code>slider(label,&nbsp;min,&nbsp;max,&nbsp;step=1,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | the game's slider; the value is sent on release | `on_change(value)` |
+| <code>choice(label,&nbsp;options,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | `options`: list of strings, in the game's drop-down | `on_change(value)` |
+| <code>multi(label,&nbsp;options,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | a drop-down where any number of `options` are ticked; the value is the ticked list, in option order | `on_change(value)` |
+| <code>key(label,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | a hotkey button: click it, then press a key (Escape cancels); the value is the Unity key name | `on_change(value)` |
+| <code>color(label,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | a `#rrggbb` color with a color picker | `on_change(value)` |
+| <code>input(label,&nbsp;bind=None,&nbsp;on&#95;change=None)</code> | reports on Enter or on losing focus | `on_change(value)` |
 | `image(src)` | a path in the game's UI files, such as `hud/img/icons/Gold.png` | |
-| `row(*widgets, align="start")`, `column(*widgets)` | side by side (`align="end"` against the right, `align="split"` with the last one against the right), stacked | |
+| <code>row(&#42;widgets,&nbsp;align="start")</code>, `column(*widgets)` | side by side (`align="end"` against the right, `align="split"` with the last one against the right), stacked | |
 | `group(*widgets)` | stacked in a framed box, one entry of a list | |
-| `entry(title, *lines, buttons=(), badge=None, tone="neutral", author=None, version=None)` | a `group` with a heading, lines of text and small buttons, as the Mods menu lists plugins; `buttons` holds `(label, on_click)` pairs; `badge` is a short status beside the title, colored by `tone` (`neutral`, `good`, `bad` or `busy`) | |
-| `table(headers, rows)` | lists of strings | |
-| `tab(label, *widgets)` | one tab for `p.tabs` | |
+| <code>entry(title,&nbsp;&#42;lines,&nbsp;buttons=(),&nbsp;badge=None,&nbsp;tone="neutral",&nbsp;author=None,&nbsp;version=None)</code> | a `group` with a heading, lines of text and small buttons, as the Mods menu lists plugins; `buttons` holds <code>(label,&nbsp;on&#95;click)</code> pairs; `badge` is a short status beside the title, colored by `tone` (`neutral`, `good`, `bad` or `busy`) | |
+| <code>table(headers,&nbsp;rows)</code> | lists of strings | |
+| <code>tab(label,&nbsp;&#42;widgets)</code> | one tab for `p.tabs` | |
 
 `ui.settings_form()` returns the widgets for every setting the plugin declares (with
 `settings.add` or in `plugin.yml`), the same form the Mods menu shows, ready to add to a page.
@@ -122,8 +122,8 @@ ui.nameplate(unit, "alice", color="#33ff33")
 ui.world_text(x, z, "rally here")
 ```
 
-`ui.nameplate(unit, text)` shows a text label above a unit's health bar until the unit dies or
-is sold, and `ui.world_text(x, z, text)` places one at a map point. The [User interface
+<code>ui.nameplate(unit,&nbsp;text)</code> shows a text label above a unit's health bar until the unit dies or
+is sold, and <code>ui.world&#95;text(x,&nbsp;z,&nbsp;text)</code> places one at a map point. The [User interface
 reference](API-User-interface) lists their options.
 
 ## Panels and scripts
@@ -142,10 +142,10 @@ def reset(data):
 hud.send("score", 42)
 ```
 
-`ui.panel(name, html, css="", anchor="top-right")` shows raw HTML in a corner: `top-left`,
+<code>ui.panel(name,&nbsp;html,&nbsp;css="",&nbsp;anchor="top-right")</code> shows raw HTML in a corner: `top-left`,
 `top-right`, `bottom-left`, `bottom-right` or `center`. Clicking an element with
 `data-proleak-evt` calls the plugin's `on_js` handler for that event, with the element's
-`data-value` as `data`. `panel.send(evt, data)` delivers to the plugin's scripts and fires a
+`data-value` as `data`. <code>panel.send(evt,&nbsp;data)</code> delivers to the plugin's scripts and fires a
 `proleak` DOM event on the panel (`event.detail` holds `evt` and `data`).
 
 `ui.script(path)` loads a `.js` file from the plugin folder into the game page. The script
@@ -153,8 +153,8 @@ runs with one variable, `api`:
 
 | Member | Use |
 |---|---|
-| `api.send(evt, data)` | Call the plugin's `on_js(evt)` handler. |
-| `api.on(evt, fn)` | Receive `panel.send(evt, data)` from Python. |
+| <code>api.send(evt,&nbsp;data)</code> | Call the plugin's `on_js(evt)` handler. |
+| <code>api.on(evt,&nbsp;fn)</code> | Receive <code>panel.send(evt,&nbsp;data)</code> from Python. |
 | `api.onUnload(fn)` | Clean up when the script or plugin unloads. |
 | `api.React`, `api.globalState` | The game's React and state. |
 

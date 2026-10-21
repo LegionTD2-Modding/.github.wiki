@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import sfx` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;sfx</code> |
 
 Play sounds on this client only.
 
@@ -14,7 +14,7 @@ Play sounds on this client only.
 | <code>None</code> | <code><a href="#play_ui"><b>play_ui</b></a>(name: str)</code> | A UI sound by its name. |
 | <code>None</code> | <code><a href="#announce"><b>announce</b></a>(name: str)</code> | A UI sound by its name, on the announcer's channel. |
 | <code>None</code> | <code><a href="#play_global"><b>play_global</b></a>(path: str)</code> | A sound file path from the game's sound bank, heard everywhere. |
-| <code>None</code> | <code><a href="#play_at"><b>play_at</b></a>(path: str, x: float, z: float)</code> | A sound at map point `(x, z)`. |
+| <code>None</code> | <code><a href="#play_at"><b>play_at</b></a>(path: str, x: float, z: float)</code> | A sound at map point <code>(x,&nbsp;z)</code>. |
 | <code>None</code> | <code><a href="#play_from"><b>play_from</b></a>(path: str, unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | A sound coming from `unit` (an id or a [Unit](API-World#unit-class)), following it. |
 | <code>None</code> | <code><a href="#what"><b>what</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | The line `unit` (an id or a [Unit](API-World#unit-class)) says when the player selects it. |
 
@@ -64,7 +64,7 @@ A sound file path from the game's sound bank, heard everywhere.
 
 <pre><b>play_at</b>(path: str, x: float, z: float) -&gt; None</pre>
 
-A sound at map point `(x, z)`.
+A sound at map point <code>(x,&nbsp;z)</code>.
 
 <a id="play_from"></a>
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import game` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;game</code> |
 
 Read-only view of the game: players and units. Main thread only.
 
@@ -77,7 +77,7 @@ The game version this ProLeak was built for.
 True when an event, an action (`actions.hire`) or a ProLeak feature (`world`) runs on this game.
 
 Otherwise the reason, as a string: what it depends on changed in the game, or is missing.
-The player can run a changed one anyway from Mods > Advanced > Game version.
+The player can run a changed one anyway from <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code>.
 
 <a id="unitdict-class"></a>
 

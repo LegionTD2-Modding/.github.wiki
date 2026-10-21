@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Import | `from proleak import camera` |
+| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;camera</code> |
 
 Read the game camera; moving it, and riding a unit in first person, needs the `actions` capability (local games only).
 
@@ -68,11 +68,11 @@ Ride `unit` (an id or a [Unit](API-World#unit-class)) in first person; returns a
 [Pov](API-Camera#pov-class).
 
 The camera sits at the unit's head (or the top of its model when it has no head point),
-moved by `offset`, three numbers `(right, up, forward)` in the unit's own frame and in
+moved by `offset`, three numbers <code>(right,&nbsp;up,&nbsp;forward)</code> in the unit's own frame and in
 world units, and looks where the unit faces, `pitch` degrees down. With `show_unit=False`
 the unit's model is hidden while the view lasts; its health bar is hidden in any case, and
 ground rings lie flat. A placed fighter hidden during a wave is followed through the unit
-that fights for it. `look=(horizontal, vertical)` lets the player look around by dragging
+that fights for it. <code>look=(horizontal,&nbsp;vertical)</code> lets the player look around by dragging
 with the middle mouse button, inside those angles in degrees (90 is 45 each way, 0 turns an
 axis off, at most 180).
 
@@ -173,8 +173,8 @@ A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person
 | Type | Property | |
 |---|---|---|
 | <code>str</code> | <code><a href="#pov-mode"><b>mode</b></a></code> <sub>read-only</sub> | `"first"` or `"third"`. |
-| <code>tuple[float, float, float]</code> | <code><a href="#pov-offset"><b>offset</b></a></code> <sub>read-only</sub> | First person: `(right, up, forward)` from the anchor, in the unit's frame. |
-| <code>tuple[float, float] &#124; None</code> | <code><a href="#pov-look"><b>look</b></a></code> <sub>read-only</sub> | First person: `(horizontal, vertical)` look ranges in degrees, or None when off. |
+| <code>tuple[float, float, float]</code> | <code><a href="#pov-offset"><b>offset</b></a></code> <sub>read-only</sub> | First person: <code>(right,&nbsp;up,&nbsp;forward)</code> from the anchor, in the unit's frame. |
+| <code>tuple[float, float] &#124; None</code> | <code><a href="#pov-look"><b>look</b></a></code> <sub>read-only</sub> | First person: <code>(horizontal,&nbsp;vertical)</code> look ranges in degrees, or None when off. |
 | <code>float</code> | <code><a href="#pov-pitch"><b>pitch</b></a></code> <sub>read-only</sub> | Degrees the camera looks down (negative: up). |
 | <code>float</code> | <code><a href="#pov-distance"><b>distance</b></a></code> <sub>read-only</sub> | Third person: how far the camera is from the unit. |
 | <code>float &#124; None</code> | <code><a href="#pov-yaw"><b>yaw</b></a></code> <sub>read-only</sub> | Third person: the direction the camera faces, or `None` until it is first placed. |
@@ -204,7 +204,7 @@ A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person
 
 <pre><b>offset</b>: tuple[float, float, float] [read-only]</pre>
 
-First person: `(right, up, forward)` from the anchor, in the unit's frame.
+First person: <code>(right,&nbsp;up,&nbsp;forward)</code> from the anchor, in the unit's frame.
 
 <a id="pov-look"></a>
 
@@ -212,7 +212,7 @@ First person: `(right, up, forward)` from the anchor, in the unit's frame.
 
 <pre><b>look</b>: tuple[float, float] | None [read-only]</pre>
 
-First person: `(horizontal, vertical)` look ranges in degrees, or None when off.
+First person: <code>(horizontal,&nbsp;vertical)</code> look ranges in degrees, or None when off.
 
 <a id="pov-pitch"></a>
 
