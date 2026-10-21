@@ -20,7 +20,7 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | Returns | Function | |
 |---|---|---|
 | <code><a href="#sound-class">Sound</a></code> | <code><a href="#load_sound"><b>load_sound</b></a>(file: str)</code> | Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`. |
-| <code><a href="#bundle-class">Bundle</a></code> | <code><a href="#load_bundle"><b>load_bundle</b></a>(file: str)</code> | Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity version (2022.3). |
+| <code><a href="#bundle-class">Bundle</a></code> | <code><a href="#load_bundle"><b>load_bundle</b></a>(file: str)</code> | Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity version (2022.3.76f1). |
 | <code>None</code> | <code><a href="#play_sound"><b>play_sound</b></a>(sound: <a href="#sound-class">Sound</a> &#124; str, *, at: tuple[float, float] &#124; None = None, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None)</code> | Plays a sound everywhere, at map point `at` (<code>(x,&nbsp;z)</code>), or from `unit`. |
 | <code><a href="#effect-class">Effect</a></code> | <code><a href="#play_effect"><b>play_effect</b></a>(path: str, x: float &#124; None = None, z: float &#124; None = None, *, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None, y: float &#124; None = None, seconds: float = 0.0, scale: float = 1.0)</code> | Plays the game's effect at `path` (such as `"Particles/VFX/Environment/FallingSnow.pkfx"`) for `seconds` (0: until stopped). |
 | <code>None</code> | <code><a href="#replace"><b>replace</b></a>(path: str, source: <a href="#sound-class">Sound</a> &#124; str)</code> | Puts `source` in place of the game's sound or model at `path`, from the next time the game loads it. |
@@ -74,7 +74,7 @@ The sound loads in the background; whatever it is given to do waits for it.
 <pre><b>load_bundle</b>(file: str) -&gt; <a href="#bundle-class">Bundle</a></pre>
 
 Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity
-version (2022.3). It loads in the background.
+version (2022.3.76f1). It loads in the background.
 
 <a id="play_sound"></a>
 
@@ -191,6 +191,10 @@ Stops the music playing.
 <pre><b>doodads</b>() -&gt; list[<a href="#doodad-class">Doodad</a>]</pre>
 
 The map's decorations now, the placed models among them; empty while no map is loaded.
+
+Every group and model under the map's doodads is listed (some 2500 on the Legion TD 2 map),
+which takes a few milliseconds: keep the list rather than asking again, and use
+[doodad](API-Game-assets#doodad) for one whose path is known.
 
 <a id="doodad"></a>
 
@@ -409,6 +413,7 @@ One decoration of the map (a tree, a rock, a building, a light), or a model a pl
 | <code>float</code> | <code><a href="#doodad-scale"><b>scale</b></a></code> | Its size against its own. |
 | <code>bool</code> | <code><a href="#doodad-visible"><b>visible</b></a></code> | Whether it shows. |
 | <code>str</code> | <code><a href="#doodad-effect"><b>effect</b></a></code> | The effect it shows; empty for none. |
+| <code>int</code> | <code><a href="#doodad-children"><b>children</b></a></code> | How many doodads sit directly under it: a group such as `"DoodadsV1/_ROCKS"` holds others (hiding it hides them all); 0 for a single model. |
 | <code>str &#124; None</code> | <code><a href="#doodad-like"><b>like</b></a></code> | For a placed model: the model it shows. |
 
 | Returns | Method | |
@@ -492,6 +497,15 @@ Whether it shows.
 <pre><b>effect</b>: str</pre>
 
 The effect it shows; empty for none.
+
+<a id="doodad-children"></a>
+
+#### children
+
+<pre><b>children</b>: int</pre>
+
+How many doodads sit directly under it: a group such as `"DoodadsV1/_ROCKS"` holds
+others (hiding it hides them all); 0 for a single model.
 
 <a id="doodad-like"></a>
 

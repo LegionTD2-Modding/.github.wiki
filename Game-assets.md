@@ -50,7 +50,7 @@ changed goes back to the game's own. `changed()` lists what the plugin holds.
 
 Both load in the background: `state` is `loading`, `ready`, or `failed:` and the reason. A sound
 or model given a place while it loads takes it once ready. A bundle must be built with the
-game's Unity version (2022.3).
+game's Unity version (2022.3.76f1).
 
 ## Playing
 
@@ -98,7 +98,10 @@ game changes its music; `stop_music()` stops it.
 The map's decorations are its doodads: trees, rocks, buildings, lights, the water's effects.
 `doodads()` lists those of the map loaded now, each with its `path` under the map's doodads
 (siblings of one name are told apart by `#2`, `#3`), its place (`x`, `z`, height `y`), `turn`,
-`scale`, `visible` and the `effect` it shows.
+`scale`, `visible`, the `effect` it shows and its `children`: a group such as
+`DoodadsV1/_ROCKS` holds the doodads under it (hiding it hides them all), a single model holds
+none. The Legion TD 2 map has some 2500, so listing them takes a few milliseconds: keep the list,
+and use `doodad(path)` for one whose path is known.
 
 ```python
 pine = assets.doodad("Trees/Pine_03")

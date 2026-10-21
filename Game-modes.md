@@ -55,7 +55,7 @@ takes these from `modes.mode`:
 | `title` | required | its name |
 | `subtitle` | required | the line under the name |
 | `image` | | a PNG or JPG of at most 2 MB in the plugin's folder, such as `"art/card.png"`; without one, ProLeak's helmet |
-| `tooltip` | | a text over the card while the pointer is on it |
+| `tooltip` | | a text by the pointer while it is on the card |
 | `hue` | | the colour of the glow round the card under the pointer, in degrees on the colour wheel (0 red, 120 green, 240 blue); purple (275) without one |
 | `info` | with `info_popup` | a link under the card, as the game's Ranked FAQ |
 | `info_popup` | with `info` | the text the link opens in a popup: a blank line starts a paragraph, and a paragraph whose lines all start with <code>-&nbsp;</code> is a list |
@@ -68,7 +68,8 @@ def setup(game):
     ...
 ```
 
-The cards wrap into rows once they no longer fit in one. `modes.play("half")` starts a mode from
+Once the cards no longer fit in one row, they shrink and wrap into rows that scroll, with room
+under each row for the links. `modes.play("half")` starts a mode from
 the plugin's own code; it raises `ModeError` with the reason when the game cannot start.
 
 ## Client scope and server scope
