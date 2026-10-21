@@ -68,8 +68,8 @@ def setup(game):
     ...
 ```
 
-Past one row of cards (six, with the game's own), the cards shrink and wrap into rows with room
-under each row for the links; past two rows, the rows scroll. `modes.play("half")` starts a mode from
+Past one row of cards (six, with the game's own), the cards shrink into even rows of at most six,
+with room under each row for the links; past two rows, the rows scroll. `modes.play("half")` starts a mode from
 the plugin's own code; it raises `ModeError` with the reason when the game cannot start.
 
 ## Client scope and server scope

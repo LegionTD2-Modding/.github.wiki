@@ -120,7 +120,9 @@ assets.place(bundle.model("assets/statue.prefab"), 70, 50, scale=2)  # a plugin'
 ```
 
 `place` returns a `Doodad` that moves, turns, resizes and hides like the map's; `reset()` removes
-it. A change stays for every map that has the doodad, each time the map loads.
+it. A change stays for every map that has the doodad, each time the map loads. The game loads and
+makes models, and starts effects, over the next frames (a few milliseconds of each), so these
+calls return at once and their result shows a frame or more later.
 
 `replace_map(model)` shows a model of the game or of a bundle, or a bundle's scene (a name ending
 `.unity`, loaded beside the game's scene), in place of the map's ground and decorations, on every
