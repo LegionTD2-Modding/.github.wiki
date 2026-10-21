@@ -17,6 +17,7 @@ Game modes: your own rules on ProLeak's local server.
 | <code><a href="#player-class"><b>Player</b></a></code> | A player by slot. |
 | <code><a href="#unit-class"><b>Unit</b></a></code> | A server unit by id. |
 | <code><a href="#system-class"><b>System</b></a></code> | One system of the server, such as `game.economy`. |
+| <code><a href="#commands-class"><b>Commands</b></a></code> | The chat commands of the mode's server (`game.commands`): the game's `-` commands. |
 | <code><a href="#gate-class"><b>Gate</b></a></code> | A side's corridor gate (the 2v2 map has one each side). |
 | <code><a href="#game-class"><b>Game</b></a></code> | The server-side game of the running mode. |
 | <code><a href="#serverevent-class"><b>ServerEvent</b></a></code> | A server event: its units are server units, its players `Player`, and `ev.game` the game. |
@@ -449,6 +450,84 @@ Game modes guide gives each policy's arguments and answer.
 
 Whether the system runs; assign False to switch it off.
 
+<a id="commands-class"></a>
+
+## Commands class
+
+The chat commands of the mode's server (`game.commands`): the game's `-` commands.
+
+| Type | Property | |
+|---|---|---|
+| <code>str</code> | <code><a href="#commands-cheats"><b>cheats</b></a></code> <sub>read-only</sub> | `"off"` (the default): never. |
+| <code>list[str]</code> | <code><a href="#commands-names"><b>names</b></a></code> <sub>read-only</sub> | Every command the server answers, without its `-`. |
+
+| Returns | Method | |
+|---|---|---|
+| <code>None</code> | <code><a href="#commands-allow"><b>allow</b></a>(fn: Callable[[<a href="#player-class">Player</a>], bool &#124; None] &#124; None)</code> | Decides who may cheat and type `-debug`: `fn` is given each [Player](API-Game-modes#player-class) and returns True or False (None: allowed). |
+| <code>bool</code> | <code><a href="#commands-enabled"><b>enabled</b></a>(name: str)</code> | Whether the command `name` (without its `-`) answers. |
+| <code>None</code> | <code><a href="#commands-enable"><b>enable</b></a>(name: str)</code> | Switches the command `name` back on. |
+| <code>None</code> | <code><a href="#commands-disable"><b>disable</b></a>(name: str)</code> | Switches the command `name` off: typed, it does nothing, as an unknown command. |
+
+### Detailed description
+
+The cheats (`-gold`, `-wave`, `-maphack`, ...) work only while the game's debug mode is on, and
+[cheats](API-Game-modes#commands-cheats) decides when that is. The [Chat commands](Game-modes#chat-commands)
+section of the Game modes guide lists every command.
+
+### Property documentation
+
+<a id="commands-cheats"></a>
+
+#### cheats
+
+<pre><b>cheats</b>: str [read-only]</pre>
+
+`"off"` (the default): never. `"debug"`: once a player types `-debug`, as in an official
+custom game. `"on"`: from the start.
+
+<a id="commands-names"></a>
+
+#### names
+
+<pre><b>names</b>: list[str] [read-only]</pre>
+
+Every command the server answers, without its `-`.
+
+### Method documentation
+
+<a id="commands-allow"></a>
+
+#### allow
+
+<pre><b>allow</b>(fn: Callable[[<a href="#player-class">Player</a>], bool | None] | None) -&gt; None</pre>
+
+Decides who may cheat and type `-debug`: `fn` is given each [Player](API-Game-modes#player-class)
+and returns True or False (None: allowed). Without it (or after `allow(None)`), every player may.
+
+<a id="commands-enabled"></a>
+
+#### enabled
+
+<pre><b>enabled</b>(name: str) -&gt; bool</pre>
+
+Whether the command `name` (without its `-`) answers.
+
+<a id="commands-enable"></a>
+
+#### enable
+
+<pre><b>enable</b>(name: str) -&gt; None</pre>
+
+Switches the command `name` back on.
+
+<a id="commands-disable"></a>
+
+#### disable
+
+<pre><b>disable</b>(name: str) -&gt; None</pre>
+
+Switches the command `name` off: typed, it does nothing, as an unknown command.
+
 <a id="gate-class"></a>
 
 ## Gate class
@@ -519,6 +598,7 @@ The server-side game of the running mode.
 | <code><a href="#system-class">System</a></code> | <code><a href="#game-notices"><b>notices</b></a></code> <sub>read-only</sub> | The messages and sounds that tell players what happens. |
 | <code><a href="#system-class">System</a></code> | <code><a href="#game-bots"><b>bots</b></a></code> <sub>read-only</sub> | The bots on the lanes. |
 | <code><a href="#system-class">System</a></code> | <code><a href="#game-gates"><b>gates</b></a></code> <sub>read-only</sub> | The corridor gates of the 2v2 map. |
+| <code><a href="#commands-class">Commands</a></code> | <code><a href="#game-commands"><b>commands</b></a></code> <sub>read-only</sub> | The chat commands: when the cheats work, who may use them, which commands answer. |
 | <code><a href="#lanes-class">Lanes</a></code> | <code><a href="#game-lanes"><b>lanes</b></a></code> <sub>read-only</sub> | The lanes by slot, 1 to 8: `game.lanes[1]`. |
 | <code>list[<a href="#player-class">Player</a>]</code> | <code><a href="#game-players"><b>players</b></a></code> <sub>read-only</sub> | The players in the game. |
 | <code>int</code> | <code><a href="#game-wave"><b>wave</b></a></code> <sub>read-only</sub> | The wave being played or built for. |
@@ -617,6 +697,14 @@ The bots on the lanes. It has no policies.
 <pre><b>gates</b>: <a href="#system-class">System</a> [read-only]</pre>
 
 The corridor gates of the 2v2 map. Policies: `holds`, `opens`.
+
+<a id="game-commands"></a>
+
+#### commands
+
+<pre><b>commands</b>: <a href="#commands-class">Commands</a> [read-only]</pre>
+
+The chat commands: when the cheats work, who may use them, which commands answer.
 
 <a id="game-lanes"></a>
 

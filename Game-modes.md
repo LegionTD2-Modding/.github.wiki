@@ -19,6 +19,7 @@ Modes run on the [local server](Local-games) only, which for now needs developer
 - [The game](#the-game)
 - [Corridor gates](#corridor-gates)
 - [Randomness and time](#randomness-and-time)
+- [Chat commands](#chat-commands)
 - [Budgets and faults](#budgets-and-faults)
 
 ## A first mode
@@ -209,6 +210,52 @@ Use `game.random`, `game.after`, `game.every` and `game.tick` in a mode rather t
 `random` and `time` modules. They follow the game's own seed and clock, so the same game played
 again from its commands gives the same result. A recording replays exactly whatever the mode
 does.
+
+## Chat commands
+
+The server answers the game's chat commands: a line that starts with `-`, in any case, such as
+`-gold 500`. The cheats among them work only while the game's debug mode is on, and the mode
+decides when that is with `game.commands.cheats`:
+
+| Value | Debug mode |
+|---|---|
+| `"off"` (the default) | never: `-debug` is refused, and each cheat tells its player that debug mode is off |
+| `"debug"` | once a player types `-debug`, for the rest of the game, as in an official custom game |
+| `"on"` | from the start |
+
+`game.commands.allow(fn)` decides who may cheat and type `-debug`: `fn` gets each `Player` and
+returns True or False. `game.commands.disable(name)` switches a command off (typed, it does
+nothing, as an unknown command) and `enable(name)` brings it back. A game without a mode has its
+cheats on in a sandbox and off otherwise.
+
+| Command | Cheat | What it does |
+|---|---|---|
+| `-debug` | | turns debug mode on, when the mode lets the player |
+| `-ready` | | votes to start wave 1 early |
+| `-ff` | | votes to forfeit |
+| `-abandon` | | leaves the game, lost |
+| `-keep 1 2 3 4 5 6` | | keeps those of a Mastermind roll |
+| `-kills`, `-dps`, `-lifetime` | | in the build phase, shows over each fighter its kills this game, its damage per second in the last fight, or how long it lasted; once each 8 s |
+| `-builder X` | yes, once a legion is picked | picks legion X |
+| `-greedisgood` | yes | +10000 gold and mythium, supply cap at the sandbox's |
+| `-gold X`, `-mythium X`, `-income X` | yes | sets the player's gold, mythium or income to X |
+| `-goldall X`, `-mythiumall X` | yes | sets every player's gold or mythium to X |
+| `-supply X` | yes | sets the supply cap to X, at most the sandbox's |
+| `-workers X` | yes | sets the player's workers to X |
+| `-nodouble` | yes | switches double workers on or off (each town trains a double worker once wave 15 is cleared) |
+| `-wave X` | yes | sets the wave to X |
+| `-start` | yes | starts the wave now |
+| `-clear` | yes | clears the wave, once it has finished spawning |
+| `-clearwest`, `-cleareast` | yes | clears one side's wave at any time: its fighters warp to their catch area and its gate opens |
+| `-win`, `-lose` | yes | sends thirty Dire Toads at the east king or the west one |
+| `-heal` | yes | fills both kings' life and mana |
+| `-healwest`, `-healeast` | yes | fills one king's life |
+| `-autoheal` | yes | switches on or off a king about to die being healed whole |
+| `-smite X` | yes | sets the selected unit's life to X percent; 0 kills it, paying nothing |
+| `-powerup` | yes | offers every legion spell, at any time; the player may pick again |
+| `-maphack` | yes | shows the whole map for the rest of the game |
+| `-mana X` | yes | sets the selected unit's mana to X percent |
+| `-lockwave` | yes | the wave comes again with the same sends and resources until typed again |
 
 ## Budgets and faults
 
