@@ -29,8 +29,9 @@ assets.set_lighting("night", lock=True)
 
 ## Cosmetics
 
-What players buy is a cosmetic: skins (the `Skins/` models, and the effects and sounds a skin
-brings), monuments and their pedestals. ProLeak reads the list from the game's own store data. A
+What players buy is a cosmetic: skins and monument cards (the `Skins/` models), the effects and
+sounds a skin brings (its own attack, missile, aura and buff effects with their sounds), and the
+monuments' pedestals. ProLeak reads the list from the game's own store data. A
 call that names a cosmetic works on a local ProLeak server only and raises `NotAllowedHere`
 elsewhere. What it changed goes back to the game's own as soon as the player leaves the local
 game, and returns when they play locally again. Everything else works in every game, official
@@ -45,7 +46,7 @@ changed goes back to the game's own. `changed()` lists what the plugin holds.
 | Call | Loads | Kept |
 |---|---|---|
 | `load_sound(file)` | a WAV or OGG file of the plugin's folder, at most 32 MB | a `Sound`; `sound.path` is where the game finds it |
-| `load_bundle(file)` | a Unity asset bundle of the plugin's folder, at most 256 MB | a `Bundle`; `bundle.names()` lists its assets and `bundle.model(name)` gives a model's path |
+| `load_bundle(file)` | a Unity asset bundle of the plugin's folder, at most 256 MB | a `Bundle`; `bundle.names()` lists its assets and scenes, and `bundle.model(name)` gives the path of one |
 
 Both load in the background: `state` is `loading`, `ready`, or `failed:` and the reason. A sound
 or model given a place while it loads takes it once ready. A bundle must be built with the
@@ -55,7 +56,8 @@ game's Unity version (2022.3).
 
 `play_sound(sound)` plays a `Sound` or a game sound path everywhere; <code>at=(x,&nbsp;z)</code> plays it at a
 map point and `unit=` from a unit. <code>play&#95;effect(path,&nbsp;x,&nbsp;z)</code> plays a game effect at a map point,
-on the ground or at height `y`, for `seconds` (0 keeps it until `effect.stop()`), at `scale`.
+on the ground or at height `y`; <code>play&#95;effect(path,&nbsp;unit=unit)</code> plays it on a unit, following it and
+ending with it. It lasts `seconds` (0 keeps it until `effect.stop()`), at `scale`.
 
 `loaded()` lists the sound and model paths the game has loaded since it started: play the game,
 then read the list to find a path.
@@ -115,8 +117,9 @@ assets.place(bundle.model("assets/statue.prefab"), 70, 50, scale=2)  # a plugin'
 `place` returns a `Doodad` that moves, turns, resizes and hides like the map's; `reset()` removes
 it. A change stays for every map that has the doodad, each time the map loads.
 
-`replace_map(model)` shows a model of the game or of a bundle in place of the map's ground and
-decorations, on every map load; `restore_map()` brings the map back. The lanes, the grid and
+`replace_map(model)` shows a model of the game or of a bundle, or a bundle's scene (a name ending
+`.unity`, loaded beside the game's scene), in place of the map's ground and decorations, on every
+map load; `restore_map()` brings the map back. The lanes, the grid and
 where units walk stay the game's: the model only changes what the map looks like.
 
 ## Effects

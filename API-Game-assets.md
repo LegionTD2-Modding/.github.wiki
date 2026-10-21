@@ -22,7 +22,7 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code><a href="#sound-class">Sound</a></code> | <code><a href="#load_sound"><b>load_sound</b></a>(file: str)</code> | Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`. |
 | <code><a href="#bundle-class">Bundle</a></code> | <code><a href="#load_bundle"><b>load_bundle</b></a>(file: str)</code> | Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity version (2022.3). |
 | <code>None</code> | <code><a href="#play_sound"><b>play_sound</b></a>(sound: <a href="#sound-class">Sound</a> &#124; str, *, at: tuple[float, float] &#124; None = None, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None)</code> | Plays a sound everywhere, at map point `at` (<code>(x,&nbsp;z)</code>), or from `unit`. |
-| <code><a href="#effect-class">Effect</a></code> | <code><a href="#play_effect"><b>play_effect</b></a>(path: str, x: float, z: float, *, y: float &#124; None = None, seconds: float = 0.0, scale: float = 1.0)</code> | Plays the game's effect at `path` (such as `"Particles/VFX/Environment/FallingSnow.pkfx"`) at map point <code>(x,&nbsp;z)</code>, on the ground or at height `y`, for `seconds` (0: until stopped). |
+| <code><a href="#effect-class">Effect</a></code> | <code><a href="#play_effect"><b>play_effect</b></a>(path: str, x: float &#124; None = None, z: float &#124; None = None, *, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None, y: float &#124; None = None, seconds: float = 0.0, scale: float = 1.0)</code> | Plays the game's effect at `path` (such as `"Particles/VFX/Environment/FallingSnow.pkfx"`) for `seconds` (0: until stopped). |
 | <code>None</code> | <code><a href="#replace"><b>replace</b></a>(path: str, source: <a href="#sound-class">Sound</a> &#124; str)</code> | Puts `source` in place of the game's sound or model at `path`, from the next time the game loads it. |
 | <code>None</code> | <code><a href="#replace_ui_sound"><b>replace_ui_sound</b></a>(name: str, sound: <a href="#sound-class">Sound</a> &#124; str)</code> | Plays `sound` in place of a UI sound, by its name in [sfx.names](API-Sounds#names). |
 | <code>None</code> | <code><a href="#restore"><b>restore</b></a>(path: str)</code> | Gives the game its own asset at `path` back; a path the plugin did not replace is ignored. |
@@ -38,7 +38,7 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#place"><b>place</b></a>(model: str, x: float, z: float, *, y: float &#124; None = None, turn: float = 0.0, scale: float = 1.0)</code> | Places a model at map point <code>(x,&nbsp;z)</code> on every map, and returns it. |
 | <code>None</code> | <code><a href="#swap_effect"><b>swap_effect</b></a>(path: str, to: str)</code> | Shows the game's effect `to` wherever the game starts the effect `path`, from then on. |
 | <code>None</code> | <code><a href="#restore_effect"><b>restore_effect</b></a>(path: str)</code> | The game shows its own effect at `path` again. |
-| <code>None</code> | <code><a href="#replace_map"><b>replace_map</b></a>(model: str)</code> | Shows `model` (a model of the game or of a [Bundle](API-Game-assets#bundle-class)) in place of the map's ground and decorations, on every map load. |
+| <code>None</code> | <code><a href="#replace_map"><b>replace_map</b></a>(model: str)</code> | Shows `model` in place of the map's ground and decorations, on every map load: a model of the game, or a model or scene (a name ending `.unity`) of a [Bundle](API-Game-assets#bundle-class). |
 | <code>None</code> | <code><a href="#restore_map"><b>restore_map</b></a>()</code> | The game's own map again. |
 | <code>None</code> | <code><a href="#set_lighting"><b>set_lighting</b></a>(theme: str &#124; None = None, *, lock: bool = False, color: tuple[float, float, float] &#124; None = None, intensity: float &#124; None = None, ambient: tuple[float, float, float] &#124; None = None)</code> | Sets the map's lighting. |
 | <code>None</code> | <code><a href="#reset_lighting"><b>reset_lighting</b></a>()</code> | The game's own lighting again. |
@@ -91,10 +91,13 @@ Plays a sound everywhere, at map point `at` (<code>(x,&nbsp;z)</code>), or from 
 
 ### play_effect
 
-<pre><b>play_effect</b>(path: str, x: float, z: float, *, y: float | None = None, seconds: float = 0.0, scale: float = 1.0) -&gt; <a href="#effect-class">Effect</a></pre>
+<pre><b>play_effect</b>(path: str, x: float | None = None, z: float | None = None, *, unit: <a href="API-World#unit-class">Unit</a> | int | None = None, y: float | None = None, seconds: float = 0.0, scale: float = 1.0) -&gt; <a href="#effect-class">Effect</a></pre>
 
 Plays the game's effect at `path` (such as `"Particles/VFX/Environment/FallingSnow.pkfx"`)
-at map point <code>(x,&nbsp;z)</code>, on the ground or at height `y`, for `seconds` (0: until stopped).
+for `seconds` (0: until stopped).
+
+It plays at map point <code>(x,&nbsp;z)</code>, on the ground or at height `y`; or on `unit`, following it (at
+height `y` above its feet) and ending with it.
 
 <a id="replace"></a>
 
@@ -231,8 +234,9 @@ The game shows its own effect at `path` again.
 
 <pre><b>replace_map</b>(model: str) -&gt; None</pre>
 
-Shows `model` (a model of the game or of a [Bundle](API-Game-assets#bundle-class)) in place of the
-map's ground and decorations, on every map load. Lanes, units and placing stay the game's.
+Shows `model` in place of the map's ground and decorations, on every map load: a model of
+the game, or a model or scene (a name ending `.unity`) of a [Bundle](API-Game-assets#bundle-class).
+Lanes, units and placing stay the game's.
 
 <a id="restore_map"></a>
 
@@ -314,7 +318,7 @@ A Unity asset bundle of the plugin, from [load_bundle](API-Game-assets#load_bund
 
 | Returns | Method | |
 |---|---|---|
-| <code>list[str]</code> | <code><a href="#bundle-names"><b>names</b></a>()</code> | The assets the bundle holds, such as `"assets/models/tower.prefab"`; empty while it loads. |
+| <code>list[str]</code> | <code><a href="#bundle-names"><b>names</b></a>()</code> | The assets and scenes the bundle holds, such as `"assets/models/tower.prefab"` and `"assets/scenes/arena.unity"`; empty while it loads. |
 | <code>str</code> | <code><a href="#bundle-model"><b>model</b></a>(name: str)</code> | The path of the bundle's model `name` (one of [names](API-Game-assets#bundle-names)), for [place](API-Game-assets#place), [replace](API-Game-assets#replace) and [replace_map](API-Game-assets#replace_map). |
 
 ### Property documentation
@@ -343,7 +347,8 @@ The file's path in the plugin folder.
 
 <pre><b>names</b>() -&gt; list[str]</pre>
 
-The assets the bundle holds, such as `"assets/models/tower.prefab"`; empty while it loads.
+The assets and scenes the bundle holds, such as `"assets/models/tower.prefab"` and
+`"assets/scenes/arena.unity"`; empty while it loads.
 
 <a id="bundle-model"></a>
 
