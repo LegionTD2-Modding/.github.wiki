@@ -33,7 +33,7 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code>None</code> | <code><a href="#remove_music"><b>remove_music</b></a>(sound: <a href="#sound-class">Sound</a>)</code> | Takes `sound` out of the music of the games to come. |
 | <code>None</code> | <code><a href="#play_music"><b>play_music</b></a>(sound: <a href="#sound-class">Sound</a>)</code> | Plays `sound` as the music now, until the game changes its music; it must be ready. |
 | <code>None</code> | <code><a href="#stop_music"><b>stop_music</b></a>()</code> | Stops the music playing. |
-| <code>list[<a href="#doodad-class">Doodad</a>]</code> | <code><a href="#doodads"><b>doodads</b></a>()</code> | The map's decorations now, the placed models among them; empty while no map is loaded. |
+| <code>list[<a href="#doodad-class">Doodad</a>]</code> | <code><a href="#doodads"><b>doodads</b></a>(*, near: tuple[float, float] &#124; None = None, radius: float &#124; None = None)</code> | The map's decorations now, the placed models among them; empty while no map is loaded. |
 | <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#doodad"><b>doodad</b></a>(path: str)</code> | The map's doodad at `path`; `KeyError` when the map has none there. |
 | <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#place"><b>place</b></a>(model: str, x: float, z: float, *, y: float &#124; None = None, turn: float = 0.0, scale: float = 1.0)</code> | Places a model at map point <code>(x,&nbsp;z)</code> on every map, and returns it. |
 | <code>None</code> | <code><a href="#swap_effect"><b>swap_effect</b></a>(path: str, to: str)</code> | Shows the game's effect `to` wherever the game starts the effect `path`, from then on. |
@@ -188,12 +188,14 @@ Stops the music playing.
 
 ### doodads
 
-<pre><b>doodads</b>() -&gt; list[<a href="#doodad-class">Doodad</a>]</pre>
+<pre><b>doodads</b>(*, near: tuple[float, float] | None = None, radius: float | None = None) -&gt; list[<a href="#doodad-class">Doodad</a>]</pre>
 
 The map's decorations now, the placed models among them; empty while no map is loaded.
 
-Every group and model under the map's doodads is listed (some 2500 on the Legion TD 2 map),
-which takes a few milliseconds: keep the list rather than asking again, and use
+With <code>near=(x,&nbsp;z)</code> and `radius`, only those standing within `radius` of that map point (on
+the ground plane) are listed. Without them, every group and model under the map's doodads is
+listed (some 2500 on the Legion TD 2 map), which costs a good part of a handler's time budget:
+ask for the area needed, keep a full list rather than asking again, and use
 [doodad](API-Game-assets#doodad) for one whose path is known.
 
 <a id="doodad"></a>

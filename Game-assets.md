@@ -100,8 +100,10 @@ The map's decorations are its doodads: trees, rocks, buildings, lights, the wate
 (siblings of one name are told apart by `#2`, `#3`), its place (`x`, `z`, height `y`), `turn`,
 `scale`, `visible`, the `effect` it shows and its `children`: a group such as
 `DoodadsV1/_ROCKS` holds the doodads under it (hiding it hides them all), a single model holds
-none. The Legion TD 2 map has some 2500, so listing them takes a few milliseconds: keep the list,
-and use `doodad(path)` for one whose path is known.
+none. <code>doodads(near=(x,&nbsp;z),&nbsp;radius=r)</code> lists only those within `r` of a map point. The Legion TD 2
+map has some 2500, and listing them all costs a good part of a handler's
+[time budget](Plugin-basics#time-budgets-and-faults): list the area needed, keep a full list rather than asking
+again, and use `doodad(path)` for one whose path is known.
 
 ```python
 pine = assets.doodad("Trees/Pine_03")

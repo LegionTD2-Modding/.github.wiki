@@ -66,7 +66,7 @@ the game's own cards:
 - `title` and `subtitle`, its name and the line under it;
 - `image`, a PNG or JPG in the plugin's folder, at most 2 MB (ProLeak's helmet when none is
   given);
-- `tooltip`, shown over the card while the pointer is on it;
+- `tooltip`, shown below the subtitle while the pointer is on it;
 - `hue`, the colour of the glow round the card under the pointer, in degrees on the colour
   wheel (0 red, 120 green, 240 blue; purple, 275, when none is given);
 - `info` and `info_popup`: a link under the card, as the game's Ranked FAQ, that opens
