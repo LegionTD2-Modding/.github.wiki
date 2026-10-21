@@ -116,8 +116,9 @@ raises `BlockingCallOnMainThread`.
 | `on_load`, `on_unload` | 2 s |
 
 Past the budget ProLeak raises `PluginTimeout` inside the handler, lets the game continue with
-the event unchanged, and unloads the plugin as `faulted`. A player can raise one plugin's
-budgets in [Settings](Settings#plugin-time-limits).
+the event unchanged, and skips the plugin's code for the rest of that frame. The third time
+within 10 s, it unloads the plugin as `faulted`. A player can raise one plugin's budgets in
+[Settings](Settings#plugin-time-limits).
 
 An exception in a handler is logged with its traceback, and the event goes on as if that
 handler had done nothing. Five exceptions from one plugin within 10 s unload it as `faulted`.

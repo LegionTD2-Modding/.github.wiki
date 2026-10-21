@@ -35,7 +35,7 @@ The Mods menu shows each plugin's state, with a reason for every state except `l
 | `disabled` | Switched off in the Mods menu (saved in `config/proleak.yml`). | Enable it in the Mods menu. |
 | `refused` | `plugin.yml` is missing or invalid, the entry file is missing, a dependency did not load, or the module name collides with another plugin. | Fix what the reason names. |
 | `unavailable` | The plugin's `proleak:` range excludes this version of ProLeak. | Update the plugin or ProLeak. |
-| `faulted` | `on_load` failed, a handler ran past its budget, or the plugin raised five errors within 10 s. | Read the traceback in the plugin's log, then reload it. |
+| `faulted` | `on_load` failed, handlers ran past their budget three times within 10 s, or the plugin raised five errors within 10 s. | Read the traceback in the plugin's log, then reload it. |
 
 ## Installs and updates
 

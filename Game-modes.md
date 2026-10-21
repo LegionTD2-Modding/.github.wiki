@@ -54,7 +54,7 @@ takes these from `modes.mode`:
 |---|---|---|
 | `title` | required | its name |
 | `subtitle` | required | the line under the name |
-| `image` | | a PNG or JPG of at most 2 MB in the plugin's folder, such as `"art/card.png"`; without one, ProLeak's helmet |
+| `image` | | a PNG or JPG of at most 2 MB in the plugin's folder, such as `"art/card.png"`, in the game's 300 by 422 shape; without one, ProLeak's helmet |
 | `tooltip` | | a text shown below the subtitle while the pointer is on it, as the game's PvE card |
 | `hue` | | the colour of the glow round the card under the pointer, in degrees on the colour wheel (0 red, 120 green, 240 blue); purple (275) without one |
 | `info` | with `info_popup` | a link under the card, as the game's Ranked FAQ |
