@@ -9,6 +9,8 @@ only.
 ```python
 from proleak import assets
 
+assets.register("Sounds/Effects/GoldCoins", "Particles/VFX/Environment/FallingSnow.pkfx",
+                "Models/Characters/Mech/APS", "Sounds/Music/Menu")
 theme = assets.load_sound("music/theme.ogg")
 assets.replace("Sounds/Music/Menu", theme)                 # the main menu's music
 assets.play_sound("Sounds/Effects/GoldCoins", at=(40, 60))  # a game sound at a map point
@@ -20,6 +22,8 @@ assets.set_lighting("night", lock=True)
 **Contents**
 
 - [Cosmetics](#cosmetics)
+- [How long a change lasts](#how-long-a-change-lasts)
+- [Registering the game's assets](#registering-the-games-assets)
 - [Loading a plugin's assets](#loading-a-plugins-assets)
 - [Playing](#playing)
 - [Replacing](#replacing)
@@ -33,13 +37,33 @@ What players buy is a cosmetic: skins and monument cards (the `Skins/` models), 
 sounds a skin brings (its own attack, missile, aura and buff effects with their sounds), and the
 monuments' pedestals. ProLeak reads the list from the game's own store data. A
 call that names a cosmetic works on a local ProLeak server only and raises `NotAllowedHere`
-elsewhere. What it changed goes back to the game's own as soon as the player leaves the local
-game, and returns when they play locally again. Everything else works in every game, official
-ones included.
+elsewhere. Everything else works in every game, official ones included.
+
+## How long a change lasts
 
 Every change a plugin makes is held by that plugin: another plugin naming the same path, doodad
-or effect gets `ValueError` with the first plugin's name. When the plugin unloads, everything it
-changed goes back to the game's own. `changed()` lists what the plugin holds.
+or effect gets `ValueError` with the first plugin's name. `changed()` lists what the plugin
+holds.
+
+A change made during a game (a replaced sound or model, a changed doodad, a placed model, a
+played or swapped effect, the map, the lighting) goes back to the game's own as the player
+leaves that game, so each game starts from the game's own assets, whichever plugin's mode it
+plays. A change made outside a game, in the menu, stays until the plugin undoes it. When the
+plugin unloads, everything it changed goes back to the game's own.
+
+## Registering the game's assets
+
+A plugin registers every sound, model and effect of the game it uses with `register(*paths)`
+while it loads (in its module or `on_load`). Once the game has started, ProLeak loads each one in
+the background, as the game loads its own on first use, so the plugin's first call with it costs
+nothing. A call naming a path the plugin did not register raises `ValueError`, and so does
+`register` after the plugin has loaded.
+
+A game mode lists the assets only it uses in `assets=` of
+[`modes.mode`](API-Game-modes#mode): they load as the mode's server starts, and the
+plugin may use them while its mode plays.
+
+The map's doodads and the plugin's own sounds and bundle models need no registering.
 
 ## Loading a plugin's assets
 
@@ -48,7 +72,8 @@ changed goes back to the game's own. `changed()` lists what the plugin holds.
 | `load_sound(file)` | a WAV or OGG file of the plugin's folder, at most 32 MB | a `Sound`; `sound.path` is where the game finds it |
 | `load_bundle(file)` | a Unity asset bundle of the plugin's folder, at most 256 MB | a `Bundle`; `bundle.names()` lists its assets and scenes, and `bundle.model(name)` gives the path of one |
 
-Both load in the background: `state` is `loading`, `ready`, or `failed:` and the reason. A sound
+Both work while the plugin loads (in its module or `on_load`) and load in the background:
+`state` is `loading`, `ready`, or `failed:` and the reason. A sound
 or model given a place while it loads takes it once ready. A bundle must be built with the
 game's Unity version (2022.3.76f1).
 
@@ -121,11 +146,9 @@ assets.place(bundle.model("assets/statue.prefab"), 70, 50, scale=2)  # a plugin'
 ```
 
 `place` returns a `Doodad` that moves, turns, resizes and hides like the map's; `reset()` removes
-it. Changed doodads, placed models and played effects last until the player leaves the game they
-were made in; the next game starts from the map as the game made it. One made outside a game
-(in the menu) shows in the next game and ends with it. The game loads and
-makes models, and starts effects, over the next frames (a few milliseconds of each), so these
-calls return at once and their result shows a frame or more later.
+it. The game loads and makes models, and starts effects, over the next frames (a few
+milliseconds of each), so these calls return at once and their result shows a frame or more
+later.
 
 `replace_map(model)` shows a model of the game or of a bundle, or a bundle's scene (a name ending
 `.unity`, loaded beside the game's scene), in place of the map's ground and decorations, on every

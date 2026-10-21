@@ -19,8 +19,9 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 
 | Returns | Function | |
 |---|---|---|
-| <code><a href="#sound-class">Sound</a></code> | <code><a href="#load_sound"><b>load_sound</b></a>(file: str)</code> | Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`. |
-| <code><a href="#bundle-class">Bundle</a></code> | <code><a href="#load_bundle"><b>load_bundle</b></a>(file: str)</code> | Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity version (2022.3.76f1). |
+| <code>None</code> | <code><a href="#register"><b>register</b></a>(*paths: str)</code> | Registers the game's sounds, models and effects this plugin uses, such as `"Sounds/Effects/GoldCoins"`, `"Models/Characters/Mech/Zeus"` and `"Particles/VFX/Environment/FallingSnow.pkfx"`. |
+| <code><a href="#sound-class">Sound</a></code> | <code><a href="#load_sound"><b>load_sound</b></a>(file: str)</code> | Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`, while the plugin loads (in its module or `on_load`). |
+| <code><a href="#bundle-class">Bundle</a></code> | <code><a href="#load_bundle"><b>load_bundle</b></a>(file: str)</code> | Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity version (2022.3.76f1), while the plugin loads (in its module or `on_load`). |
 | <code>None</code> | <code><a href="#play_sound"><b>play_sound</b></a>(sound: <a href="#sound-class">Sound</a> &#124; str, *, at: tuple[float, float] &#124; None = None, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None)</code> | Plays a sound everywhere, at map point `at` (<code>(x,&nbsp;z)</code>), or from `unit`. |
 | <code><a href="#effect-class">Effect</a></code> | <code><a href="#play_effect"><b>play_effect</b></a>(path: str, x: float &#124; None = None, z: float &#124; None = None, *, unit: <a href="API-World#unit-class">Unit</a> &#124; int &#124; None = None, y: float &#124; None = None, seconds: float = 0.0, scale: float = 1.0)</code> | Plays the game's effect at `path` (such as `"Particles/VFX/Environment/FallingSnow.pkfx"`) for `seconds` (0: until stopped). |
 | <code>None</code> | <code><a href="#replace"><b>replace</b></a>(path: str, source: <a href="#sound-class">Sound</a> &#124; str)</code> | Puts `source` in place of the game's sound or model at `path`, from the next time the game loads it. |
@@ -35,7 +36,7 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code>None</code> | <code><a href="#stop_music"><b>stop_music</b></a>()</code> | Stops the music playing. |
 | <code>list[<a href="#doodad-class">Doodad</a>]</code> | <code><a href="#doodads"><b>doodads</b></a>(*, near: tuple[float, float] &#124; None = None, radius: float &#124; None = None)</code> | The map's decorations now, the placed models among them; empty while no map is loaded. |
 | <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#doodad"><b>doodad</b></a>(path: str)</code> | The map's doodad at `path`; `KeyError` when the map has none there. |
-| <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#place"><b>place</b></a>(model: str, x: float, z: float, *, y: float &#124; None = None, turn: float = 0.0, scale: float = 1.0)</code> | Places a model at map point <code>(x,&nbsp;z)</code> on every map, and returns it. |
+| <code><a href="#doodad-class">Doodad</a></code> | <code><a href="#place"><b>place</b></a>(model: str, x: float, z: float, *, y: float &#124; None = None, turn: float = 0.0, scale: float = 1.0)</code> | Places a model at map point <code>(x,&nbsp;z)</code>, and returns it. |
 | <code>None</code> | <code><a href="#swap_effect"><b>swap_effect</b></a>(path: str, to: str)</code> | Shows the game's effect `to` wherever the game starts the effect `path`, from then on. |
 | <code>None</code> | <code><a href="#restore_effect"><b>restore_effect</b></a>(path: str)</code> | The game shows its own effect at `path` again. |
 | <code>None</code> | <code><a href="#replace_map"><b>replace_map</b></a>(model: str)</code> | Shows `model` in place of the map's ground and decorations, on every map load: a model of the game, or a model or scene (a name ending `.unity`) of a [Bundle](API-Game-assets#bundle-class). |
@@ -53,9 +54,27 @@ and sets the lighting. The changes reach this player only.
 What players buy (skins, monuments, and the models, effects and sounds that come with them) is a
 cosmetic: a call that names one works on a local ProLeak server only, raises `NotAllowedHere`
 elsewhere, and what it changed goes back to the game's own as the player leaves the local game.
-Everything a plugin changes goes back to the game's own when the plugin unloads.
+What a plugin changes during a game goes back to the game's own as the player leaves that game,
+and everything it changed goes back when the plugin unloads. A plugin registers the game's
+assets it uses while it loads ([register](API-Game-assets#register)).
 
 ## Function documentation
+
+<a id="register"></a>
+
+### register
+
+<pre><b>register</b>(*paths: str) -&gt; None</pre>
+
+Registers the game's sounds, models and effects this plugin uses, such as
+`"Sounds/Effects/GoldCoins"`, `"Models/Characters/Mech/Zeus"` and
+`"Particles/VFX/Environment/FallingSnow.pkfx"`.
+
+It works while the plugin loads (in its module or `on_load`). The game loads every registered
+asset ahead, in the background, once it has started, so its first use costs nothing. A call
+naming a game path the plugin did not register raises `ValueError`; the map's doodads, the
+plugin's own sounds and bundle models need no registering. A mode registers the assets only it
+uses with [modes.mode](API-Game-modes#mode)'s `assets`.
 
 <a id="load_sound"></a>
 
@@ -63,7 +82,8 @@ Everything a plugin changes goes back to the game's own when the plugin unloads.
 
 <pre><b>load_sound</b>(file: str) -&gt; <a href="#sound-class">Sound</a></pre>
 
-Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`.
+Loads a WAV or OGG file of the plugin's folder (at most 32 MB), such as `"music/theme.ogg"`,
+while the plugin loads (in its module or `on_load`).
 
 The sound loads in the background; whatever it is given to do waits for it.
 
@@ -74,7 +94,8 @@ The sound loads in the background; whatever it is given to do waits for it.
 <pre><b>load_bundle</b>(file: str) -&gt; <a href="#bundle-class">Bundle</a></pre>
 
 Loads a Unity asset bundle of the plugin's folder (at most 256 MB), built for the game's Unity
-version (2022.3.76f1). It loads in the background.
+version (2022.3.76f1), while the plugin loads (in its module or `on_load`). It loads in the
+background.
 
 <a id="play_sound"></a>
 
@@ -212,7 +233,7 @@ The map's doodad at `path`; `KeyError` when the map has none there.
 
 <pre><b>place</b>(model: str, x: float, z: float, *, y: float | None = None, turn: float = 0.0, scale: float = 1.0) -&gt; <a href="#doodad-class">Doodad</a></pre>
 
-Places a model at map point <code>(x,&nbsp;z)</code> on every map, and returns it.
+Places a model at map point <code>(x,&nbsp;z)</code>, and returns it.
 
 `model` is a doodad of the map (its path), a model of the game (such as
 `"Models/Doodads/CrystalCoast/Lightshafts_Day"` or `"Models/Characters/Mech/APS"`), or a model
@@ -431,8 +452,8 @@ One decoration of the map (a tree, a rock, a building, a light), or a model a pl
 ### Detailed description
 
 From [doodads](API-Game-assets#doodads) and [place](API-Game-assets#place). Changing a doodad
-holds it for this plugin until [reset](API-Game-assets#doodad-reset); the change stays for every
-map that has the doodad, each time the map loads.
+holds it for this plugin until [reset](API-Game-assets#doodad-reset), or until the player
+leaves the game the change was made in.
 
 ### Property documentation
 

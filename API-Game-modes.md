@@ -26,7 +26,7 @@ Game modes: your own rules on ProLeak's local server.
 
 | Returns | Function | |
 |---|---|---|
-| <code>Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</code> | <code><a href="#mode"><b>mode</b></a>(name: str, *, title: str, subtitle: str, image: str &#124; None = None, tooltip: str &#124; None = None, hue: float &#124; None = None, info: str &#124; None = None, info_popup: str &#124; None = None, map: str &#124; None = None, players: int &#124; None = None)</code> | Registers a game mode of this plugin; decorates its `setup(game)`. |
+| <code>Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</code> | <code><a href="#mode"><b>mode</b></a>(name: str, *, title: str, subtitle: str, image: str &#124; None = None, tooltip: str &#124; None = None, hue: float &#124; None = None, info: str &#124; None = None, info_popup: str &#124; None = None, map: str &#124; None = None, players: int &#124; None = None, assets: list[str] &#124; None = None)</code> | Registers a game mode of this plugin; decorates its `setup(game)`. |
 | <code>Callable[[<a href="#serverhandler">ServerHandler</a>], <a href="#serverhandler">ServerHandler</a>]</code> | <code><a href="#on"><b>on</b></a>(event: str, pre: bool = False, priority: int = 0)</code> | Subscribes a server-scope handler, called while this plugin's mode runs. |
 | <code>None</code> | <code><a href="#play"><b>play</b></a>(name: str)</code> | Starts a local game with this plugin's mode `name`; raises `ModeError` with the reason. |
 | <code>list[dict]</code> | <code><a href="#list_modes"><b>list_modes</b></a>()</code> | Every mode: the default game first, then each plugin's, as dicts (id, owner, name, title, map, players). |
@@ -55,7 +55,7 @@ Server scope must be deterministic: use `game.random` and the server clock (`gam
 
 ### mode
 
-<pre><b>mode</b>(name: str, *, title: str, subtitle: str, image: str | None = None, tooltip: str | None = None, hue: float | None = None, info: str | None = None, info_popup: str | None = None, map: str | None = None, players: int | None = None) -&gt; Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</pre>
+<pre><b>mode</b>(name: str, *, title: str, subtitle: str, image: str | None = None, tooltip: str | None = None, hue: float | None = None, info: str | None = None, info_popup: str | None = None, map: str | None = None, players: int | None = None, assets: list[str] | None = None) -&gt; Callable[[<a href="#setup">Setup</a>], <a href="#setup">Setup</a>]</pre>
 
 Registers a game mode of this plugin; decorates its `setup(game)`.
 
@@ -78,6 +78,10 @@ the game plays `local_map` when it is set, and otherwise the map its lanes call 
 map when `setup` seats two lanes a side or fewer, all of them lanes of that map, and the
 classic map otherwise. To find out, `setup` runs on the classic map first, then again on the
 2v2 map when the lanes fit there, so it should do nothing but set the game up.
+
+`assets` lists the game's sounds, models and effects only the mode uses (as
+[assets.register](API-Game-assets#register) takes them): the game loads them while the mode's
+server starts, and the plugin may use them while its mode plays.
 
 `play(name)` starts the mode from code. `players` is the players a side the mode is made for.
 
