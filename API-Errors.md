@@ -1,122 +1,203 @@
 # Errors
 
-Module `proleak.errors`.
+| | |
+|---|---|
+| Import | `from proleak import errors` |
 
 Exceptions raised by the ProLeak API.
 
-<details>
-<summary>Exceptions and functions (19)</summary>
+## Exceptions
 
-**Exceptions**
+| Exception | |
+|---|---|
+| <code><a href="#proleakerror-class"><b>ProLeakError</b></a></code> | Base class of ProLeak API errors. |
+| <code><a href="#readonlyfield-class"><b>ReadOnlyField</b></a></code> | The field cannot be written (not editable, or a post handler). |
+| <code><a href="#notcancellable-class"><b>NotCancellable</b></a></code> | The event cannot be cancelled (not cancellable, or a post handler). |
+| <code><a href="#fieldtypeerror-class"><b>FieldTypeError</b></a></code> | The value has the wrong type or range for the field. |
+| <code><a href="#eventexpired-class"><b>EventExpired</b></a></code> | The event was used after its dispatch ended. |
+| <code><a href="#notallowedhere-class"><b>NotAllowedHere</b></a></code> | The current server kind does not allow this capability. |
+| <code><a href="#unknownevent-class"><b>UnknownEvent</b></a></code> | No event has this name. |
+| <code><a href="#eventunavailable-class"><b>EventUnavailable</b></a></code> | The event exists but its game hook did not resolve on this game version. |
+| <code><a href="#featureunavailable-class"><b>FeatureUnavailable</b></a></code> | A ProLeak feature is off on this game version: what it uses changed in the game. |
+| <code><a href="#actionunavailable-class"><b>ActionUnavailable</b></a></code> | The player action's game calls changed on this game version. |
+| <code><a href="#advancedunavailable-class"><b>AdvancedUnavailable</b></a></code> | The game type an advanced call names changed on this game version. |
+| <code><a href="#postonlyevent-class"><b>PostOnlyEvent</b></a></code> | The event is raised after the game acts only; it has no `pre=True` phase. |
+| <code><a href="#wrongthread-class"><b>WrongThread</b></a></code> | This API must be called from the game's main thread. |
+| <code><a href="#blockingcallonmainthread-class"><b>BlockingCallOnMainThread</b></a></code> | A blocking call was made from a main-thread handler. |
+| <code><a href="#plugintimeout-class"><b>PluginTimeout</b></a></code> | Raised into a handler that ran past its budget. |
+| <code><a href="#modeerror-class"><b>ModeError</b></a></code> | A game mode cannot start; the message says why. |
+| <code><a href="#unitgone-class"><b>UnitGone</b></a></code> | The unit died, or its id now belongs to another unit. |
+| <code><a href="#pluginunloaded-class"><b>PluginUnloaded</b></a></code> | Raised into a plugin's worker threads when the plugin unloads. |
 
-- [ProLeakError](#proleakerror)
-- [ReadOnlyField](#readonlyfield)
-- [NotCancellable](#notcancellable)
-- [FieldTypeError](#fieldtypeerror)
-- [EventExpired](#eventexpired)
-- [NotAllowedHere](#notallowedhere)
-- [UnknownEvent](#unknownevent)
-- [EventUnavailable](#eventunavailable)
-- [FeatureUnavailable](#featureunavailable)
-- [ActionUnavailable](#actionunavailable)
-- [AdvancedUnavailable](#advancedunavailable)
-- [PostOnlyEvent](#postonlyevent)
-- [WrongThread](#wrongthread)
-- [BlockingCallOnMainThread](#blockingcallonmainthread)
-- [PluginTimeout](#plugintimeout)
-- [ModeError](#modeerror)
-- [UnitGone](#unitgone)
-- [PluginUnloaded](#pluginunloaded)
+## Functions
 
-**Functions**
+| Returns | Function | |
+|---|---|---|
+| <code>Iterator[None]</code> | <code><a href="#mapped"><b>mapped</b></a>()</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
 
-- [mapped](#mapped)
+## Function documentation
 
-</details>
+<a id="mapped"></a>
 
-## ProLeakError
+### mapped
+
+<pre><b>mapped</b>() -&gt; Iterator[None]</pre>
+
+A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one.
+
+Wrap direct calls into game classes from [type](API-Raw-game-access#type) in it.
+
+<a id="proleakerror-class"></a>
+
+## ProLeakError class
 
 Base class of ProLeak API errors.
 
-## ReadOnlyField
+Inherits <code>Exception</code>.
+
+<a id="readonlyfield-class"></a>
+
+## ReadOnlyField class
 
 The field cannot be written (not editable, or a post handler).
 
-## NotCancellable
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>AttributeError</code>.
+
+<a id="notcancellable-class"></a>
+
+## NotCancellable class
 
 The event cannot be cancelled (not cancellable, or a post handler).
 
-## FieldTypeError
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+<a id="fieldtypeerror-class"></a>
+
+## FieldTypeError class
 
 The value has the wrong type or range for the field.
 
-## EventExpired
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>TypeError</code>.
+
+<a id="eventexpired-class"></a>
+
+## EventExpired class
 
 The event was used after its dispatch ended. Keep values, not events.
 
-## NotAllowedHere
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+<a id="notallowedhere-class"></a>
+
+## NotAllowedHere class
 
 The current server kind does not allow this capability.
 
-## UnknownEvent
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>PermissionError</code>.
+
+<a id="unknownevent-class"></a>
+
+## UnknownEvent class
 
 No event has this name.
 
-## EventUnavailable
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>LookupError</code>.
+
+<a id="eventunavailable-class"></a>
+
+## EventUnavailable class
 
 The event exists but its game hook did not resolve on this game version.
 
-## FeatureUnavailable
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+<a id="featureunavailable-class"></a>
+
+## FeatureUnavailable class
 
 A ProLeak feature is off on this game version: what it uses changed in the game.
 
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+### Detailed description
+
 The player can run it anyway from Mods > Advanced > Game version.
 
-## ActionUnavailable
+<a id="actionunavailable-class"></a>
+
+## ActionUnavailable class
 
 The player action's game calls changed on this game version.
 
-## AdvancedUnavailable
+Inherits <code><a href="#featureunavailable-class">FeatureUnavailable</a></code>.
+
+<a id="advancedunavailable-class"></a>
+
+## AdvancedUnavailable class
 
 The game type an advanced call names changed on this game version.
 
-## PostOnlyEvent
+Inherits <code><a href="#featureunavailable-class">FeatureUnavailable</a></code>.
+
+<a id="postonlyevent-class"></a>
+
+## PostOnlyEvent class
 
 The event is raised after the game acts only; it has no `pre=True` phase.
 
-## WrongThread
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>ValueError</code>.
+
+<a id="wrongthread-class"></a>
+
+## WrongThread class
 
 This API must be called from the game's main thread.
 
-## BlockingCallOnMainThread
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>RuntimeError</code>.
+
+<a id="blockingcallonmainthread-class"></a>
+
+## BlockingCallOnMainThread class
 
 A blocking call was made from a main-thread handler. Use proleak.tasks.
 
-## PluginTimeout
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>RuntimeError</code>.
+
+<a id="plugintimeout-class"></a>
+
+## PluginTimeout class
 
 Raised into a handler that ran past its budget.
 
+Inherits <code>BaseException</code>.
+
+### Detailed description
+
 Derives from BaseException so `except Exception` cannot swallow it.
 
-## ModeError
+<a id="modeerror-class"></a>
+
+## ModeError class
 
 A game mode cannot start; the message says why.
 
-## UnitGone
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+<a id="unitgone-class"></a>
+
+## UnitGone class
 
 The unit died, or its id now belongs to another unit. Ask `world.unit(id)` again.
 
-## PluginUnloaded
+Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
+
+<a id="pluginunloaded-class"></a>
+
+## PluginUnloaded class
 
 Raised into a plugin's worker threads when the plugin unloads.
 
-## mapped
-
-```python
-mapped()
-```
-
-Translate exceptions coming from the C# side into ProLeak exceptions.
+Inherits <code>BaseException</code>.
 
 ---
 

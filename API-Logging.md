@@ -1,95 +1,120 @@
 # Logging
 
-Module `proleak.log`.
+| | |
+|---|---|
+| Import | `from proleak import log` |
 
 Unified logging. `from proleak import log` then `log.info("...")`.
+
+## Classes
+
+| Class | |
+|---|---|
+| <code><a href="#logger-class"><b>Logger</b></a></code> | A logger bound to one plugin id (`ctx.log` in `on_load`). |
+
+## Functions
+
+| Returns | Function | |
+|---|---|---|
+| <code>None</code> | <code><a href="#debug"><b>debug</b></a>(message: object)</code> | Log at debug level as the calling plugin. |
+| <code>None</code> | <code><a href="#info"><b>info</b></a>(message: object)</code> | Log at info level as the calling plugin. |
+| <code>None</code> | <code><a href="#warning"><b>warning</b></a>(message: object)</code> | Log at warning level as the calling plugin. |
+| <code>None</code> | <code><a href="#error"><b>error</b></a>(message: object)</code> | Log at error level as the calling plugin. |
+| <code>None</code> | <code><a href="#route_stdio"><b>route_stdio</b></a>()</code> | Send print() and the logging module to ProLeak's log. |
+
+## Detailed description
 
 Lines go to the BepInEx console, `ProLeak/logs/<plugin>.log`, the Mods menu log tab and
 the event stream. `print` and the `logging` module end up in the same place.
 
-**Classes**
+## Function documentation
 
-- [Logger](#logger)
-
-**Functions**
-
-- [debug](#debug)
-- [info](#info)
-- [warning](#warning)
-- [error](#error)
-- [route_stdio](#route_stdio)
-
-## debug
-
-```python
-debug(message)
-```
-
-Log at debug level as the calling plugin.
-
-## info
-
-```python
-info(message)
-```
-
-Log at info level as the calling plugin.
-
-## warning
-
-```python
-warning(message)
-```
-
-Log at warning level as the calling plugin.
-
-## error
-
-```python
-error(message)
-```
-
-Log at error level as the calling plugin.
-
-## Logger
-
-```python
-Logger(owner)
-```
-
-A logger bound to one plugin id (`ctx.log` in `on_load`).
+<a id="debug"></a>
 
 ### debug
 
-```python
-debug(message)
-```
+<pre><b>debug</b>(message: object) -&gt; None</pre>
+
+Log at debug level as the calling plugin.
+
+<a id="info"></a>
 
 ### info
 
-```python
-info(message)
-```
+<pre><b>info</b>(message: object) -&gt; None</pre>
+
+Log at info level as the calling plugin.
+
+<a id="warning"></a>
 
 ### warning
 
-```python
-warning(message)
-```
+<pre><b>warning</b>(message: object) -&gt; None</pre>
+
+Log at warning level as the calling plugin.
+
+<a id="error"></a>
 
 ### error
 
-```python
-error(message)
-```
+<pre><b>error</b>(message: object) -&gt; None</pre>
 
-## route_stdio
+Log at error level as the calling plugin.
 
-```python
-route_stdio()
-```
+<a id="route_stdio"></a>
+
+### route_stdio
+
+<pre><b>route_stdio</b>() -&gt; None</pre>
 
 Send print() and the logging module to ProLeak's log.
+
+<a id="logger-class"></a>
+
+## Logger class
+
+A logger bound to one plugin id (`ctx.log` in `on_load`).
+
+| Returns | Method | |
+|---|---|---|
+| <code>None</code> | <code><a href="#logger-debug"><b>debug</b></a>(message: object)</code> | Log at debug level as this logger's plugin. |
+| <code>None</code> | <code><a href="#logger-info"><b>info</b></a>(message: object)</code> | Log at info level as this logger's plugin. |
+| <code>None</code> | <code><a href="#logger-warning"><b>warning</b></a>(message: object)</code> | Log at warning level as this logger's plugin. |
+| <code>None</code> | <code><a href="#logger-error"><b>error</b></a>(message: object)</code> | Log at error level as this logger's plugin. |
+
+### Method documentation
+
+<a id="logger-debug"></a>
+
+#### debug
+
+<pre><b>debug</b>(message: object) -&gt; None</pre>
+
+Log at debug level as this logger's plugin.
+
+<a id="logger-info"></a>
+
+#### info
+
+<pre><b>info</b>(message: object) -&gt; None</pre>
+
+Log at info level as this logger's plugin.
+
+<a id="logger-warning"></a>
+
+#### warning
+
+<pre><b>warning</b>(message: object) -&gt; None</pre>
+
+Log at warning level as this logger's plugin.
+
+<a id="logger-error"></a>
+
+#### error
+
+<pre><b>error</b>(message: object) -&gt; None</pre>
+
+Log at error level as this logger's plugin.
 
 ---
 

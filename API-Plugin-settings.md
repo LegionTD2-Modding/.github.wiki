@@ -1,85 +1,42 @@
 # Plugin settings
 
-Module `proleak.settings`.
+| | |
+|---|---|
+| Import | `from proleak import settings` |
 
-Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml), saved between
-sessions and editable from the plugin's Settings form in the Mods menu.
+Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml), saved between sessions and editable from the plugin's Settings form in the Mods menu.
+
+## Classes
+
+| Class | |
+|---|---|
+| <code><a href="#settings-class"><b>Settings</b></a></code> | Settings of one plugin (`ctx.settings` in `on_load`). |
+| <code><a href="#setting-class"><b>Setting</b></a></code> | One setting the plugin declared with [add](API-Plugin-settings#add). |
+
+## Functions
+
+| Returns | Function | |
+|---|---|---|
+| <code><a href="#setting-class">Setting</a></code> | <code><a href="#add"><b>add</b></a>(key: str, default: bool &#124; int &#124; float &#124; str &#124; list[str], *, type: str &#124; None = None, label: str &#124; None = None, subtitle: str &#124; None = None, help: str &#124; None = None, min: float &#124; None = None, max: float &#124; None = None, choices: list[str] &#124; None = None)</code> | Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting-class). |
+| <code>object</code> | <code><a href="#get"><b>get</b></a>(key: str, default: object = None)</code> | Value of `key` for the calling plugin. |
+| <code>None</code> | <code><a href="#set"><b>set</b></a>(key: str, value: object)</code> | Set `key` for the calling plugin. |
+| <code>dict[str, object]</code> | <code><a href="#as_dict"><b>as_dict</b></a>()</code> | All settings of the calling plugin. |
+| <code>Callable[[str, object], None]</code> | <code><a href="#on_change"><b>on_change</b></a>(fn: Callable[[str, object], None])</code> | Decorator: call `fn(key, value)` after one of the calling plugin's settings changes, from code or from the Mods menu. |
+
+## Detailed description
 
 `settings.<key>` reads the calling plugin's value; `settings.set(key, value)`
 validates and saves it.
 
-**Classes**
+## Function documentation
 
-- [Settings](#settings)
-- [Setting](#setting)
+<a id="add"></a>
 
-**Functions**
+### add
 
-- [add](#add)
-- [get](#get-1)
-- [set](#set-1)
-- [as_dict](#as_dict-1)
-- [on_change](#on_change-1)
+<pre><b>add</b>(key: str, default: bool | int | float | str | list[str], *, type: str | None = None, label: str | None = None, subtitle: str | None = None, help: str | None = None, min: float | None = None, max: float | None = None, choices: list[str] | None = None) -&gt; <a href="#setting-class">Setting</a></pre>
 
-## Settings
-
-```python
-Settings(owner)
-```
-
-Settings of one plugin (`ctx.settings` in `on_load`).
-
-### get
-
-```python
-get(key, default=None)
-```
-
-Value of `key`, or `default` when there is no such setting.
-
-### set
-
-```python
-set(key, value)
-```
-
-Validate against plugin.yml and save. Raises `ValueError` when out of range.
-
-### as_dict
-
-```python
-as_dict()
-```
-
-All settings as a dict.
-
-## Setting
-
-```python
-Setting(owner, key)
-```
-
-One setting the plugin declared with [add](API-Plugin-settings#add).
-
-`value` reads the saved value and, when assigned, validates and saves a new one. Pass the
-setting itself where the UI takes a value, such as a widget's `bind=`, and the UI follows
-every change.
-
-### on_change
-
-```python
-on_change(fn)
-```
-
-Decorator: call `fn(value)` after this setting changes, from code or the Mods menu.
-
-## add
-
-```python
-add(key, default, *, type=None, label=None, subtitle=None, help=None, min=None, max=None, choices=None)
-```
-
-Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting).
+Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting-class).
 
 The type follows `default` (`bool`, `int`, `float` or text) unless `type` says one of:
 
@@ -95,38 +52,118 @@ label; `help` is longer text shown in a "?" box beside it. The value saved in an
 session is kept when it is still valid. Declaring a setting gives the plugin a Settings form
 in the Mods menu. Declare settings when the plugin loads (module body or `on_load`).
 
-## get
+<a id="get"></a>
 
-```python
-get(key, default=None)
-```
+### get
+
+<pre><b>get</b>(key: str, default: object = None) -&gt; object</pre>
 
 Value of `key` for the calling plugin.
 
-## set
+<a id="set"></a>
 
-```python
-set(key, value)
-```
+### set
+
+<pre><b>set</b>(key: str, value: object) -&gt; None</pre>
 
 Set `key` for the calling plugin.
 
-## as_dict
+<a id="as_dict"></a>
 
-```python
-as_dict()
-```
+### as_dict
+
+<pre><b>as_dict</b>() -&gt; dict[str, object]</pre>
 
 All settings of the calling plugin.
 
-## on_change
+<a id="on_change"></a>
 
-```python
-on_change(fn)
-```
+### on_change
+
+<pre><b>on_change</b>(fn: Callable[[str, object], None]) -&gt; Callable[[str, object], None]</pre>
 
 Decorator: call `fn(key, value)` after one of the calling plugin's settings changes, from
 code or from the Mods menu.
+
+<a id="settings-class"></a>
+
+## Settings class
+
+Settings of one plugin (`ctx.settings` in `on_load`).
+
+| Returns | Method | |
+|---|---|---|
+| <code>object</code> | <code><a href="#settings-get"><b>get</b></a>(key: str, default: object = None)</code> | Value of `key`, or `default` when there is no such setting. |
+| <code>None</code> | <code><a href="#settings-set"><b>set</b></a>(key: str, value: object)</code> | Validate against plugin.yml and save. |
+| <code>dict[str, object]</code> | <code><a href="#settings-as_dict"><b>as_dict</b></a>()</code> | All settings as a dict. |
+
+### Method documentation
+
+<a id="settings-get"></a>
+
+#### get
+
+<pre><b>get</b>(key: str, default: object = None) -&gt; object</pre>
+
+Value of `key`, or `default` when there is no such setting.
+
+<a id="settings-set"></a>
+
+#### set
+
+<pre><b>set</b>(key: str, value: object) -&gt; None</pre>
+
+Validate against plugin.yml and save. Raises `ValueError` when out of range.
+
+<a id="settings-as_dict"></a>
+
+#### as_dict
+
+<pre><b>as_dict</b>() -&gt; dict[str, object]</pre>
+
+All settings as a dict.
+
+<a id="setting-class"></a>
+
+## Setting class
+
+One setting the plugin declared with [add](API-Plugin-settings#add).
+
+Inherits <code><a href="API-User-interface#settingbinding-class">SettingBinding</a></code>.
+
+| Type | Property | |
+|---|---|---|
+| <code>object</code> | <code><a href="#setting-value"><b>value</b></a></code> <sub>read-only</sub> | The saved value; assigning one validates and saves it. |
+
+| Returns | Method | |
+|---|---|---|
+| <code>Callable[[object], None]</code> | <code><a href="#setting-on_change"><b>on_change</b></a>(fn: Callable[[object], None])</code> | Decorator: call `fn(value)` after this setting changes, from code or the Mods menu. |
+
+### Detailed description
+
+`value` reads the saved value and, when assigned, validates and saves a new one. Pass the
+setting itself where the UI takes a value, such as a widget's `bind=`, and the UI follows
+every change.
+
+### Property documentation
+
+<a id="setting-value"></a>
+
+#### value
+
+<pre><b>value</b>: object [read-only]</pre>
+
+The saved value; assigning one validates and saves it.
+
+### Method documentation
+
+<a id="setting-on_change"></a>
+
+#### on_change
+
+<pre><b>on_change</b>(fn: Callable[[object], None]) -&gt; Callable[[object], None]</pre>
+
+Decorator: call `fn(value)` after this setting changes, from code or the Mods menu.
 
 ---
 

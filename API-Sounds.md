@@ -1,78 +1,86 @@
 # Sounds
 
-Module `proleak.sfx`.
+| | |
+|---|---|
+| Import | `from proleak import sfx` |
 
 Play sounds on this client only.
+
+## Functions
+
+| Returns | Function | |
+|---|---|---|
+| <code>list[str]</code> | <code><a href="#names"><b>names</b></a>()</code> | The UI sound names of the player's sound set, sorted; empty until the game has loaded them. |
+| <code>None</code> | <code><a href="#play_ui"><b>play_ui</b></a>(name: str)</code> | A UI sound by its name. |
+| <code>None</code> | <code><a href="#announce"><b>announce</b></a>(name: str)</code> | A UI sound by its name, on the announcer's channel. |
+| <code>None</code> | <code><a href="#play_global"><b>play_global</b></a>(path: str)</code> | A sound file path from the game's sound bank, heard everywhere. |
+| <code>None</code> | <code><a href="#play_at"><b>play_at</b></a>(path: str, x: float, z: float)</code> | A sound at map point `(x, z)`. |
+| <code>None</code> | <code><a href="#play_from"><b>play_from</b></a>(path: str, unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | A sound coming from `unit` (an id or a [Unit](API-World#unit-class)), following it. |
+| <code>None</code> | <code><a href="#what"><b>what</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | The line `unit` (an id or a [Unit](API-World#unit-class)) says when the player selects it. |
+
+## Detailed description
 
 UI sounds have names (see [names](API-Sounds#names)): `"goodjob"`, `"round-start"`,
 `"reached-king"`, `"click"`. Other game sounds are paths in the game's sound bank, such as
 `"Sounds/Music/Menu"`.
 
-**Functions**
+## Function documentation
 
-- [names](#names)
-- [play_ui](#play_ui)
-- [announce](#announce)
-- [play_global](#play_global)
-- [play_at](#play_at)
-- [play_from](#play_from)
-- [what](#what)
+<a id="names"></a>
 
-## names
+### names
 
-```python
-names()
-```
+<pre><b>names</b>() -&gt; list[str]</pre>
 
 The UI sound names of the player's sound set, sorted; empty until the game has loaded them.
 
-## play_ui
+<a id="play_ui"></a>
 
-```python
-play_ui(name)
-```
+### play_ui
+
+<pre><b>play_ui</b>(name: str) -&gt; None</pre>
 
 A UI sound by its name.
 
-## announce
+<a id="announce"></a>
 
-```python
-announce(name)
-```
+### announce
+
+<pre><b>announce</b>(name: str) -&gt; None</pre>
 
 A UI sound by its name, on the announcer's channel.
 
-## play_global
+<a id="play_global"></a>
 
-```python
-play_global(path)
-```
+### play_global
+
+<pre><b>play_global</b>(path: str) -&gt; None</pre>
 
 A sound file path from the game's sound bank, heard everywhere.
 
-## play_at
+<a id="play_at"></a>
 
-```python
-play_at(path, x, z)
-```
+### play_at
+
+<pre><b>play_at</b>(path: str, x: float, z: float) -&gt; None</pre>
 
 A sound at map point `(x, z)`.
 
-## play_from
+<a id="play_from"></a>
 
-```python
-play_from(path, unit)
-```
+### play_from
 
-A sound coming from `unit` (an id or a [Unit](API-World#unit)), following it.
+<pre><b>play_from</b>(path: str, unit: <a href="API-World#unit-class">Unit</a> | int) -&gt; None</pre>
 
-## what
+A sound coming from `unit` (an id or a [Unit](API-World#unit-class)), following it.
 
-```python
-what(unit)
-```
+<a id="what"></a>
 
-The line `unit` (an id or a [Unit](API-World#unit)) says when the player selects it.
+### what
+
+<pre><b>what</b>(unit: <a href="API-World#unit-class">Unit</a> | int) -&gt; None</pre>
+
+The line `unit` (an id or a [Unit](API-World#unit-class)) says when the player selects it.
 
 ---
 

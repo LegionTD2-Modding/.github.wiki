@@ -25,11 +25,11 @@ Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/Leg
 
 ## Event handlers
 
+<a id="on"></a>
+
 ### on
 
-```python
-on(event, pre=False, priority=0)
-```
+<pre><b>on</b>(event: str, pre: bool = False, priority: int = 0) -&gt; Callable[[<a href="#handler">Handler</a>], <a href="#handler">Handler</a>]</pre>
 
 Decorator: call the function for each dispatch of `event`.
 
@@ -37,13 +37,123 @@ Decorator: call the function for each dispatch of `event`.
 Post handlers (the default) run after, see final values, and never run for a cancelled
 event. Higher `priority` runs first; ties go by plugin load order.
 
+<a id="off"></a>
+
 ### off
 
-```python
-off(fn)
-```
+<pre><b>off</b>(fn: <a href="#handler">Handler</a>) -&gt; None</pre>
 
 Remove every subscription made for `fn` with [on](API#on).
+
+<a id="handler"></a>
+
+### Handler
+
+<pre><b>Handler</b> = Callable[[<a href="#event-class">Event</a>], None]</pre>
+
+A function that handles one dispatch of an event.
+
+<a id="event-class"></a>
+
+## Event class
+
+One dispatch of an event, given to each handler.
+
+| Type | Property | |
+|---|---|---|
+| <code>str</code> | <code><a href="#event-name"><b>name</b></a></code> <sub>read-only</sub> | Event name, for example `chat.send`. |
+| <code>bool</code> | <code><a href="#event-pre"><b>pre</b></a></code> <sub>read-only</sub> | True in a pre handler, False in a post handler. |
+| <code>bool</code> | <code><a href="#event-cancelled"><b>cancelled</b></a></code> <sub>read-only</sub> | True once a pre handler cancelled the event. |
+| <code>bool &#124; int &#124; float &#124; str &#124; None</code> | <code><a href="#event-result"><b>result</b></a></code> <sub>read-only</sub> | Return value of the original call (post handlers only, when there is one). |
+| <code>int</code> | <code><a href="#event-frame"><b>frame</b></a></code> <sub>read-only</sub> | Unity frame number of the dispatch. |
+| <code>int</code> | <code><a href="#event-net_ticks"><b>net_ticks</b></a></code> <sub>read-only</sub> | Game network time of the dispatch in 100 ns ticks (0 for events that carry none). |
+| <code><a href="API-Game-data#unitinfo-class">UnitInfo</a> &#124; <a href="API-Game-data#waveinfo-class">WaveInfo</a> &#124; None</code> | <code><a href="#event-info"><b>info</b></a></code> <sub>read-only</sub> | The game data record of the event's unit type or wave field, or None. |
+
+| Returns | Method | |
+|---|---|---|
+| <code>None</code> | <code><a href="#event-cancel"><b>cancel</b></a>()</code> | Stop the remaining pre handlers and the original call. |
+| <code>dict[str, object]</code> | <code><a href="#event-fields"><b>fields</b></a>()</code> | All field values as a dict (converts every field; prefer attribute reads). |
+
+### Detailed description
+
+Read and write the event's fields as attributes (`ev.unit`, `ev.gold = 0`); the events pages
+list each event's fields. The object is valid only while the handler runs.
+
+### Property documentation
+
+<a id="event-name"></a>
+
+#### name
+
+<pre><b>name</b>: str [read-only]</pre>
+
+Event name, for example `chat.send`.
+
+<a id="event-pre"></a>
+
+#### pre
+
+<pre><b>pre</b>: bool [read-only]</pre>
+
+True in a pre handler, False in a post handler.
+
+<a id="event-cancelled"></a>
+
+#### cancelled
+
+<pre><b>cancelled</b>: bool [read-only]</pre>
+
+True once a pre handler cancelled the event.
+
+<a id="event-result"></a>
+
+#### result
+
+<pre><b>result</b>: bool | int | float | str | None [read-only]</pre>
+
+Return value of the original call (post handlers only, when there is one).
+
+<a id="event-frame"></a>
+
+#### frame
+
+<pre><b>frame</b>: int [read-only]</pre>
+
+Unity frame number of the dispatch.
+
+<a id="event-net_ticks"></a>
+
+#### net_ticks
+
+<pre><b>net_ticks</b>: int [read-only]</pre>
+
+Game network time of the dispatch in 100 ns ticks (0 for events that carry none).
+
+<a id="event-info"></a>
+
+#### info
+
+<pre><b>info</b>: <a href="API-Game-data#unitinfo-class">UnitInfo</a> | <a href="API-Game-data#waveinfo-class">WaveInfo</a> | None [read-only]</pre>
+
+The game data record of the event's unit type or wave field, or None.
+
+### Method documentation
+
+<a id="event-cancel"></a>
+
+#### cancel
+
+<pre><b>cancel</b>() -&gt; None</pre>
+
+Stop the remaining pre handlers and the original call.
+
+<a id="event-fields"></a>
+
+#### fields
+
+<pre><b>fields</b>() -&gt; dict[str, object]</pre>
+
+All field values as a dict (converts every field; prefer attribute reads).
 
 ---
 
