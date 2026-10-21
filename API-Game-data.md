@@ -548,4 +548,4 @@ Its name in the game.
 
 ---
 
-[Previous: Errors](API-Errors) | [Next: Game modes](API-Game-modes)
+[Previous: Game assets](API-Game-assets) | [Next: Game modes](API-Game-modes)

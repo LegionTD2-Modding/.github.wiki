@@ -7,8 +7,8 @@ Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/Leg
 | [Background tasks](API-Background-tasks) | `proleak.tasks` | Background work that never blocks the game. |
 | [Camera](API-Camera) | `proleak.camera` | Read the game camera; moving it, and riding a unit in first person, needs the `actions` capability (local games only). |
 | [Chat](API-Chat) | `proleak.chat` | Chat commands and messages. |
-| [Cosmetics](API-Cosmetics) | `proleak.cosmetics` | What this player hears and sees of the game: music, sounds, the map's decorations and effects. |
 | [Errors](API-Errors) | `proleak.errors` | Exceptions raised by the ProLeak API. |
+| [Game assets](API-Game-assets) | `proleak.assets` | The game's assets as this player hears and sees them: sounds, music, models, the map, effects and lighting. |
 | [Game data](API-Game-data) | `proleak.data` | The game's data: units, legions, waves, mercenaries, legion spells, masterminds, king upgrades. |
 | [Game modes](API-Game-modes) | `proleak.modes` | Game modes: your own rules on ProLeak's local server. |
 | [Game state](API-Game-state) | `proleak.game` | Read-only view of the game: players and units. Main thread only. |

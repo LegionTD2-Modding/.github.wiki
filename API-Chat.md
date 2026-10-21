@@ -116,4 +116,4 @@ Answer in the player's own chat (nobody else sees it). `color` is `"#rrggbb"`.
 
 ---
 
-[Previous: Camera](API-Camera) | [Next: Cosmetics](API-Cosmetics)
+[Previous: Camera](API-Camera) | [Next: Errors](API-Errors)

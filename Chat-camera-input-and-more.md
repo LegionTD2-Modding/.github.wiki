@@ -247,4 +247,4 @@ servers only.
 
 ---
 
-[Previous: Purchases, signals and pings](Purchases-signals-and-pings) | [Next: Cosmetics](Cosmetics)
+[Previous: Purchases, signals and pings](Purchases-signals-and-pings) | [Next: Game assets](Game-assets)

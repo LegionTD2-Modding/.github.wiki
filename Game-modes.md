@@ -255,6 +255,8 @@ and the type and wave kind commands; the server answers them all the same.
 | `-abandon` | | leaves the game, lost |
 | <code>-keep&nbsp;1&nbsp;2&nbsp;3&nbsp;4&nbsp;5&nbsp;6</code> | | keeps those of a Mastermind roll |
 | `-kills`, `-dps`, `-lifetime` | | in the build phase, shows over each fighter its kills this game, its damage per second in the last fight, or how long it lasted; once each 8 s |
+| `-save`, <code>-saveplayer&nbsp;X</code> | | copies the player's build (or player X's, an opponent's only out of the build phase) to the clipboard: towers with their stacks, rolls, legion spell, champion, gold, mythium and wave |
+| `-load`, `-reload` | while debug mode is on | in the build phase, replaces the player's fighters with the build on the clipboard (or the last one copied), its stacks, rolls, wave, gold, mythium, legion spell and champion |
 | `-ratings` | | answers that the command is disabled, as the game always does |
 | `-next`, <code>-info&nbsp;X</code> | | shows the next wave, or wave X: its units with their life, types and gold, its total gold and its recommended value |
 | `-pierce` (or `-piercing`), `-impact`, `-magic`, `-pure` | | shows what the attack type does to each defense, and the waves that attack with it |
@@ -290,4 +292,4 @@ reason across the screen.
 
 ---
 
-[Previous: Cosmetics](Cosmetics) | [Next: Game updates](Game-updates)
+[Previous: Game assets](Game-assets) | [Next: Game updates](Game-updates)

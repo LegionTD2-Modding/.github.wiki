@@ -201,4 +201,4 @@ Inherits <code>BaseException</code>.
 
 ---
 
-[Previous: Cosmetics](API-Cosmetics) | [Next: Game data](API-Game-data)
+[Previous: Chat](API-Chat) | [Next: Game assets](API-Game-assets)
