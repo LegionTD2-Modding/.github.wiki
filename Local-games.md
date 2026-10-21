@@ -40,8 +40,8 @@ local_teams: 2v2
 ```
 
 `local_teams:` seats players on both sides: `2v2` puts you in slot 1 and bots named ProLeak BOT
-in slots 2, 5 and 6. The 2v2 map seats two a side; `3v3` and `4v4` need the classic map. Unset,
-you play alone.
+in slots 2, 5 and 6. Unset, you play alone. The lanes pick the map (see [Map and
+Elo](#map-and-elo)).
 
 Each bot builds toward the wave's recommended value, buys workers, sends mercenaries and heals
 its king (see [Game modes](Game-modes#lanes)). Waves, leaks, mercenaries and leak gold work as
@@ -72,7 +72,8 @@ bot is the Mastermind with one of a bot's fourteen playstyles at random.
 
 | Key | Meaning |
 |---|---|
-| `local_map` | The map, as its zip in the game's `Maps` folder is named (`legiontd2_2v2`). Unset, the classic map, `legiontd2`. |
+| `local_map` | The map, as its zip in the game's `Maps` folder is named (`legiontd2` or `legiontd2_2v2`). Unset, the 2v2 map for two lanes a side or fewer and the classic map for three or four. The 2v2 map seats two a side. |
+| `local_seasonal` | `true` shows the classic map's seasonal decorations (lights, snowmen, candy canes), as the game does when its video option for seasonal decorations is on. Unset, local games hide them. |
 | `local_game_elo` | The game Elo, 0 to 10000, for the few rules that depend on it (such as the Mastermind draw). Unset, those rules use their default. |
 
 ## Sandbox

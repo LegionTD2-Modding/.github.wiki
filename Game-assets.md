@@ -57,7 +57,8 @@ game's Unity version (2022.3.76f1).
 `play_sound(sound)` plays a `Sound` or a game sound path everywhere; <code>at=(x,&nbsp;z)</code> plays it at a
 map point and `unit=` from a unit. <code>play&#95;effect(path,&nbsp;x,&nbsp;z)</code> plays a game effect at a map point,
 on the ground or at height `y`; <code>play&#95;effect(path,&nbsp;unit=unit)</code> plays it on a unit, following it and
-ending with it. It lasts `seconds` (0 keeps it until `effect.stop()`), at `scale`.
+ending with it. It lasts `seconds` (0 keeps it until `effect.stop()` or the end of the game), at
+`scale`.
 
 `loaded()` lists the sound and model paths the game has loaded since it started: play the game,
 then read the list to find a path.
@@ -120,7 +121,9 @@ assets.place(bundle.model("assets/statue.prefab"), 70, 50, scale=2)  # a plugin'
 ```
 
 `place` returns a `Doodad` that moves, turns, resizes and hides like the map's; `reset()` removes
-it. A change stays for every map that has the doodad, each time the map loads. The game loads and
+it. Changed doodads, placed models and played effects last until the player leaves the game they
+were made in; the next game starts from the map as the game made it. One made outside a game
+(in the menu) shows in the next game and ends with it. The game loads and
 makes models, and starts effects, over the next frames (a few milliseconds of each), so these
 calls return at once and their result shows a frame or more later.
 
