@@ -20,6 +20,7 @@ game.
 - [Sandbox](#sandbox)
 - [Shared middle lanes](#shared-middle-lanes)
 - [Special modes](#special-modes)
+- [Beyond the game's rules](#beyond-the-games-rules)
 - [Ending a game](#ending-a-game)
 
 ## Starting a game
@@ -140,6 +141,15 @@ game (with Auto Power from wave 21). In a Gold Rush, a player who keeps 20 mythi
 with the auto send off at a wave's rewards misses that wave's gold.
 
 </details>
+
+## Beyond the game's rules
+
+Two keys change what the game itself does. Both are off unless set.
+
+| Key | Does |
+|---|---|
+| <code>local&#95;maphack&#95;shows&#95;king:&nbsp;true</code> | After `-maphack`, the enemy king stays in view through the build phases. The game hides it during every build phase, maphack or not. |
+| <code>local&#95;show&#95;all&#95;ready:&nbsp;true</code> | When the last player is ready, the count shows everyone ready before the wave starts. The game leaves the count one player short. |
 
 ## Ending a game
 
