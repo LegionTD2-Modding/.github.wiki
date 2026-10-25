@@ -34,6 +34,18 @@ class UnitInfo
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import data
+
+peewee = data.unit("peewee_unit_id")
+upgrades = [u.name for u in peewee.evolves_to]
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="unitinfo-id"></a><code><b>id</b></code> | <code>str</code> | Its id, such as `peewee_unit_id`. |
@@ -193,6 +205,15 @@ def unit(unit_type: str) -> UnitInfo | None
 |---|---|---|---|
 | <code>unit_type</code> | <code>str</code> | required | The unit type id, such as `peewee_unit_id`. |
 
+```python
+from proleak import data, log, on
+
+@on("unit.built")
+def cost(ev):
+    info = data.unit(ev.type)           # ev.info gives the same
+    log.info(f"{info.name}: {info.gold_cost} gold, tier {info.tier}")
+```
+
 </details>
 
 ---
@@ -232,6 +253,13 @@ def units(
 | <code>armor_type</code> | <code>str &#124; None</code> | <code>None</code> | The armor type, such as `arm_fortified`, ignoring case. |
 | <code>where</code> | <code>Callable[[<a href="#unitinfo-class">UnitInfo</a>], bool] &#124; None</code> | <code>None</code> | Called with each unit type the other filters kept; keeps those it returns True for. |
 
+```python
+from proleak import data
+
+tanks = data.units(kind="fighter", armor_type="arm_fortified", tier=1)
+cheap = data.units(kind="fighter", where=lambda u: 0 < u.gold_cost <= 50)
+```
+
 </details>
 
 ---
@@ -254,6 +282,13 @@ def legion(legion_id: str) -> LegionInfo | None
 |---|---|---|---|
 | <code>legion_id</code> | <code>str</code> | required | The legion's id (`element_legion_id`) or its name, which ignores case. |
 
+```python
+from proleak import data
+
+element = data.legion("Element")
+tier_one = [u.name for u in element.fighters() if u.tier == 1]
+```
+
 </details>
 
 ---
@@ -269,6 +304,17 @@ def legions() -> list[LegionInfo]
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import data
+
+playable = [legion.name for legion in data.legions() if legion.playable]
+```
+
+</details>
+
 ---
 
 <a id="waves"></a>
@@ -281,6 +327,18 @@ def waves() -> list[WaveInfo]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import data, log, world
+
+for w in data.waves()[world.wave:world.wave + 3]:
+    log.info(f"{w.number}: {w.name}, {w.count} x {w.unit.name}")
+```
+
+</details>
 
 ---
 
@@ -302,6 +360,16 @@ def wave(number: int) -> WaveInfo | None
 |---|---|---|---|
 | <code>number</code> | <code>int</code> | required | The wave's number, from 1. |
 
+```python
+from proleak import data, on, ui
+
+@on("wave.ended")
+def next_up(ev):
+    upcoming = data.wave(ev.wave + 1)
+    if upcoming is not None:
+        ui.toast(f"Next: {upcoming.name}, value {upcoming.recommended_value}")
+```
+
 </details>
 
 ---
@@ -316,6 +384,21 @@ def mercenaries() -> list[UnitInfo]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, data, world
+
+@chat.command("mercs")
+def mercs(cmd):
+    you = world.player()
+    if you is not None:
+        cmd.reply(", ".join(m.name for m in data.mercenaries() if m.mythium_cost <= you.mythium))
+```
+
+</details>
 
 ---
 
@@ -337,6 +420,15 @@ def spell(spell_id: str) -> SpellInfo | None
 |---|---|---|---|
 | <code>spell_id</code> | <code>str</code> | required | The legion spell's id or its name, which ignores case. |
 
+```python
+from proleak import chat, data
+
+@chat.command("spell")                  # !spell <name>
+def spell(cmd):
+    info = data.spell(cmd.raw)
+    cmd.reply(info.description if info else "no such spell")
+```
+
 </details>
 
 ---
@@ -351,6 +443,17 @@ def spells() -> list[SpellInfo]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import data
+
+on_a_fighter = [s.name for s in data.spells() if s.targets_fighter]
+```
+
+</details>
 
 ---
 
@@ -371,6 +474,15 @@ def mastermind(mastermind_id: str) -> MastermindInfo | None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>mastermind_id</code> | <code>str</code> | required | The mastermind's id or its name, which ignores case. |
+
+```python
+from proleak import chat, data
+
+@chat.command("mm")                     # !mm <name>
+def mastermind(cmd):
+    info = data.mastermind(cmd.raw)
+    cmd.reply(info.description if info else "no such playstyle")
+```
 
 </details>
 
@@ -399,6 +511,18 @@ def king_upgrades() -> list[KingUpgradeInfo]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import data
+
+research = {k.id: k.research for k in data.king_upgrades()}
+# {"attack": "king_attack_research_id", "regen": ..., "spell": ...}
+```
+
+</details>
 
 ---
 

@@ -40,6 +40,22 @@ class Sound
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import assets, on, sfx
+
+ding = assets.load_sound("sounds/ding.wav")
+
+@on("wave.ended")
+def ended(ev):
+    if ding.state == "ready":
+        sfx.play_global(ding.path)
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="sound-file"></a><code><b>file</b></code> | <code>str</code> | The file's path in the plugin folder. |
@@ -56,6 +72,23 @@ class Bundle
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import assets, log, on
+
+statues = assets.load_bundle("art/statues.bundle")
+
+@on("game.started")
+def place(ev):
+    if statues.state == "ready":
+        log.info(statues.names())
+        assets.place(statues.model("assets/statue.prefab"), 70, 50, scale=2)
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -114,6 +147,26 @@ class Effect
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import assets, on
+
+assets.register("Particles/VFX/Environment/FallingSnow.pkfx")
+snow = None
+
+@on("phase.changed")
+def weather(ev):
+    global snow
+    if ev.phase == "fight":
+        snow = assets.play_effect("Particles/VFX/Environment/FallingSnow.pkfx", 40, 60)
+    elif snow is not None:
+        snow.stop()
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="effect-path"></a><code><b>path</b></code> | <code>str</code> | The effect's path. |
@@ -151,6 +204,21 @@ class Doodad
 From [doodads](API-Game-assets#doodads) and [place](API-Game-assets#place). Changing a doodad
 holds it for this plugin until [reset](API-Game-assets#doodad-reset), or until the player
 leaves the game the change was made in.
+
+```python
+from proleak import assets, on
+
+snow = "Particles/VFX/Environment/FallingSnow.pkfx"
+assets.register(snow)
+
+@on("game.started")
+def garden(ev):
+    pine = assets.doodad("Trees/Pine_03")
+    pine.move(42, 61)                   # on the ground; move(42, 61, y=3) at a height
+    pine.turn_to(90)
+    pine.resize(1.5)
+    pine.show_effect(snow)
+```
 
 </details>
 
@@ -361,6 +429,13 @@ uses with [modes.mode](API-Game-modes#mode)'s `assets`.
 |---|---|---|---|
 | <code>*paths</code> | <code>str</code> | any number | The game paths: sounds, models and effects, such as `"Sounds/Effects/GoldCoins"`. |
 
+```python
+from proleak import assets
+
+assets.register("Sounds/Effects/GoldCoins", "Particles/VFX/Environment/FallingSnow.pkfx",
+                "Models/Characters/Mech/APS")
+```
+
 </details>
 
 ---
@@ -386,6 +461,14 @@ The sound loads in the background; whatever it is given to do waits for it.
 |---|---|---|---|
 | <code>file</code> | <code>str</code> | required | The file's path in the plugin's folder, such as `"music/theme.ogg"`. |
 
+```python
+from proleak import assets
+
+assets.register("Sounds/Music/Menu")
+theme = assets.load_sound("music/theme.ogg")
+assets.replace("Sounds/Music/Menu", theme)          # the main menu's music
+```
+
 </details>
 
 ---
@@ -409,6 +492,14 @@ def load_bundle(file: str) -> Bundle
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>file</code> | <code>str</code> | required | The file's path in the plugin's folder, such as `"art/statues.bundle"`. |
+
+```python
+from proleak import assets
+
+robots = assets.load_bundle("art/robots.bundle")
+assets.register("Models/Characters/Mech/APS")
+assets.replace("Models/Characters/Mech/APS", robots.model("assets/robot.prefab"))
+```
 
 </details>
 
@@ -438,6 +529,17 @@ def play_sound(
 | <code>sound</code> | <code><a href="#sound-class">Sound</a> &#124; str</code> | required | A [Sound](API-Game-assets#sound-class), or a path of the game's sounds such as `"Sounds/Effects/GoldCoins"`. |
 | <code>at</code> | <code>tuple[float, float] &#124; None</code> | <code>None</code> | A map point <code>(x,&nbsp;z)</code> to play it at. None: everywhere. |
 | <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int &#124; None</code> | <code>None</code> | A unit to play it from, as a [Unit](API-World#unit-class) or its id. |
+
+```python
+from proleak import assets, on
+
+assets.register("Sounds/Effects/GoldCoins")
+
+@on("unit.died")
+def coins(ev):
+    if ev.bounty_receiver is not None and ev.bounty_receiver.is_local:
+        assets.play_sound("Sounds/Effects/GoldCoins", unit=ev.killer)
+```
 
 </details>
 
@@ -477,6 +579,17 @@ def play_effect(
 | <code>seconds</code> | <code>float</code> | <code>0.0</code> | How long it plays; 0 plays it until [Effect.stop](API-Game-assets#effect-stop) or the end of the game. |
 | <code>scale</code> | <code>float</code> | <code>1.0</code> | Its size against its own, above 0 and at most 10. |
 
+```python
+from proleak import assets, on
+
+assets.register("Particles/VFX/Environment/FallingSnow.pkfx")
+
+@on("unit.built")
+def sparkle(ev):
+    if ev.player.is_local:
+        assets.play_effect("Particles/VFX/Environment/FallingSnow.pkfx", unit=ev.unit, seconds=3)
+```
+
 </details>
 
 ---
@@ -503,6 +616,13 @@ A path another plugin changed raises `ValueError` with its name.
 | <code>path</code> | <code>str</code> | required | The game's sound or model, such as `"Sounds/Music/Menu"` or `"Models/Characters/Mech/APS"`. |
 | <code>source</code> | <code><a href="#sound-class">Sound</a> &#124; str</code> | required | A [Sound](API-Game-assets#sound-class), a model of a [Bundle](API-Game-assets#bundle-class), or another path of the game's. |
 
+```python
+from proleak import assets
+
+assets.register("Sounds/Units/APS_Attack")
+assets.replace("Sounds/Units/APS_Attack", assets.load_sound("pew.wav"))
+```
+
 </details>
 
 ---
@@ -526,6 +646,12 @@ def replace_ui_sound(name: str, sound: Sound | str) -> None
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [sfx.names](API-Sounds#names), such as `"click"`. |
 | <code>sound</code> | <code><a href="#sound-class">Sound</a> &#124; str</code> | required | A [Sound](API-Game-assets#sound-class), or a path of the game's sounds. |
 
+```python
+from proleak import assets
+
+assets.replace_ui_sound("click", assets.load_sound("click.wav"))
+```
+
 </details>
 
 ---
@@ -548,6 +674,14 @@ def restore(path: str) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The path given to [replace](API-Game-assets#replace). |
+
+```python
+from proleak import assets, chat
+
+@chat.command("stock-music")
+def stock(cmd):
+    assets.restore("Sounds/Music/Menu")
+```
 
 </details>
 
@@ -587,6 +721,19 @@ def changed() -> list[str]
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import assets, chat
+
+@chat.command("changes")
+def changes(cmd):
+    cmd.reply(", ".join(assets.changed()) or "nothing changed")
+```
+
+</details>
+
 ---
 
 <a id="loaded"></a>
@@ -600,6 +747,22 @@ def loaded() -> list[str]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import assets, chat
+
+@chat.command("paths")                  # !paths music
+def paths(cmd):
+    wanted = cmd.raw.lower()
+    for path in assets.loaded():
+        if wanted in path.lower():
+            cmd.reply(path)
+```
+
+</details>
 
 ---
 
@@ -620,6 +783,12 @@ def add_music(sound: Sound) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>sound</code> | <code><a href="#sound-class">Sound</a></code> | required | A [Sound](API-Game-assets#sound-class) from [load_sound](API-Game-assets#load_sound). |
+
+```python
+from proleak import assets
+
+assets.add_music(assets.load_sound("music/theme.ogg"))
+```
 
 </details>
 
@@ -665,6 +834,17 @@ def play_music(sound: Sound) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>sound</code> | <code><a href="#sound-class">Sound</a></code> | required | A [Sound](API-Game-assets#sound-class) from [load_sound](API-Game-assets#load_sound). Its `state` must be `ready`. |
+
+```python
+from proleak import assets, on
+
+theme = assets.load_sound("music/theme.ogg")
+
+@on("wave.started")
+def boss(ev):
+    if ev.wave == 21 and theme.state == "ready":
+        assets.play_music(theme)
+```
 
 </details>
 
@@ -712,6 +892,16 @@ for one whose path is known.
 | <code>near</code> | <code>tuple[float, float] &#124; None</code> | <code>None</code> | A map point <code>(x,&nbsp;z)</code>; give it with `radius`. None: the whole map. |
 | <code>radius</code> | <code>float &#124; None</code> | <code>None</code> | How far from `near` a doodad may stand, on the ground plane. |
 
+```python
+from proleak import assets, on
+
+@on("game.started")
+def clear(ev):
+    for doodad in assets.doodads(near=(40, 60), radius=8):
+        if doodad.children == 0:
+            doodad.hide()
+```
+
 </details>
 
 ---
@@ -733,6 +923,17 @@ def doodad(path: str) -> Doodad
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The doodad's path under the map's doodads, such as `"Trees/Pine_03"` (siblings of one name are `#2`, `#3`). |
+
+```python
+from proleak import assets, on
+
+@on("game.started")
+def bigger(ev):
+    try:
+        assets.doodad("Trees/Pine_03").resize(1.5)
+    except KeyError:
+        pass                            # a map without it
+```
 
 </details>
 
@@ -769,6 +970,17 @@ def place(
 | <code>turn</code> | <code>float</code> | <code>0.0</code> | The direction it faces, in degrees round the vertical axis. |
 | <code>scale</code> | <code>float</code> | <code>1.0</code> | Its size against its own, above 0 and at most 10. |
 
+```python
+from proleak import assets, on
+
+assets.register("Models/Characters/Mech/APS")
+
+@on("game.started")
+def decorate(ev):
+    assets.place("Models/Characters/Mech/APS", 42, 61, turn=90)
+    assets.place("Trees/Pine_03", 40, 60)          # a copy of a doodad
+```
+
 </details>
 
 ---
@@ -792,6 +1004,15 @@ def swap_effect(path: str, to: str) -> None
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The game's effect to show something else for, such as `"Particles/VFX/Effects/GoldCoins.pkfx"`. |
 | <code>to</code> | <code>str</code> | required | The game's effect to show in its place. |
+
+```python
+from proleak import assets
+
+coins = "Particles/VFX/Effects/GoldCoins.pkfx"
+snow = "Particles/VFX/Environment/FallingSnow.pkfx"
+assets.register(coins, snow)
+assets.swap_effect(coins, snow)
+```
 
 </details>
 
@@ -839,6 +1060,13 @@ def replace_map(model: str) -> None
 |---|---|---|---|
 | <code>model</code> | <code>str</code> | required | A model of the game, or a model or scene (a name ending `.unity`) of a [Bundle](API-Game-assets#bundle-class). |
 
+```python
+from proleak import assets
+
+arena = assets.load_bundle("art/arena.bundle")
+assets.replace_map(arena.model("assets/scenes/arena.unity"))
+```
+
 </details>
 
 ---
@@ -884,6 +1112,17 @@ def set_lighting(
 | <code>color</code> | <code>tuple[float, float, float] &#124; None</code> | <code>None</code> | The main light's colour, <code>(red,&nbsp;green,&nbsp;blue)</code> from 0 to 1. |
 | <code>intensity</code> | <code>float &#124; None</code> | <code>None</code> | The main light's intensity, 0 to 10. |
 | <code>ambient</code> | <code>tuple[float, float, float] &#124; None</code> | <code>None</code> | The ambient light's colour, <code>(red,&nbsp;green,&nbsp;blue)</code> from 0 to 1. |
+
+```python
+from proleak import assets, on
+
+@on("phase.changed")
+def mood(ev):
+    if ev.phase == "fight":
+        assets.set_lighting("night", lock=True, color=(1.0, 0.6, 0.4), intensity=1.5)
+    else:
+        assets.reset_lighting()
+```
 
 </details>
 

@@ -29,6 +29,17 @@ class Settings
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+def on_load(ctx):
+    size = ctx.settings.get("size", 1)
+    ctx.settings.set("size", min(size, 5))
+```
+
+</details>
+
 | Method | Returns | Description |
 |---|---|---|
 | <code><a href="#settings-get"><b>get</b></a>(key: str, default: object = None)</code> | <code>object</code> | Value of `key`, or `default` when there is no such setting. |
@@ -112,6 +123,17 @@ Inherits <code><a href="API-User-interface#settingbinding-class">SettingBinding<
 setting itself where the UI takes a value, such as a widget's `bind=`, and the UI follows
 every change.
 
+```python
+from proleak import on, settings, ui
+
+tint = settings.add("tint", "#9146ff", type="color", label="Tint")
+
+@on("unit.built")
+def tag(ev):
+    if ev.player.is_local:
+        ui.nameplate(ev.unit, ev.info.name, color=tint)    # follows the setting
+```
+
 </details>
 
 | Property | Type | Description |
@@ -140,6 +162,16 @@ def on_change(fn: Callable[[object], None]) -> Callable[[object], None]
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code>Callable[[object], None]</code> | required | Called as `fn(value)` with the new value. |
+
+```python
+from proleak import log, settings
+
+volume = settings.add("volume", 0.5, min=0.0, max=1.0)
+
+@volume.on_change
+def changed(value):
+    log.info(f"volume is now {value}")
+```
 
 </details>
 
@@ -202,6 +234,17 @@ in the Mods menu. Declare settings when the plugin loads (module body or `on_loa
 | <code>max</code> | <code>float &#124; None</code> | <code>None</code> | The highest number allowed. None: no bound. |
 | <code>choices</code> | <code>list[str] &#124; None</code> | <code>None</code> | The values a `"choice"` or `"multi"` setting offers, in the order the form lists them. |
 
+```python
+from proleak import settings
+
+refresh = settings.add("refresh_seconds", 60, min=10, max=600, label="Refresh every",
+                       subtitle="In seconds")
+style = settings.add("style", "small", choices=["small", "large"])
+lanes = settings.add("lanes", ["left"], choices=["left", "middle", "right"], label="Lanes")
+tint = settings.add("tint", "#9146ff", type="color", label="Tint")
+show = settings.add("show_key", "F6", type="key", label="Show key")
+```
+
 </details>
 
 ---
@@ -248,6 +291,17 @@ def set(key: str, value: object) -> None
 | <code>key</code> | <code>str</code> | required | The setting's key, as [add](API-Plugin-settings#add) declared it. |
 | <code>value</code> | <code>object</code> | required | The new value; it must fit the setting's type and bounds. |
 
+```python
+from proleak import chat, settings
+
+@chat.command("size")                   # !size 3
+def size(cmd):
+    try:
+        settings.set("size", int(cmd.args[0]))
+    except ValueError as e:
+        cmd.reply(str(e))
+```
+
 </details>
 
 ---
@@ -283,6 +337,14 @@ def on_change(fn: Callable[[str, object], None]) -> Callable[[str, object], None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code>Callable[[str, object], None]</code> | required | Called as <code>fn(key,&nbsp;value)</code> with the setting's key and its new value. |
+
+```python
+from proleak import log, settings
+
+@settings.on_change
+def changed(key, value):
+    log.info(f"{key} = {value!r}")
+```
 
 </details>
 

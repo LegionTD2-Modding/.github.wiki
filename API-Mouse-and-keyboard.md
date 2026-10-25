@@ -36,6 +36,15 @@ def click(fn: Handler | None = None, button: int = 0) -> Callable
 | <code>fn</code> | <code><a href="API#handler">Handler</a> &#124; None</code> | <code>None</code> | Called with the click's event. None: `click` returns a decorator. |
 | <code>button</code> | <code>int</code> | <code>0</code> | The mouse button: 0 left, 1 right. |
 
+```python
+from proleak import input, log
+
+@input.click(button=1)
+def right_click(ev):
+    if ev.unit is not None:
+        log.info(f"{ev.unit.name} at {ev.world_x:.0f}, {ev.world_z:.0f}")
+```
+
 </details>
 
 ---
@@ -57,6 +66,15 @@ def hover(fn: Handler) -> Handler
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code><a href="API#handler">Handler</a></code> | required | Called with the event; `ev.unit` is the unit under the cursor. |
+
+```python
+from proleak import input, ui
+
+@input.hover
+def health(ev):
+    if ev.unit is not None:
+        ui.nameplate(ev.unit, f"{ev.unit.hp:.0f} hp")
+```
 
 </details>
 
@@ -89,6 +107,14 @@ def key(
 | <code>shift</code> | <code>bool</code> | <code>False</code> | Whether Shift must be held. |
 | <code>ctrl</code> | <code>bool</code> | <code>False</code> | Whether Ctrl must be held. |
 | <code>alt</code> | <code>bool</code> | <code>False</code> | Whether Alt must be held. |
+
+```python
+from proleak import input, ui
+
+@input.key("F5", shift=True)
+def overview(ev):
+    ui.open("overview")
+```
 
 </details>
 

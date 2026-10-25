@@ -96,6 +96,21 @@ class EventExpired(ProLeakError)
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import on
+
+dead = []
+
+@on("unit.died")
+def died(ev):
+    dead.append(ev.unit)                # keep the value: ev itself expires with the handler
+```
+
+</details>
+
 <a id="notallowedhere-class"></a>
 
 <div class="api-signature" markdown="1">
@@ -108,6 +123,20 @@ class NotAllowedHere(ProLeakError, PermissionError)
 </div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>PermissionError</code>.
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, errors
+
+try:
+    chat.send("gl hf")
+except errors.NotAllowedHere:
+    chat.say("sending needs a local game")
+```
+
+</details>
 
 <a id="unknownevent-class"></a>
 
@@ -268,6 +297,21 @@ class UnitGone(ProLeakError)
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import errors
+
+def health(unit):
+    try:
+        return unit.hp
+    except errors.UnitGone:
+        return 0.0
+```
+
+</details>
+
 <a id="pluginunloaded-class"></a>
 
 <div class="api-signature" markdown="1">
@@ -280,6 +324,25 @@ class PluginUnloaded(BaseException)
 </div>
 
 Inherits <code>BaseException</code>.
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import errors, tasks
+
+def count_lines(path):
+    with open(path) as big:
+        try:
+            total = sum(1 for _ in big)
+        except errors.PluginUnloaded:
+            return                      # the file closes on the way out
+    tasks.call_soon_main(print, f"{total} lines")
+
+tasks.run_in_thread(count_lines, "history.log")
+```
+
+</details>
 
 ## Functions
 
@@ -303,6 +366,17 @@ def mapped() -> Iterator[None]
 <summary><em>Details</em></summary>
 
 Wrap direct calls into game classes from [type](API-Raw-game-access#type) in it.
+
+```python
+from proleak import advanced, errors, log
+
+SfxApi = advanced.type("Assets.Api.SfxApi")
+try:
+    with errors.mapped():
+        SfxApi.PlayUISound("goodjob")
+except errors.ProLeakError as e:
+    log.warning(e)
+```
 
 </details>
 

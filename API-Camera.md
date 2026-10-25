@@ -49,6 +49,22 @@ class Pov
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import camera, ui
+
+def from_afar(unit):
+    view = camera.third_person(unit)
+    view.distance = 12                  # from the next frame
+    view.show_unit = False
+
+ui.unit_menu.add("Follow from afar", from_afar)
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="pov-mode"></a><code><b>mode</b></code> <sub>read-only</sub> | <code>str</code> | `"first"` or `"third"`. |
@@ -100,6 +116,20 @@ def get() -> CameraDict
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import camera, chat
+
+@chat.command("where")
+def where(cmd):
+    view = camera.get()
+    cmd.reply(f"x {view['x']:.0f}, z {view['z']:.0f}, height {view['y']:.0f}")
+```
+
+</details>
+
 ---
 
 <a id="set"></a>
@@ -132,6 +162,14 @@ def set(
 | <code>pitch</code> | <code>float &#124; None</code> | <code>None</code> | How far to look down, in degrees. |
 | <code>fov</code> | <code>float &#124; None</code> | <code>None</code> | The vertical field of view, in degrees. |
 
+```python
+from proleak import camera, input
+
+@input.key("F7")
+def top_down(ev):
+    camera.set(pitch=90, fov=40)
+```
+
 </details>
 
 ---
@@ -153,6 +191,14 @@ def focus_unit(unit_id: int) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>unit_id</code> | <code>int</code> | required | The unit's id. |
+
+```python
+from proleak import camera, on
+
+@on("king.died")
+def look(ev):
+    camera.focus_unit(ev.king)
+```
 
 </details>
 
@@ -211,6 +257,23 @@ and the camera goes back to where it was.
 | <code>show_unit</code> | <code>bool</code> | <code>False</code> | Whether the unit's model stays visible. |
 | <code>look</code> | <code>tuple[float, float] &#124; None</code> | <code>None</code> | Lets the player look around within <code>(horizontal,&nbsp;vertical)</code> degrees, at most 180 each (90 is 45 each way, 0 turns an axis off). None: the view stays fixed. |
 
+```python
+from proleak import camera, input, world
+
+view = None
+
+@input.key("F8")
+def ride(ev):
+    global view
+    if view is not None and view.alive:
+        view.end()
+        return
+    you = world.player()
+    picked = you.selected() if you else []
+    if picked:
+        view = camera.pov(picked[0], offset=(0, 0.5, 0), pitch=10, look=(90, 60))
+```
+
 </details>
 
 ---
@@ -248,6 +311,12 @@ The camera looks at the unit's head (or the top of its model). With `orbit`, rea
 | <code>pitch</code> | <code>float</code> | <code>25.0</code> | How far the camera looks down, in degrees. |
 | <code>show_unit</code> | <code>bool</code> | <code>True</code> | Whether the unit's model stays visible. |
 | <code>orbit</code> | <code>bool</code> | <code>True</code> | Whether the player can turn the camera around the unit (middle mouse button) and move it closer or further (wheel). |
+
+```python
+from proleak import camera, ui
+
+ui.unit_menu.add("Follow", lambda unit: camera.third_person(unit, distance=8, pitch=30))
+```
 
 </details>
 

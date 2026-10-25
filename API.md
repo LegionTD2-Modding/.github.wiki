@@ -50,6 +50,19 @@ event. Higher `priority` runs first; ties go by plugin load order.
 | <code>pre</code> | <code>bool</code> | <code>False</code> | True runs the handler before the game acts, where it may edit fields or call `ev.cancel()`. |
 | <code>priority</code> | <code>int</code> | <code>0</code> | Higher runs first; ties go by plugin load order. |
 
+```python
+from proleak import on, ui
+
+@on("chat.received", pre=True, priority=10)
+def hide_spam(ev):
+    if "free gold" in ev.text:
+        ev.cancel()
+
+@on("wave.started")
+def announce(ev):
+    ui.toast(f"{ev.info.name} is coming", header=f"Wave {ev.wave}")
+```
+
 </details>
 
 <a id="off"></a>
@@ -69,6 +82,15 @@ def off(fn: Handler) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code><a href="#handler">Handler</a></code> | required | A handler given to [on](API#on). |
+
+```python
+from proleak import log, off, on
+
+@on("unit.built")
+def first_build(ev):
+    log.info(f"first fighter: {ev.info.name}")
+    off(first_build)                    # only the first one
+```
 
 </details>
 
@@ -92,6 +114,15 @@ class Event
 
 Read and write the event's fields as attributes (`ev.unit`, <code>ev.gold&nbsp;=&nbsp;0</code>); the events pages
 list each event's fields. The object is valid only while the handler runs.
+
+```python
+from proleak import on
+
+@on("chat.send", pre=True)
+def shout(ev):
+    if ev.text.startswith("!!"):
+        ev.text = ev.text[2:].upper()   # an editable field
+```
 
 </details>
 
@@ -121,6 +152,20 @@ def cancel() -> None
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import on
+
+@on("mercenary.buying", pre=True)
+def no_snails(ev):
+    if ev.info.name == "Snail":
+        ev.cancel()                     # the hire is never sent
+```
+
+</details>
+
 ---
 
 <a id="event-fields"></a>
@@ -133,6 +178,19 @@ def fields() -> dict[str, object]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import log, on
+
+@on("unit.died")
+def died(ev):
+    log.debug(ev.fields())              # every field, by name
+```
+
+</details>
 
 ---
 

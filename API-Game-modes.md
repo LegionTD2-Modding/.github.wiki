@@ -79,6 +79,16 @@ def basic(king_heal: float = 0.0) -> Bot
 |---|---|---|---|
 | <code>king_heal</code> | <code>float</code> | <code>0.0</code> | The share of its king's life, 0 to 1, a wave may take before the bot buys King Regen; 0 heals after any loss. |
 
+```python
+from proleak import modes
+
+@modes.mode("versus", title="Versus", subtitle="Two bots that heal late.")
+def setup(game):
+    game.lanes[1].human()
+    for slot in (5, 6):
+        game.lanes[slot].bot(modes.bots.basic(king_heal=0.2))
+```
+
 </details>
 
 <a id="lane-class"></a>
@@ -91,6 +101,21 @@ class Lane
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+@modes.mode("solo", title="Solo", subtitle="One lane against one bot.")
+def setup(game):
+    game.lanes[1].human()
+    game.lanes[5].bot(modes.bots.basic())
+    game.lanes[6].idle()
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -185,6 +210,21 @@ class Player
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+@modes.on("wave.ended")
+def bonus(ev):
+    for player in ev.game.players:
+        player.gold += 10
+        player.mythium += 5
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="player-slot"></a><code><b>slot</b></code> <sub>read-only</sub> | <code>int</code> | Its slot, 1 to 8. |
@@ -204,6 +244,20 @@ class Unit
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+@modes.on("unit.spawned")
+def weaker(ev):
+    if ev.type == "crab_unit_id":
+        ev.unit.life = ev.unit.life / 2
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -244,6 +298,16 @@ def order_move(x: float, z: float) -> None
 | <code>x</code> | <code>float</code> | required | The map point's x. |
 | <code>z</code> | <code>float</code> | required | The map point's z. |
 
+```python
+from proleak import modes
+
+@modes.on("unit.spawned")
+def march(ev):
+    if ev.type == "crab_unit_id":
+        ev.unit.controlled = True       # follows the mode's orders only
+        ev.unit.order_move(40, 20)
+```
+
 </details>
 
 ---
@@ -265,6 +329,16 @@ def order_attack(target: Unit) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>target</code> | <code><a href="#unit-class">Unit</a></code> | required | A server [Unit](API-Game-modes#unit-class) of the game. |
+
+```python
+from proleak import modes
+
+@modes.on("unit.spawned")
+def focus(ev):
+    targets = ev.game.units(type="peewee_unit_id")
+    if targets:
+        ev.unit.order_attack(targets[0])
+```
 
 </details>
 
@@ -290,6 +364,15 @@ ignored.
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>target</code> | <code><a href="#unit-class">Unit</a></code> | required | A server [Unit](API-Game-modes#unit-class) of the game. |
+
+```python
+from proleak import modes
+
+@modes.on("unit.attacking", pre=True)
+def spare_workers(ev):
+    if ev.target.type == "worker_unit_id":
+        ev.unit.ignore(ev.target)
+```
 
 </details>
 
@@ -328,6 +411,20 @@ def kill() -> None
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+@modes.on("unit.spawned")
+def no_snails(ev):
+    if ev.type == "snail_unit_id":
+        ev.unit.kill()
+```
+
+</details>
+
 <a id="system-class"></a>
 
 <div class="api-signature" markdown="1">
@@ -346,6 +443,16 @@ class System
 assign a function to replace the game's rule, or None to bring it back. The [Game](API-Game-modes#game-class)
 properties list each system's policies, and the [Policies](Game-modes#policies) section of the
 Game modes guide gives each policy's arguments and answer.
+
+```python
+from proleak import modes
+
+@modes.mode("rich", title="Rich", subtitle="Double income, no banners.")
+def setup(game):
+    game.lanes[1].human()
+    game.economy.income = lambda player, income: income * 2
+    game.notices.enabled = False
+```
 
 </details>
 
@@ -371,6 +478,16 @@ class Commands
 The cheats (`-gold`, `-wave`, `-maphack`, ...) work only while the game's debug mode is on, and
 [cheats](API-Game-modes#commands-cheats) decides when that is. The [Chat commands](Game-modes#chat-commands)
 section of the Game modes guide lists every command.
+
+```python
+from proleak import modes
+
+@modes.mode("practice", title="Practice", subtitle="Cheats on, -wave off.")
+def setup(game):
+    game.lanes[1].human()
+    game.commands.cheats = "on"
+    game.commands.disable("wave")
+```
 
 </details>
 
@@ -403,6 +520,16 @@ def allow(fn: Callable[[Player], bool | None] | None) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code>Callable[[<a href="#player-class">Player</a>], bool &#124; None] &#124; None</code> | required | Called with each [Player](API-Game-modes#player-class); True or None allows the player, False refuses. None: every player may. |
+
+```python
+from proleak import modes
+
+@modes.mode("host", title="Host cheats", subtitle="Only slot 1 may cheat.")
+def setup(game):
+    game.lanes[1].human()
+    game.commands.cheats = "debug"
+    game.commands.allow(lambda player: player.slot == 1)
+```
 
 </details>
 
@@ -483,6 +610,20 @@ class Gate
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+@modes.on("wave.started")
+def sturdy_gates(ev):
+    for side in ("west", "east"):
+        ev.game.gate(side).life = 400
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -584,6 +725,15 @@ def units(
 | <code>lane</code> | <code>int &#124; None</code> | <code>None</code> | Keeps the units on this slot's lane. None: any lane. |
 | <code>type</code> | <code>str &#124; None</code> | <code>None</code> | Keeps the units of this unit type id, such as `peewee_unit_id`. None: any type. |
 
+```python
+from proleak import modes
+
+@modes.on("lane.leaked")
+def clear_lane(ev):
+    for unit in ev.game.units(lane=ev.lane):
+        unit.kill()
+```
+
 </details>
 
 ---
@@ -650,6 +800,15 @@ def random(n: int) -> int
 |---|---|---|---|
 | <code>n</code> | <code>int</code> | required | How many numbers to draw from; above 0. |
 
+```python
+from proleak import modes
+
+@modes.on("unit.spawned")
+def lucky(ev):
+    if ev.game.random(10) == 0:
+        ev.unit.life *= 2
+```
+
 </details>
 
 ---
@@ -686,6 +845,15 @@ def after(ms: int, fn: Callable[[], None]) -> int
 | <code>ms</code> | <code>int</code> | required | How long from now, in milliseconds of the server clock. |
 | <code>fn</code> | <code>Callable[[], None]</code> | required | The function to call, without arguments. |
 
+```python
+from proleak import modes
+
+@modes.on("wave.started")
+def reinforcements(ev):
+    game = ev.game
+    game.after(5000, lambda: game.spawn("peewee_unit_id", 1, 40, 60))
+```
+
 </details>
 
 ---
@@ -709,6 +877,19 @@ def every(ms: int, fn: Callable[[], None]) -> int
 | <code>ms</code> | <code>int</code> | required | The time between two calls, in milliseconds of the server clock. |
 | <code>fn</code> | <code>Callable[[], None]</code> | required | The function to call, without arguments. |
 
+```python
+from proleak import modes
+
+def pay(game):
+    for player in game.players:
+        player.gold += 1
+
+@modes.on("game.started")
+def start(ev):
+    game = ev.game
+    game.every(1000, lambda: pay(game))
+```
+
 </details>
 
 ---
@@ -730,6 +911,26 @@ def cancel(timer: int) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>timer</code> | <code>int</code> | required | The timer [after](API-Game-modes#game-after) or [every](API-Game-modes#game-every) returned. |
+
+```python
+from proleak import modes
+
+def pay(game):
+    for player in game.players:
+        player.gold += 1
+
+timer = None
+
+@modes.on("wave.started")
+def start(ev):
+    global timer
+    game = ev.game
+    timer = game.every(1000, lambda: pay(game))
+
+@modes.on("wave.ended")
+def stop(ev):
+    ev.game.cancel(timer)
+```
 
 </details>
 
@@ -755,6 +956,15 @@ def spawn(type: str, owner: int, x: float, z: float) -> Unit
 | <code>owner</code> | <code>int</code> | required | The slot that owns the unit. |
 | <code>x</code> | <code>float</code> | required | The map point's x. |
 | <code>z</code> | <code>float</code> | required | The map point's z. |
+
+```python
+from proleak import modes
+
+@modes.on("game.started")
+def guard(ev):
+    guard = ev.game.spawn("peewee_unit_id", 1, 40, 60)
+    guard.controlled = True
+```
 
 </details>
 
@@ -839,6 +1049,18 @@ and the plugin may use them while its mode plays. `play(name)` starts the mode f
 | <code>players</code> | <code>int &#124; None</code> | <code>None</code> | The players a side the mode is made for. None: it does not say. |
 | <code>assets</code> | <code>list[str] &#124; None</code> | <code>None</code> | The game's sounds, models and effects only the mode uses, as [assets.register](API-Game-assets#register) takes them. |
 
+```python
+from proleak import modes
+
+@modes.mode("half", title="Half damage", subtitle="Every hit does half its damage.")
+def setup(game):
+    game.lanes[1].human()
+    game.lanes[2].bot(modes.bots.basic())
+    game.lanes[5].idle()
+    game.lanes[6].idle()
+    game.mercenaries.enabled = False
+```
+
 </details>
 
 ---
@@ -870,6 +1092,19 @@ def on(
 | <code>pre</code> | <code>bool</code> | <code>False</code> | True runs the handler before the server acts, where it may change editable fields or cancel. |
 | <code>priority</code> | <code>int</code> | <code>0</code> | Higher runs first; ties go by plugin load order. |
 
+```python
+from proleak import modes
+
+@modes.on("unit.damaged", pre=True)
+def halve(ev):
+    ev.damage *= 0.5
+
+@modes.on("wave.ended")
+def bonus(ev):
+    for player in ev.game.players:
+        player.gold += 10
+```
+
 </details>
 
 ---
@@ -893,6 +1128,18 @@ def play(name: str) -> None
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The mode's name, as [mode](API-Game-modes#mode) registered it. |
 
+```python
+from proleak import errors, modes, ui
+
+def start():
+    try:
+        modes.play("half")
+    except errors.ModeError as e:
+        ui.toast(str(e), header="Cannot start")
+
+ui.main_menu.add("Half damage", on_click=start)
+```
+
 </details>
 
 ---
@@ -909,6 +1156,19 @@ def list_modes() -> list[dict]
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, modes
+
+@chat.command("modes")
+def show(cmd):
+    cmd.reply(", ".join(m["title"] for m in modes.list_modes()))
+```
+
+</details>
+
 ---
 
 <a id="game"></a>
@@ -921,6 +1181,23 @@ def game() -> Game
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import modes
+
+def pay():
+    for player in modes.game().players:
+        player.gold += 1
+
+@modes.on("game.started")
+def start(ev):
+    ev.game.every(1000, pay)
+```
+
+</details>
 
 ## Values
 

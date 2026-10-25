@@ -26,6 +26,17 @@ def current() -> str
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import log, plugins
+
+log.info(f"{plugins.current()} is loading")
+```
+
+</details>
+
 ---
 
 <a id="reload"></a>
@@ -39,6 +50,19 @@ def reload() -> None
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, plugins
+
+@chat.command("reload-me")
+def again(cmd):
+    plugins.reload()
+```
+
+</details>
 
 ---
 

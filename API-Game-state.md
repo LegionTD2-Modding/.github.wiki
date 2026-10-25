@@ -60,6 +60,20 @@ def local_player() -> int
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import game, log, on
+
+@on("unit.built")
+def mine(ev):
+    if ev.player == game.local_player():
+        log.info(f"you placed {ev.info.name}")
+```
+
+</details>
+
 ---
 
 <a id="unit"></a>
@@ -83,6 +97,16 @@ placed fighter and `placed` is the placed fighter for a wave fighter; both are -
 |---|---|---|---|
 | <code>unit_id</code> | <code>int</code> | required | The unit's id, as events and [units](API-Game-state#units) give it. |
 
+```python
+from proleak import game, log
+
+for u in game.units():
+    if u["wave_fighter"] >= 0:
+        fighter = game.unit(u["wave_fighter"])  # the unit fighting for it this wave
+        if fighter is not None:
+            log.info(f"{u['type']} fights at {fighter['x']:.0f}, {fighter['z']:.0f}")
+```
+
 </details>
 
 ---
@@ -97,6 +121,17 @@ def units() -> list[UnitDict]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import game
+
+mine = [u for u in game.units() if u["owner"] == game.local_player() and u["alive"]]
+```
+
+</details>
 
 ---
 
@@ -124,6 +159,18 @@ def built_for() -> str
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import game, log
+
+if game.version() != game.built_for():
+    log.warning(f"ProLeak was built for {game.built_for()}, the game is {game.version()}")
+```
+
+</details>
+
 ---
 
 <a id="available"></a>
@@ -147,6 +194,14 @@ The player can run a changed one anyway from <code>Mods&nbsp;&gt;&nbsp;Advanced&
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | An event's name (`wave_started`), an action's feature id (`actions.hire`) or a ProLeak feature (`world`, `ui`, `assets.models`). |
+
+```python
+from proleak import chat, game
+
+reason = game.available("actions.hire")
+if reason is not True:
+    chat.say(f"hiring is off: {reason}")
+```
 
 </details>
 

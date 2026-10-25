@@ -25,6 +25,25 @@ class Timer
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import on, timers, ui
+
+reminder = None
+
+@on("phase.changed")
+def remind(ev):
+    global reminder
+    if ev.phase == "build":
+        reminder = timers.after(20, lambda: ui.toast("Place your fighters"))
+    elif reminder is not None:
+        reminder.cancel()
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="timer-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that started it. |
@@ -77,6 +96,16 @@ Called with `fn`, it returns the [Timer](API-Timers#timer-class). Used as a deco
 | <code>seconds</code> | <code>float</code> | required | The time between two calls, in seconds; the first call comes `seconds` from now. |
 | <code>fn</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | The function to call, without arguments. None: `every` returns a decorator. |
 
+```python
+from proleak import timers, ui, world
+
+@timers.every(5)
+def unspent():
+    you = world.player()
+    if you is not None and you.gold >= 500:
+        ui.toast(f"{you.gold} gold unspent")
+```
+
 </details>
 
 ---
@@ -103,6 +132,14 @@ starts the timer and leaves the function as it is.
 | <code>seconds</code> | <code>float</code> | required | How long from now to call it, in seconds. |
 | <code>fn</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | The function to call, without arguments. None: `after` returns a decorator. |
 
+```python
+from proleak import on, sfx, timers
+
+@on("wave.started")
+def later(ev):
+    timers.after(10, lambda: sfx.play_ui("goodjob"))
+```
+
 </details>
 
 ---
@@ -124,6 +161,18 @@ def on_frame(fn: Callable[[], None]) -> Timer
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code>Callable[[], None]</code> | required | The function to call each frame, without arguments. |
+
+```python
+from proleak import timers, ui, world
+
+def king_health():
+    you = world.player()
+    king = you.team.king if you and you.team else None
+    if king is not None:
+        ui.nameplate(king, f"{king.hp:.0f} / {king.max_hp:.0f}")
+
+timers.on_frame(king_health)
+```
 
 </details>
 

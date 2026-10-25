@@ -37,6 +37,17 @@ def allows(capability: str) -> bool
 |---|---|---|---|
 | <code>capability</code> | <code>str</code> | required | `observe`, `actions`, `cosmetics.modify` or `raw.access`. |
 
+```python
+from proleak import chat, server
+
+@chat.command("gg")
+def good_game(cmd):
+    if server.allows("actions"):
+        chat.send("gg wp")
+    else:
+        cmd.reply("sending needs a local game")
+```
+
 </details>
 
 ---
@@ -58,6 +69,14 @@ def require(capability: str) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>capability</code> | <code>str</code> | required | `observe`, `actions`, `cosmetics.modify` or `raw.access`. |
+
+```python
+from proleak import camera, server
+
+def tour():
+    server.require("actions")           # NotAllowedHere off a local server
+    camera.set(x=40, z=60, pitch=45)
+```
 
 </details>
 

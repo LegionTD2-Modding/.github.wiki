@@ -79,6 +79,17 @@ result)` sees the return value.
 | <code>pre</code> | <code>Callable &#124; None</code> | <code>None</code> | Runs before the method as <code>pre(instance,&nbsp;args)</code>; returning False skips the method. None: no prefix. |
 | <code>post</code> | <code>Callable &#124; None</code> | <code>None</code> | Runs after the method as <code>post(instance,&nbsp;args,&nbsp;result)</code>. None: no postfix. |
 
+```python
+from proleak import advanced, log
+
+def hiring(instance, args):
+    log.debug(f"TryHireUnit{tuple(args)}")
+
+hook = advanced.patch("Assets.Api.HudApi:TryHireUnit", pre=hiring)
+...
+hook.remove()                           # or leave it to the plugin's unload
+```
+
 </details>
 
 ---
@@ -103,6 +114,14 @@ Local servers only; raises `NotAllowedHere` elsewhere.
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The class's full .NET name, such as `"Assets.Api.UnitApi"`. |
+
+```python
+from proleak import advanced, errors
+
+SfxApi = advanced.type("Assets.Api.SfxApi")
+with errors.mapped():
+    SfxApi.PlayUISound("goodjob")
+```
 
 </details>
 

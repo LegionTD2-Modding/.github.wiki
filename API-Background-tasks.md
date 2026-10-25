@@ -41,6 +41,21 @@ Pending work is cancelled when the plugin unloads, and running work receives
 | <code>*args</code> |  | any number | Passed to `fn` as its positional arguments. |
 | <code>**kwargs</code> |  | any keywords | Passed to `fn` as its keyword arguments. |
 
+```python
+import urllib.request
+
+from proleak import chat, tasks
+
+def fetch(url):
+    with urllib.request.urlopen(url, timeout=10) as reply:
+        text = reply.read().decode()
+    tasks.call_soon_main(chat.say, text)    # game calls on the main thread only
+
+@chat.command("motd")
+def motd(cmd):
+    tasks.run_in_thread(fetch, "https://example.com/motd.txt")
+```
+
 </details>
 
 ---
@@ -64,6 +79,16 @@ def call_soon_main(fn: Callable, *args) -> None
 |---|---|---|---|
 | <code>fn</code> | <code>Callable</code> | required | The function to run on the main thread. |
 | <code>*args</code> |  | any number | Passed to `fn` as its positional arguments. |
+
+```python
+from proleak import tasks, ui
+
+def crunch(numbers):
+    total = sum(n * n for n in numbers)
+    tasks.call_soon_main(ui.toast, f"done: {total}")
+
+tasks.run_in_thread(crunch, range(10_000_000))
+```
 
 </details>
 
@@ -89,6 +114,19 @@ The task is cancelled when the plugin unloads.
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>coro</code> | <code>Coroutine</code> | required | The coroutine to run, such as `fetch()` for an <code>async&nbsp;def&nbsp;fetch()</code>. |
+
+```python
+import asyncio
+
+from proleak import tasks, ui
+
+async def countdown(seconds):
+    for left in range(seconds, 0, -1):
+        tasks.call_soon_main(ui.toast, str(left), "", 1)
+        await asyncio.sleep(1)
+
+tasks.spawn(countdown(5))
+```
 
 </details>
 

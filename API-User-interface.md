@@ -239,6 +239,13 @@ def add(
 | <code>huge</code> | <code>bool</code> | <code>False</code> | True draws it as the game's large entries. |
 | <code>badge</code> | <code>str &#124; None</code> | <code>None</code> | A short text shown small beside the label. |
 
+```python
+from proleak import ui
+
+ui.main_menu.add("Overview", page="overview", badge="new")
+ui.game_menu.add("Say hi", on_click=lambda: ui.toast("hi"))
+```
+
 </details>
 
 <a id="unitmenuitem-class"></a>
@@ -321,6 +328,15 @@ entry shows for that click.
 | <code>on_click</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], None]</code> | required | Called with the [Unit](API-World#unit-class) the menu was opened on. |
 | <code>when</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None</code> | <code>None</code> | Called with the unit; the entry shows when it returns True. None: always. |
 | <code>alt</code> | <code>bool</code> | <code>False</code> | True shows the entry only on Alt + right-click. |
+
+```python
+from proleak import camera, ui
+
+ui.unit_menu.add("First person", lambda unit: camera.pov(unit))
+follow = ui.unit_menu.add("Follow", lambda unit: camera.third_person(unit),
+                          when=lambda unit: unit.owner is not None and unit.owner.is_local)
+follow.alt = True                       # Alt + right-click only
+```
 
 </details>
 
@@ -422,6 +438,26 @@ class Nameplate
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import on, ui
+
+@on("unit.built")
+def tag(ev):
+    if ev.player.is_local:
+        plate = ui.nameplate(ev.unit, "new", color="#33ff33")
+        plate.set_style(size=1.5)
+
+@on("wave.started")
+def retag(ev):
+    for plate in ui.nameplates():
+        plate.set_text(f"wave {ev.wave}")
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -553,6 +589,19 @@ def state(value: object) -> State
 |---|---|---|---|
 | <code>value</code> | <code>object</code> | required | The value it starts with. |
 
+```python
+from proleak import ui
+
+speed = ui.state(2.0)
+
+def reset():
+    speed.value = 2.0                   # the slider follows
+
+@ui.page("options")
+def options(p):
+    p.add(ui.slider("Speed", 1, 5, step=0.5, bind=speed), ui.button("Reset", on_click=reset))
+```
+
 </details>
 
 ---
@@ -574,6 +623,16 @@ def setting(key: str) -> SettingBinding
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>key</code> | <code>str</code> | required | The setting's key, as [settings.add](API-Plugin-settings#add) declared it. |
+
+```python
+from proleak import settings, ui
+
+settings.add("enabled", True, label="Show names")
+
+@ui.page("options")
+def options(p):
+    p.add(ui.toggle("Show names", bind=ui.setting("enabled")))
+```
 
 </details>
 
@@ -649,6 +708,18 @@ def button(
 | <code>style</code> | <code>str</code> | <code>'standard'</code> | `standard`, `emphasized` or `text` (the game's menu buttons), or `small` (a compact button for lists). |
 | <code>tone</code> | <code>str &#124; None</code> | <code>None</code> | A small button's tone: `primary` (the game's gold button, for the main action), `quiet` (dimmed, for secondary actions) or `danger` (red, for an action that removes something). None: the plain small button. |
 
+```python
+from proleak import ui
+
+def save():
+    ui.toast("Saved")
+
+@ui.page("tools")
+def tools(p):
+    p.add(ui.button("Save", on_click=save, style="emphasized"),
+          ui.button("Close", on_click=lambda: ui.close("tools"), style="small", tone="quiet"))
+```
+
 </details>
 
 ---
@@ -676,6 +747,14 @@ def toggle(
 | <code>label</code> | <code>str</code> | required | The text shown beside the control. |
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[bool], None] &#124; None</code> | <code>None</code> | Called with the new value (True or False) when the player changes it. |
+
+```python
+from proleak import log, ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.toggle("Sounds", on_change=lambda value: log.info(f"sounds: {value}")))
+```
 
 </details>
 
@@ -711,6 +790,14 @@ def slider(
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[float], None] &#124; None</code> | <code>None</code> | Called with the new value (a number) when the player changes it. |
 
+```python
+from proleak import ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.slider("Size", 0.5, 3, step=0.1, bind=ui.setting("size")))
+```
+
 </details>
 
 ---
@@ -740,6 +827,14 @@ def choice(
 | <code>options</code> | <code>list[str]</code> | required | The options, as strings. |
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the chosen option) when the player changes it. |
+
+```python
+from proleak import ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.choice("Mode", ["fast", "full"], on_change=lambda mode: ui.toast(f"Mode: {mode}")))
+```
 
 </details>
 
@@ -772,6 +867,14 @@ def multi(
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[list[str]], None] &#124; None</code> | <code>None</code> | Called with the new value (the list of ticked options) when the player changes it. |
 
+```python
+from proleak import ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.multi("Lanes", ["left", "middle", "right"], bind=ui.setting("lanes")))
+```
+
 </details>
 
 ---
@@ -800,6 +903,14 @@ def key(
 | <code>label</code> | <code>str</code> | required | The text shown beside the control. |
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the key's Unity name) when the player changes it. |
+
+```python
+from proleak import ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.key("Show key", bind=ui.setting("show_key")))
+```
 
 </details>
 
@@ -830,6 +941,14 @@ def color(
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (`#rrggbb`) when the player changes it. |
 
+```python
+from proleak import ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.color("Tint", bind=ui.setting("tint")))
+```
+
 </details>
 
 ---
@@ -857,6 +976,14 @@ def input(
 | <code>label</code> | <code>str</code> | required | The text shown beside the control. |
 | <code>bind</code> | <code><a href="#state-class">State</a> &#124; <a href="#settingbinding-class">SettingBinding</a> &#124; None</code> | <code>None</code> | A [state](API-User-interface#state) or [setting](API-User-interface#setting) the control shows and sets. None: it holds its own value. |
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the text) when the player changes it. |
+
+```python
+from proleak import chat, ui
+
+@ui.page("options")
+def options(p):
+    p.add(ui.input("Say", on_change=chat.say))
+```
 
 </details>
 
@@ -903,6 +1030,17 @@ def row(*widgets: Widget, align: str = 'start') -> Widget
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
 | <code>align</code> | <code>str</code> | <code>'start'</code> | `"start"` lines them up from the left, `"end"` against the right, `"split"` from the left with the last one against the right. |
 
+```python
+from proleak import ui, world
+
+@ui.page("stats")
+def stats(p):
+    you = world.player()
+    p.add(ui.row(ui.text(f"{you.gold if you else 0} gold"),
+                 ui.button("Refresh", on_click=lambda: ui.refresh("stats"), style="small"),
+                 align="split"))
+```
+
 </details>
 
 ---
@@ -947,6 +1085,15 @@ def group(*widgets: Widget) -> Widget
 |---|---|---|---|
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
 
+```python
+from proleak import ui
+
+@ui.page("history")
+def history(p):
+    p.add(ui.group(ui.heading("Wave 5"), ui.text("Leaked 12%")),
+          ui.group(ui.heading("Wave 6"), ui.text("Held")))
+```
+
 </details>
 
 ---
@@ -969,6 +1116,14 @@ def table(headers: list[str], rows: list[list[str]]) -> Widget
 |---|---|---|---|
 | <code>headers</code> | <code>list[str]</code> | required | The column headings. |
 | <code>rows</code> | <code>list[list[str]]</code> | required | The rows, each a list of cells, as strings. |
+
+```python
+from proleak import data, ui
+
+@ui.page("waves")
+def waves(p):
+    p.add(ui.table(["Wave", "Name", "Units"], [[w.number, w.name, w.count] for w in data.waves()]))
+```
 
 </details>
 
@@ -1009,6 +1164,16 @@ def entry(
 | <code>author</code> | <code>str &#124; None</code> | <code>None</code> | Closes the entry as "By author"; None leaves it out. |
 | <code>version</code> | <code>str &#124; None</code> | <code>None</code> | Added as "(vversion)" after the author. |
 
+```python
+from proleak import ui
+
+@ui.page("saves")
+def saves(p):
+    for name in ("first", "second"):
+        p.add(ui.entry(name.title(), "Saved after wave 10", badge="ok", tone="good",
+                       buttons=[("Load", lambda n=name: ui.toast(f"Loading {n}"), "primary")]))
+```
+
 </details>
 
 ---
@@ -1025,6 +1190,19 @@ def settings_form() -> list[Widget]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import ui
+
+@ui.page("settings", title="My plugin")
+def settings_page(p):
+    p.add(ui.heading("Settings"), *ui.settings_form())
+```
+
+</details>
 
 ---
 
@@ -1046,6 +1224,15 @@ def tab(label: str, *widgets: Widget) -> Widget
 |---|---|---|---|
 | <code>label</code> | <code>str</code> | required | The tab's title. |
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The tab's content. |
+
+```python
+from proleak import ui
+
+@ui.page("stats")
+def stats(p):
+    p.tabs(ui.tab("Waves", ui.text("Nothing leaked yet")),
+           ui.tab("Settings", *ui.settings_form()))
+```
 
 </details>
 
@@ -1070,6 +1257,19 @@ def page(name: str, title: str | None = None) -> Callable[[Builder], Builder]
 | <code>name</code> | <code>str</code> | required | The page's name within the plugin; registering it again replaces its builder. |
 | <code>title</code> | <code>str &#124; None</code> | <code>None</code> | The title the page shows. None: `name`. |
 
+```python
+from proleak import ui, world
+
+@ui.page("overview", title="Overview")
+def overview(p):
+    you = world.player()
+    p.add(ui.heading("Your lane"),
+          ui.text(f"{you.value} value" if you else "Not in a game"),
+          ui.button("Refresh", on_click=lambda: ui.refresh("overview")))
+
+ui.main_menu.add("Overview", page="overview")
+```
+
 </details>
 
 ---
@@ -1092,6 +1292,14 @@ def open(name: str) -> None
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The page's name, as [page](API-User-interface#page) registered it. |
 
+```python
+from proleak import input, ui
+
+@input.key("F6")
+def show(ev):
+    ui.open("overview")
+```
+
 </details>
 
 ---
@@ -1113,6 +1321,14 @@ def refresh(name: str) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The page's name, as [page](API-User-interface#page) registered it. |
+
+```python
+from proleak import on, ui
+
+@on("wave.ended")
+def update(ev):
+    ui.refresh("overview")              # does nothing while it is closed
+```
 
 </details>
 
@@ -1166,6 +1382,16 @@ def popup(
 | <code>buttons</code> | <code>tuple[str, ...]</code> | <code>('OK',)</code> | The buttons' labels, in order. |
 | <code>on_result</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the clicked button's label. None: nothing is called. |
 
+```python
+from proleak import ui
+
+def answered(label):
+    if label == "Yes":
+        ui.toast("Cleared")
+
+ui.popup("Reset?", "Clear all names?", buttons=("Yes", "No"), on_result=answered)
+```
+
 </details>
 
 ---
@@ -1189,6 +1415,14 @@ def toast(text: str, header: str = '', seconds: float = 4) -> None
 | <code>text</code> | <code>str</code> | required | The notification's text. |
 | <code>header</code> | <code>str</code> | <code>''</code> | A title above the text; empty shows none. |
 | <code>seconds</code> | <code>float</code> | <code>4</code> | How long it shows. |
+
+```python
+from proleak import on, ui
+
+@on("wave.started")
+def announce(ev):
+    ui.toast(ev.info.name, header=f"Wave {ev.wave}", seconds=6)
+```
 
 </details>
 
@@ -1216,6 +1450,17 @@ def panel(name: str, html: str, css: str = '', anchor: str = 'top-right') -> Pan
 | <code>css</code> | <code>str</code> | <code>''</code> | CSS for the panel's HTML. |
 | <code>anchor</code> | <code>str</code> | <code>'top-right'</code> | Where it sits: `top-left`, `top-right`, `bottom-left`, `bottom-right` or `center`. |
 
+```python
+from proleak import ui
+
+hud = ui.panel("score", '<b>Score</b> <button data-proleak-evt="reset">Reset</button>',
+               css="button { color: gold; }", anchor="top-left")
+
+@ui.on_js("reset")
+def reset(data):
+    hud.send("score", 0)
+```
+
 </details>
 
 ---
@@ -1239,6 +1484,14 @@ def on_js(evt: str, fn: Callable[[object], None] | None = None) -> Callable
 | <code>evt</code> | <code>str</code> | required | The event's name, as the panel's `data-proleak-evt` or a script sends it. |
 | <code>fn</code> | <code>Callable[[object], None] &#124; None</code> | <code>None</code> | Called with the event's data. None: `on_js` returns a decorator. |
 
+```python
+from proleak import log, ui
+
+@ui.on_js("picked")
+def picked(data):
+    log.info(f"the panel sent {data}")
+```
+
 </details>
 
 ---
@@ -1260,6 +1513,12 @@ def script(path: str) -> ScriptHandle
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The `.js` file's path in the plugin's folder. |
+
+```python
+from proleak import ui
+
+overlay = ui.script("ui/overlay.js")    # a file of the plugin's folder
+```
 
 </details>
 
@@ -1299,6 +1558,15 @@ fighting for a placed fighter in a wave counts as that fighter.
 | <code>name_suffix</code> | <code>bool</code> | <code>False</code> | True also shows the text in brackets after the unit's name when the player selects it. |
 | <code>spacing</code> | <code>float &#124; <a href="#settingbinding-class">SettingBinding</a></code> | <code>16</code> | The gap between the top of the health bar and the bottom of the label, in the bar's own pixels (negative moves it down onto the bar), or a [setting](API-User-interface#setting) it follows. |
 
+```python
+from proleak import on, ui
+
+@on("unit.built")
+def tier(ev):
+    if ev.player.is_local:
+        ui.nameplate(ev.unit, f"T{ev.info.tier}", color="#ffd700", name_suffix=True)
+```
+
 </details>
 
 ---
@@ -1320,6 +1588,15 @@ def nameplates(unit: int | None = None) -> list[Nameplate]
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>unit</code> | <code>int &#124; None</code> | <code>None</code> | A unit's id. None: every label of the plugin. |
+
+```python
+from proleak import on, ui
+
+@on("wave.ended")
+def clear(ev):
+    for plate in ui.nameplates():
+        plate.remove()
+```
 
 </details>
 
@@ -1352,6 +1629,14 @@ def world_text(
 | <code>text</code> | <code>str</code> | required | The label's text. |
 | <code>color</code> | <code>str &#124; None</code> | <code>None</code> | Its colour as `"#rrggbb"`. None: white. |
 | <code>size</code> | <code>float</code> | <code>1.0</code> | Its size against the default. |
+
+```python
+from proleak import on, ui
+
+@on("ping.received")
+def label(ev):
+    ui.world_text(ev.x, ev.z, ev.player.name, color="#ffd700")
+```
 
 </details>
 

@@ -41,6 +41,18 @@ def build(builder_unit: int, unit_type: str, x: float, z: float) -> bool
 | <code>x</code> | <code>float</code> | required | The map point's x, on your grid. |
 | <code>z</code> | <code>float</code> | required | The map point's z, on your grid. |
 
+```python
+from proleak import actions, chat, world
+
+@chat.command("peewee")                 # !peewee x z
+def peewee(cmd):
+    you = world.player()
+    selected = you.selected() if you else []
+    x, z = float(cmd.args[0]), float(cmd.args[1])
+    if not selected or not actions.build(selected[0], "peewee_unit_id", x, z):
+        cmd.reply("not placed")
+```
+
 </details>
 
 ---
@@ -65,6 +77,17 @@ def train(unit: int, unit_type: str) -> bool
 | <code>unit</code> | <code>int</code> | required | The id of your unit that trains workers, as its panel offers them. |
 | <code>unit_type</code> | <code>str</code> | required | The worker's unit type id, such as `worker_unit_id`. |
 
+```python
+from proleak import actions, input, world
+
+@input.key("W", ctrl=True)
+def train_worker(ev):
+    you = world.player()
+    for unit in you.selected() if you else []:
+        if actions.train(unit, "worker_unit_id"):
+            break
+```
+
 </details>
 
 ---
@@ -87,6 +110,17 @@ def hire(unit: int, unit_type: str) -> bool
 |---|---|---|---|
 | <code>unit</code> | <code>int</code> | required | The id of your king or barracks. |
 | <code>unit_type</code> | <code>str</code> | required | The mercenary's unit type id, such as `snail_unit_id`. |
+
+```python
+from proleak import actions, chat, world
+
+@chat.command("snail")
+def snail(cmd):
+    you = world.player()
+    king = you.team.king if you else None
+    if king is None or not actions.hire(king, "snail_unit_id"):
+        cmd.reply("no snail hired")
+```
 
 </details>
 
@@ -111,6 +145,16 @@ def upgrade(upgrade_id: str, level: int) -> bool
 |---|---|---|---|
 | <code>upgrade_id</code> | <code>str</code> | required | The upgrade's id, such as `king_attack_research_id` or `upgrade_supply_research_id`. |
 | <code>level</code> | <code>int</code> | required | The level the upgrade reaches. |
+
+```python
+from proleak import actions, chat, world
+
+@chat.command("regen")
+def regen(cmd):
+    you = world.player()
+    if you is not None:
+        actions.upgrade("king_regen_research_id", you.king_upgrades["regen"] + 1)
+```
 
 </details>
 

@@ -28,6 +28,16 @@ class Logger
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+def on_load(ctx):
+    ctx.log.info(f"loaded from {ctx.dir}")
+```
+
+</details>
+
 | Method | Returns | Description |
 |---|---|---|
 | <code><a href="#logger-debug"><b>debug</b></a>(message: object)</code> | <code>None</code> | Log at debug level as this logger's plugin. |

@@ -36,6 +36,19 @@ def names() -> list[str]
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, sfx
+
+@chat.command("sounds")
+def sounds(cmd):
+    cmd.reply(", ".join(sfx.names()))
+```
+
+</details>
+
 ---
 
 <a id="play_ui"></a>
@@ -55,6 +68,14 @@ def play_ui(name: str) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [names](API-Sounds#names), such as `"goodjob"`. |
+
+```python
+from proleak import on, sfx
+
+@on("wave.ended")
+def done(ev):
+    sfx.play_ui("goodjob")
+```
 
 </details>
 
@@ -78,6 +99,15 @@ def announce(name: str) -> None
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [names](API-Sounds#names), such as `"goodjob"`. |
 
+```python
+from proleak import on, sfx
+
+@on("phase.changed")
+def fight(ev):
+    if ev.phase == "fight":
+        sfx.announce("round-start")
+```
+
 </details>
 
 ---
@@ -99,6 +129,15 @@ def play_global(path: str) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | A path in the game's sound bank, such as `"Sounds/Effects/GoldCoins"`. |
+
+```python
+from proleak import on, sfx
+
+@on("mercenary.sent")
+def coins(ev):
+    if ev.player.is_local:
+        sfx.play_global("Sounds/Effects/GoldCoins")
+```
 
 </details>
 
@@ -124,6 +163,14 @@ def play_at(path: str, x: float, z: float) -> None
 | <code>x</code> | <code>float</code> | required | The map point's x. |
 | <code>z</code> | <code>float</code> | required | The map point's z. |
 
+```python
+from proleak import on, sfx
+
+@on("ping.received")
+def ping(ev):
+    sfx.play_at("Sounds/Effects/GoldCoins", ev.x, ev.z)
+```
+
 </details>
 
 ---
@@ -147,6 +194,15 @@ def play_from(path: str, unit: Unit | int) -> None
 | <code>path</code> | <code>str</code> | required | A path in the game's sound bank, such as `"Sounds/Effects/GoldCoins"`. |
 | <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int</code> | required | The unit, as a [Unit](API-World#unit-class) or its id. |
 
+```python
+from proleak import on, sfx
+
+@on("unit.upgraded")
+def upgraded(ev):
+    if ev.player.is_local:
+        sfx.play_from("Sounds/Effects/GoldCoins", ev.unit)
+```
+
 </details>
 
 ---
@@ -168,6 +224,15 @@ def what(unit: Unit | int) -> None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int</code> | required | The unit, as a [Unit](API-World#unit-class) or its id. |
+
+```python
+from proleak import input, sfx
+
+@input.hover
+def greet(ev):
+    if ev.unit is not None:
+        sfx.what(ev.unit)
+```
 
 </details>
 

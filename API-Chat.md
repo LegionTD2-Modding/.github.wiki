@@ -25,6 +25,19 @@ class Command
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat
+
+@chat.command("echo")                   # !echo a b c
+def echo(cmd):
+    cmd.reply(f"{cmd.name}: {len(cmd.args)} words, {cmd.raw!r}")
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="command-name"></a><code><b>name</b></code> | <code>str</code> | The command's name, without the prefix. |
@@ -50,14 +63,18 @@ def reply(text: str, color: str | None = None) -> None
 <details class="api-details" markdown="1">
 <summary><em>Details</em></summary>
 
-Args:
-    text: The line to show.
-    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
-
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>text</code> | <code>str</code> | required | The line to show. |
 | <code>color</code> | <code>str &#124; None</code> | <code>None</code> | The line's colour as `"#rrggbb"`. None: the chat's normal colour. |
+
+```python
+from proleak import chat
+
+@chat.command("ping")
+def ping(cmd):
+    cmd.reply("pong", color="#33ff33")
+```
 
 </details>
 
@@ -94,18 +111,27 @@ Use as `@chat.command("hello")` or <code>chat.command("hello",&nbsp;fn)</code>. 
 [Command](API-Chat#command-class). When two plugins register the same name, the first keeps `!name` and
 both stay reachable as <code>!&lt;plugin&nbsp;id&gt;:name</code>.
 
-Args:
-    name: The command's name without its prefix: a to z, 0 to 9, `_` and `-`, at most 32
-        characters.
-    fn: Called with a [Command](API-Chat#command-class) each time the player types it. None:
-        `command` returns a decorator.
-    send: True sends the message on to the server as typed; False keeps it on this client.
-
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The command's name without its prefix: a to z, 0 to 9, `_` and `-`, at most 32 characters. |
 | <code>fn</code> | <code>Callable[[<a href="#command-class">Command</a>], None] &#124; None</code> | <code>None</code> | Called with a [Command](API-Chat#command-class) each time the player types it. None: `command` returns a decorator. |
 | <code>send</code> | <code>bool</code> | <code>False</code> | True sends the message on to the server as typed; False keeps it on this client. |
+
+```python
+from proleak import chat, world
+
+@chat.command("value")
+def value(cmd):
+    you = world.player()
+    if you is None:
+        cmd.reply("not in a game")
+        return
+    cmd.reply(f"value {you.value}, {len(you.fighters())} fighters")
+
+@chat.command("gl", send=True)          # teammates see "!gl" too
+def good_luck(cmd):
+    cmd.reply("sent")
+```
 
 </details>
 
@@ -125,14 +151,19 @@ def say(text: str, color: str | None = None) -> None
 <details class="api-details" markdown="1">
 <summary><em>Details</em></summary>
 
-Args:
-    text: The line to show.
-    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
-
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>text</code> | <code>str</code> | required | The line to show. |
 | <code>color</code> | <code>str &#124; None</code> | <code>None</code> | The line's colour as `"#rrggbb"`. None: the chat's normal colour. |
+
+```python
+from proleak import chat, on
+
+@on("player.leaked")
+def leaked(ev):
+    if ev.player.is_local and ev.percent > 0:
+        chat.say(f"You leaked {ev.percent:.0f}% of wave {ev.wave}", color="#ff5555")
+```
 
 </details>
 
@@ -152,12 +183,17 @@ def send(text: str) -> None
 <details class="api-details" markdown="1">
 <summary><em>Details</em></summary>
 
-Args:
-    text: The message, as the player would type it.
-
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>text</code> | <code>str</code> | required | The message, as the player would type it. |
+
+```python
+from proleak import chat, on
+
+@on("game.ended")
+def good_game(ev):
+    chat.send("gg")
+```
 
 </details>
 

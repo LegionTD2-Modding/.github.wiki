@@ -33,6 +33,21 @@ class Area
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, world
+
+@chat.command("left")
+def left(cmd):
+    you = world.player()
+    if you is not None:
+        cmd.reply(f"{len(you.lane.units(kind='wave'))} wave units on your lane")
+```
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
 | <a id="area-name"></a><code><b>name</b></code> | <code>str</code> | Its name, such as <code>lane&nbsp;1</code>. |
@@ -61,6 +76,16 @@ def contains(x: float, z: float) -> bool
 |---|---|---|---|
 | <code>x</code> | <code>float</code> | required | The map point's x. |
 | <code>z</code> | <code>float</code> | required | The map point's z. |
+
+```python
+from proleak import on, ui, world
+
+@on("ping.received")
+def pinged(ev):
+    you = world.player()
+    if you is not None and you.lane.contains(ev.x, ev.z):
+        ui.toast(f"{ev.player.name} pinged your lane")
+```
 
 </details>
 
@@ -96,6 +121,20 @@ class Unit
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import log, on
+
+@on("unit.built")
+def built(ev):
+    u = ev.unit
+    log.info(f"{u.name} ({u.legion}, tier {u.tier}): {u.hp:.0f}/{u.max_hp:.0f} at {u.x:.0f}, {u.z:.0f}")
+```
+
+</details>
 
 | Property | Type | Description |
 |---|---|---|
@@ -217,6 +256,16 @@ def fighters(**filters) -> list[Unit]
 |---|---|---|---|
 | <code>**filters</code> |  | any keywords | Any filters of [units](API-World#units), as keywords. |
 
+```python
+from proleak import chat, world
+
+@chat.command("peewees")
+def peewees(cmd):
+    you = world.player()
+    if you is not None:
+        cmd.reply(f"{len(you.fighters(name='Peewee'))} Peewees, {len(you.fighters(tier=6))} tier 6")
+```
+
 </details>
 
 ---
@@ -253,6 +302,16 @@ def mercenaries_sent(wave: int | None = None) -> list[UnitInfo]
 |---|---|---|---|
 | <code>wave</code> | <code>int &#124; None</code> | <code>None</code> | The wave's number. None: every wave, in order. |
 
+```python
+from proleak import log, on, world
+
+@on("wave.ended")
+def sent(ev):
+    you = world.player()
+    if you is not None:
+        log.info(", ".join(m.name for m in you.mercenaries_sent(ev.wave)))
+```
+
 </details>
 
 ---
@@ -276,6 +335,17 @@ def mercenaries_received(wave: int | None = None) -> list[UnitInfo]
 |---|---|---|---|
 | <code>wave</code> | <code>int &#124; None</code> | <code>None</code> | The wave's number. None: every wave, in order. |
 
+```python
+from proleak import on, ui, world
+
+@on("wave.started")
+def incoming(ev):
+    you = world.player()
+    mercs = you.mercenaries_received(ev.wave) if you else []
+    if mercs:
+        ui.toast(", ".join(m.name for m in mercs), header="Incoming")
+```
+
 </details>
 
 ---
@@ -298,6 +368,16 @@ def leaked(wave: int | None = None) -> float
 |---|---|---|---|
 | <code>wave</code> | <code>int &#124; None</code> | <code>None</code> | The wave's number. None: the current wave. |
 
+```python
+from proleak import chat, on, world
+
+@on("wave.ended")
+def leak(ev):
+    you = world.player()
+    if you is not None and you.leaked(ev.wave) > 0:
+        chat.say(f"leaked {you.leaked(ev.wave):.0f}% of wave {ev.wave}")
+```
+
 </details>
 
 ---
@@ -313,6 +393,21 @@ def selected() -> list[Unit]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import input, log, world
+
+@input.key("I", ctrl=True)
+def inspect(ev):
+    you = world.player()
+    for u in you.selected() if you else []:
+        log.info(f"{u.name}: {u.hp:.0f} hp, buffs {u.buffs}")
+```
+
+</details>
 
 <a id="team-class"></a>
 
@@ -353,6 +448,16 @@ def leaked(wave: int | None = None) -> float
 |---|---|---|---|
 | <code>wave</code> | <code>int &#124; None</code> | <code>None</code> | The wave's number. None: the current wave. |
 
+```python
+from proleak import log, on, world
+
+@on("wave.ended")
+def team_leak(ev):
+    you = world.player()
+    if you is not None and you.team is not None:
+        log.info(f"your team leaked {you.team.leaked(ev.wave):.0f}%")
+```
+
 </details>
 
 ## Functions
@@ -376,6 +481,20 @@ def players() -> list[Player]
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, world
+
+@chat.command("eco")
+def eco(cmd):
+    for p in world.players():
+        cmd.reply(f"{p.name}: {p.gold} gold, {p.income} income, {p.workers:.1f} workers")
+```
+
+</details>
+
 ---
 
 <a id="player"></a>
@@ -398,6 +517,19 @@ Without a slot, the player this client controls (None outside a game).
 |---|---|---|---|
 | <code>slot</code> | <code>int &#124; None</code> | <code>...</code> | The player's slot, 1 to 8. Left out: the player this client controls. |
 
+```python
+from proleak import log, on, world
+
+@on("wave.ended")
+def report(ev):
+    you = world.player()                # the player this client controls
+    if you is not None:
+        log.info(f"wave {ev.wave}: {len(you.fighters())} fighters, king at {you.team.king.hp:.0f}")
+    second = world.player(2)            # None while nobody plays slot 2
+    if second is not None:
+        log.info(f"{second.name}: value {second.value}")
+```
+
 </details>
 
 ---
@@ -412,6 +544,21 @@ def teams() -> list[Team]
 ```
 
 </div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+```python
+from proleak import chat, world
+
+@chat.command("kings")
+def kings(cmd):
+    for team in world.teams():
+        if team.king is not None:
+            cmd.reply(f"team {team.id}: king at {team.king.hp:.0f}")
+```
+
+</details>
 
 ---
 
@@ -432,6 +579,15 @@ def unit(unit_id: int) -> Unit | None
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>unit_id</code> | <code>int</code> | required | The unit's id. |
+
+```python
+from proleak import chat, world
+
+@chat.command("unit")                   # !unit 41
+def show(cmd):
+    u = world.unit(int(cmd.args[0]))
+    cmd.reply(f"{u.name}: {u.hp:.0f} hp" if u else "no such unit")
+```
 
 </details>
 
@@ -483,6 +639,15 @@ def units(
 | <code>wave</code> | <code>bool &#124; None</code> | <code>None</code> | True keeps the wave's creatures only, as `kind="wave"` does. |
 | <code>near</code> | <code>tuple[float, float, float] &#124; None</code> | <code>None</code> | <code>(x,&nbsp;z,&nbsp;radius)</code>: keeps the units within `radius` of map point <code>(x,&nbsp;z)</code>. |
 | <code>where</code> | <code>Callable[[<a href="#unit-class">Unit</a>], bool] &#124; None</code> | <code>None</code> | Called with each unit the other filters kept; keeps those it returns True for. |
+
+```python
+from proleak import chat, world
+
+@chat.command("hurt")
+def hurt(cmd):
+    weak = world.units(kind="wave_fighter", owner=world.player(), where=lambda u: u.hp < u.max_hp / 2)
+    cmd.reply(", ".join(u.name for u in weak) or "nobody below half")
+```
 
 </details>
 
