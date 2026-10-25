@@ -6,6 +6,11 @@ from proleak import ui
 
 Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML panels.
 
+Pages are drawn by the game's own React and components. Everything a plugin creates is
+removed when it unloads.
+
+[Classes](#classes) | [Functions](#functions) | [Values](#values)
+
 ## Classes
 
 | Class | Description |
@@ -21,6 +26,477 @@ Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML
 | <code><a href="#panel-class"><b>Panel</b></a></code> | A raw HTML panel owned by a plugin. |
 | <code><a href="#scripthandle-class"><b>ScriptHandle</b></a></code> | A JavaScript file loaded into the game page. |
 | <code><a href="#nameplate-class"><b>Nameplate</b></a></code> | A label floating above a unit. |
+
+<a id="state-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A value widgets can bind to. Setting .value redraws the bound widgets.
+class State
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="state-value"></a><code><b>value</b></code> <sub>read-only</sub> | <code>object</code> | The value; setting it redraws the widgets bound to it. |
+
+<a id="settingbinding-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Binds a widget to one of the plugin's settings (saved, validated against
+# plugin.yml).
+class SettingBinding
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="settingbinding-key"></a><code><b>key</b></code> | <code>str</code> | The setting's key. |
+
+<a id="widget-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# One piece of a page, made by the functions of this module (text, button,
+# row, ...).
+class Widget
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+Pass widgets to `p.add(...)` in a page builder, or to a layout such as `row` or `column`.
+
+</details>
+
+<a id="page-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# What a page builder receives. Add widgets with p.add(...) or p.tabs(...).
+class Page
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="page-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that owns it. |
+| <a id="page-id"></a><code><b>id</b></code> | <code>str</code> | <code>"&lt;plugin&nbsp;id&gt;/&lt;name&gt;"</code>. |
+| <a id="page-title"></a><code><b>title</b></code> | <code>str</code> | The title shown above it. |
+| <a id="page-builder"></a><code><b>builder</b></code> | <code><a href="#builder">Builder</a></code> | The function that builds it. |
+| <a id="page-is_open"></a><code><b>is_open</b></code> | <code>bool</code> | True while the page is shown. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#page-add"><b>add</b></a>(*widgets: <a href="#widget-class">Widget</a>)</code> | <code>None</code> | Append widgets to the page. |
+| <code><a href="#page-tabs"><b>tabs</b></a>(*tabs: <a href="#widget-class">Widget</a>)</code> | <code>None</code> | A tab bar of [tab](API-User-interface#tab) widgets. |
+| <code><a href="#page-redraw"><b>redraw</b></a>()</code> | <code>None</code> | Run the builder again and send the page. |
+
+<a id="page-add"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Append widgets to the page.
+def add(*widgets: Widget) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
+
+</details>
+
+---
+
+<a id="page-tabs"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A tab bar of tab widgets.
+def tabs(*tabs: Widget) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>*tabs</code> | <code><a href="#widget-class">Widget</a></code> | any number | The [tab](API-User-interface#tab) widgets, in order. |
+
+</details>
+
+---
+
+<a id="page-redraw"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Run the builder again and send the page.
+def redraw() -> None
+```
+
+</div>
+
+<a id="menuitem-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# An entry in the main or in-game menu.
+class MenuItem
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="menuitem-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that added it. |
+| <a id="menuitem-menu"></a><code><b>menu</b></code> | <code>str</code> | `"main"` or `"game"`. |
+| <a id="menuitem-id"></a><code><b>id</b></code> | <code>str</code> | Its id. |
+| <a id="menuitem-page"></a><code><b>page</b></code> | <code>str &#124; None</code> | The page it opens, or None. |
+| <a id="menuitem-on_click"></a><code><b>on_click</b></code> | <code>Callable[[], None] &#124; None</code> | The function it calls, or None. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#menuitem-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the entry. |
+
+<a id="menuitem-remove"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Remove the entry.
+def remove() -> None
+```
+
+</div>
+
+<a id="menu-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# The main menu or the in-game menu (main_menu, game_menu).
+class Menu
+```
+
+</div>
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#menu-add"><b>add</b></a>(label: str, page: str &#124; None = None, on_click: Callable[[], None] &#124; None = None, after: str &#124; None = None, before: str &#124; None = None, huge: bool = False, badge: str &#124; None = None)</code> | <code><a href="#menuitem-class">MenuItem</a></code> | Add an entry. |
+
+<a id="menu-add"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Add an entry. Without after/before it goes at the end, before the
+# promotional slot.
+def add(
+    label: str,
+    page: str | None = None,
+    on_click: Callable[[], None] | None = None,
+    after: str | None = None,
+    before: str | None = None,
+    huge: bool = False,
+    badge: str | None = None,
+) -> MenuItem
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>label</code> | <code>str</code> | required | The entry's text. |
+| <code>page</code> | <code>str &#124; None</code> | <code>None</code> | A page of the plugin to open when clicked; give it or `on_click`. |
+| <code>on_click</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | Called without arguments when clicked. |
+| <code>after</code> | <code>str &#124; None</code> | <code>None</code> | Places the entry after the game's entry of that name (at the end when there is none). |
+| <code>before</code> | <code>str &#124; None</code> | <code>None</code> | Places the entry before the game's entry of that name. |
+| <code>huge</code> | <code>bool</code> | <code>False</code> | True draws it as the game's large entries. |
+| <code>badge</code> | <code>str &#124; None</code> | <code>None</code> | A short text shown small beside the label. |
+
+</details>
+
+<a id="unitmenuitem-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# An entry in the menu a right-click on a unit opens.
+class UnitMenuItem
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="unitmenuitem-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that added it. |
+| <a id="unitmenuitem-id"></a><code><b>id</b></code> | <code>str</code> | Its id. |
+| <a id="unitmenuitem-label"></a><code><b>label</b></code> | <code>str</code> | Its text. |
+| <a id="unitmenuitem-on_click"></a><code><b>on_click</b></code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], None]</code> | Called with the unit the menu was opened on. |
+| <a id="unitmenuitem-when"></a><code><b>when</b></code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None</code> | Decides whether it shows for a unit; None: always. |
+| <a id="unitmenuitem-alt"></a><code><b>alt</b></code> <sub>read-only</sub> | <code>bool</code> | True: the entry shows only on Alt + right-click. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#unitmenuitem-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the entry. |
+
+<a id="unitmenuitem-remove"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Remove the entry.
+def remove() -> None
+```
+
+</div>
+
+<a id="unitmenu-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# The menu a right-click on a unit opens (unit_menu).
+class UnitMenu
+```
+
+</div>
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#unitmenu-add"><b>add</b></a>(label: str, on_click: Callable[[<a href="API-World#unit-class">Unit</a>], None], when: Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None = None, alt: bool = False)</code> | <code><a href="#unitmenuitem-class">UnitMenuItem</a></code> | Add an entry to the menu a right-click on a unit opens, and return it as a [UnitMenuItem](API-User-interface#unitmenuitem-class). |
+
+<a id="unitmenu-add"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Add an entry to the menu a right-click on a unit opens, and return it as a
+# UnitMenuItem.
+def add(
+    label: str,
+    on_click: Callable[[Unit], None],
+    when: Callable[[Unit], bool] | None = None,
+    alt: bool = False,
+) -> UnitMenuItem
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+An entry whose `when` raises is left out; set `item.alt` to change `alt` later. A
+right-click on a unit opens the menu, in place of the game's ping wheel, when at least one
+entry shows for that click.
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>label</code> | <code>str</code> | required | The entry's text. |
+| <code>on_click</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], None]</code> | required | Called with the [Unit](API-World#unit-class) the menu was opened on. |
+| <code>when</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None</code> | <code>None</code> | Called with the unit; the entry shows when it returns True. None: always. |
+| <code>alt</code> | <code>bool</code> | <code>False</code> | True shows the entry only on Alt + right-click. |
+
+</details>
+
+<a id="panel-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A raw HTML panel owned by a plugin.
+class Panel
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="panel-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that owns it. |
+| <a id="panel-id"></a><code><b>id</b></code> | <code>str</code> | Its id. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#panel-send"><b>send</b></a>(evt: str, data: object = None)</code> | <code>None</code> | Deliver `evt` to this plugin's scripts (<code>api.on(evt,&nbsp;fn)</code>) and to the panel element as a `proleak` DOM event. |
+| <code><a href="#panel-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the panel now. |
+
+<a id="panel-send"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Deliver evt to this plugin's scripts (api.on(evt, fn)) and to the panel
+# element as a proleak DOM event.
+def send(evt: str, data: object = None) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>evt</code> | <code>str</code> | required | The event's name. |
+| <code>data</code> | <code>object</code> | <code>None</code> | Data that converts to JSON, handed to the handlers. |
+
+</details>
+
+---
+
+<a id="panel-remove"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Remove the panel now.
+def remove() -> None
+```
+
+</div>
+
+<a id="scripthandle-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A JavaScript file loaded into the game page.
+class ScriptHandle
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="scripthandle-owner"></a><code><b>owner</b></code> | <code>str</code> | The id of the plugin that loaded it. |
+| <a id="scripthandle-id"></a><code><b>id</b></code> | <code>str</code> | Its id. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#scripthandle-remove"><b>remove</b></a>()</code> | <code>None</code> | Unload the script (its onUnload callbacks run). |
+
+<a id="scripthandle-remove"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Unload the script (its onUnload callbacks run).
+def remove() -> None
+```
+
+</div>
+
+<a id="nameplate-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A label floating above a unit. Removed when the unit dies or is sold, or
+# the plugin unloads; alive tells whether the game still shows it.
+class Nameplate
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="nameplate-owner"></a><code><b>owner</b></code> | <code>str &#124; None</code> | The id of the plugin that owns it. |
+| <a id="nameplate-unit"></a><code><b>unit</b></code> | <code>int &#124; None</code> | The id of the unit it floats above; None for a label at a map point. |
+| <a id="nameplate-text"></a><code><b>text</b></code> | <code>str</code> | Its text. |
+| <a id="nameplate-alive"></a><code><b>alive</b></code> <sub>read-only</sub> | <code>bool</code> | False once the game or the plugin removed the label. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#nameplate-set_text"><b>set_text</b></a>(text: str)</code> | <code>None</code> | Change the label. |
+| <code><a href="#nameplate-set_style"><b>set_style</b></a>(color: str &#124; None = None, size: float &#124; None = None, spacing: float &#124; None = None)</code> | <code>None</code> | Change the color, size or spacing of the label; `None` keeps the current one. |
+| <code><a href="#nameplate-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the label now. |
+
+<a id="nameplate-set_text"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Change the label.
+def set_text(text: str) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>text</code> | <code>str</code> | required | The new text. |
+
+</details>
+
+---
+
+<a id="nameplate-set_style"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Change the color, size or spacing of the label; None keeps the current
+# one.
+def set_style(
+    color: str | None = None,
+    size: float | None = None,
+    spacing: float | None = None,
+) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>color</code> | <code>str &#124; None</code> | <code>None</code> | The colour as `"#rrggbb"`. |
+| <code>size</code> | <code>float &#124; None</code> | <code>None</code> | The size against the default. |
+| <code>spacing</code> | <code>float &#124; None</code> | <code>None</code> | The gap above the health bar, in the bar's own pixels. |
+
+</details>
+
+---
+
+<a id="nameplate-remove"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Remove the label now.
+def remove() -> None
+```
+
+</div>
 
 ## Functions
 
@@ -59,22 +535,6 @@ Game UI: menu entries, pages built from widgets, popups and toasts, and raw HTML
 | <code><a href="#nameplates"><b>nameplates</b></a>(unit: int &#124; None = None)</code> | <code>list[<a href="#nameplate-class">Nameplate</a>]</code> | The calling plugin's labels the game still shows, or only the one on `unit`. |
 | <code><a href="#world_text"><b>world_text</b></a>(x: float, z: float, text: str, color: str &#124; None = None, size: float = 1.0)</code> | <code><a href="#nameplate-class">Nameplate</a></code> | A text label at map point <code>(x,&nbsp;z)</code>. |
 
-## Values
-
-| Value | Type | Description |
-|---|---|---|
-| <code><a href="#builder"><b>Builder</b></a></code> | <code>type</code> | A page builder: it gets the [Page](API-User-interface#page-class) and adds its widgets. |
-| <code><a href="#main_menu"><b>main_menu</b></a></code> <sub>read-only</sub> | <code><a href="#menu-class">Menu</a></code> | The game's main menu. |
-| <code><a href="#game_menu"><b>game_menu</b></a></code> <sub>read-only</sub> | <code><a href="#menu-class">Menu</a></code> | The menu Escape opens in a game. |
-| <code><a href="#unit_menu"><b>unit_menu</b></a></code> <sub>read-only</sub> | <code><a href="#unitmenu-class">UnitMenu</a></code> | The menu a right-click on a unit opens. |
-
-## Detailed description
-
-Pages are drawn by the game's own React and components. Everything a plugin creates is
-removed when it unloads.
-
-## Function documentation
-
 <a id="state"></a>
 
 <div class="api-signature" markdown="1">
@@ -87,13 +547,15 @@ def state(value: object) -> State
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>value</code> | <code>object</code> | required | The value it starts with. |
 
 </details>
+
+---
 
 <a id="setting"></a>
 
@@ -107,13 +569,15 @@ def setting(key: str) -> SettingBinding
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>key</code> | <code>str</code> | required | The setting's key, as [settings.add](API-Plugin-settings#add) declared it. |
 
 </details>
+
+---
 
 <a id="text"></a>
 
@@ -127,13 +591,15 @@ def text(s: str) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>s</code> | <code>str</code> | required | The text. |
 
 </details>
+
+---
 
 <a id="heading"></a>
 
@@ -147,13 +613,15 @@ def heading(s: str) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>s</code> | <code>str</code> | required | The heading's text. |
 
 </details>
+
+---
 
 <a id="button"></a>
 
@@ -172,7 +640,7 @@ def button(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -182,6 +650,8 @@ def button(
 | <code>tone</code> | <code>str &#124; None</code> | <code>None</code> | A small button's tone: `primary` (the game's gold button, for the main action), `quiet` (dimmed, for secondary actions) or `danger` (red, for an action that removes something). None: the plain small button. |
 
 </details>
+
+---
 
 <a id="toggle"></a>
 
@@ -199,7 +669,7 @@ def toggle(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -208,6 +678,8 @@ def toggle(
 | <code>on_change</code> | <code>Callable[[bool], None] &#124; None</code> | <code>None</code> | Called with the new value (True or False) when the player changes it. |
 
 </details>
+
+---
 
 <a id="slider"></a>
 
@@ -228,7 +700,7 @@ def slider(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -240,6 +712,8 @@ def slider(
 | <code>on_change</code> | <code>Callable[[float], None] &#124; None</code> | <code>None</code> | Called with the new value (a number) when the player changes it. |
 
 </details>
+
+---
 
 <a id="choice"></a>
 
@@ -258,7 +732,7 @@ def choice(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -268,6 +742,8 @@ def choice(
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the chosen option) when the player changes it. |
 
 </details>
+
+---
 
 <a id="multi"></a>
 
@@ -287,7 +763,7 @@ def multi(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -297,6 +773,8 @@ def multi(
 | <code>on_change</code> | <code>Callable[[list[str]], None] &#124; None</code> | <code>None</code> | Called with the new value (the list of ticked options) when the player changes it. |
 
 </details>
+
+---
 
 <a id="key"></a>
 
@@ -315,7 +793,7 @@ def key(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -324,6 +802,8 @@ def key(
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the key's Unity name) when the player changes it. |
 
 </details>
+
+---
 
 <a id="color"></a>
 
@@ -342,7 +822,7 @@ def color(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -351,6 +831,8 @@ def color(
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (`#rrggbb`) when the player changes it. |
 
 </details>
+
+---
 
 <a id="input"></a>
 
@@ -368,7 +850,7 @@ def input(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -377,6 +859,8 @@ def input(
 | <code>on_change</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the new value (the text) when the player changes it. |
 
 </details>
+
+---
 
 <a id="image"></a>
 
@@ -390,13 +874,15 @@ def image(src: str) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>src</code> | <code>str</code> | required | A path of the game's UI files, such as `hud/img/icons/Gold.png`. |
 
 </details>
+
+---
 
 <a id="row"></a>
 
@@ -410,7 +896,7 @@ def row(*widgets: Widget, align: str = 'start') -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -418,6 +904,8 @@ def row(*widgets: Widget, align: str = 'start') -> Widget
 | <code>align</code> | <code>str</code> | <code>'start'</code> | `"start"` lines them up from the left, `"end"` against the right, `"split"` from the left with the last one against the right. |
 
 </details>
+
+---
 
 <a id="column"></a>
 
@@ -431,13 +919,15 @@ def column(*widgets: Widget) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
 
 </details>
+
+---
 
 <a id="group"></a>
 
@@ -451,13 +941,15 @@ def group(*widgets: Widget) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
 
 </details>
+
+---
 
 <a id="table"></a>
 
@@ -471,7 +963,7 @@ def table(headers: list[str], rows: list[list[str]]) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -479,6 +971,8 @@ def table(headers: list[str], rows: list[list[str]]) -> Widget
 | <code>rows</code> | <code>list[list[str]]</code> | required | The rows, each a list of cells, as strings. |
 
 </details>
+
+---
 
 <a id="entry"></a>
 
@@ -501,7 +995,7 @@ def entry(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 `author` and `version` close the entry as "By author (vversion)".
 
@@ -517,6 +1011,8 @@ def entry(
 
 </details>
 
+---
+
 <a id="settings_form"></a>
 
 <div class="api-signature" markdown="1">
@@ -530,6 +1026,8 @@ def settings_form() -> list[Widget]
 
 </div>
 
+---
+
 <a id="tab"></a>
 
 <div class="api-signature" markdown="1">
@@ -542,7 +1040,7 @@ def tab(label: str, *widgets: Widget) -> Widget
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -550,6 +1048,8 @@ def tab(label: str, *widgets: Widget) -> Widget
 | <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The tab's content. |
 
 </details>
+
+---
 
 <a id="page"></a>
 
@@ -563,7 +1063,7 @@ def page(name: str, title: str | None = None) -> Callable[[Builder], Builder]
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -571,6 +1071,8 @@ def page(name: str, title: str | None = None) -> Callable[[Builder], Builder]
 | <code>title</code> | <code>str &#124; None</code> | <code>None</code> | The title the page shows. None: `name`. |
 
 </details>
+
+---
 
 <a id="open"></a>
 
@@ -584,13 +1086,15 @@ def open(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The page's name, as [page](API-User-interface#page) registered it. |
 
 </details>
+
+---
 
 <a id="refresh"></a>
 
@@ -604,13 +1108,15 @@ def refresh(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The page's name, as [page](API-User-interface#page) registered it. |
 
 </details>
+
+---
 
 <a id="close"></a>
 
@@ -624,13 +1130,15 @@ def close(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The page's name, as [page](API-User-interface#page) registered it. |
 
 </details>
+
+---
 
 <a id="popup"></a>
 
@@ -649,7 +1157,7 @@ def popup(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -659,6 +1167,8 @@ def popup(
 | <code>on_result</code> | <code>Callable[[str], None] &#124; None</code> | <code>None</code> | Called with the clicked button's label. None: nothing is called. |
 
 </details>
+
+---
 
 <a id="toast"></a>
 
@@ -672,7 +1182,7 @@ def toast(text: str, header: str = '', seconds: float = 4) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -681,6 +1191,8 @@ def toast(text: str, header: str = '', seconds: float = 4) -> None
 | <code>seconds</code> | <code>float</code> | <code>4</code> | How long it shows. |
 
 </details>
+
+---
 
 <a id="panel"></a>
 
@@ -695,7 +1207,7 @@ def panel(name: str, html: str, css: str = '', anchor: str = 'top-right') -> Pan
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -705,6 +1217,8 @@ def panel(name: str, html: str, css: str = '', anchor: str = 'top-right') -> Pan
 | <code>anchor</code> | <code>str</code> | <code>'top-right'</code> | Where it sits: `top-left`, `top-right`, `bottom-left`, `bottom-right` or `center`. |
 
 </details>
+
+---
 
 <a id="on_js"></a>
 
@@ -718,7 +1232,7 @@ def on_js(evt: str, fn: Callable[[object], None] | None = None) -> Callable
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -726,6 +1240,8 @@ def on_js(evt: str, fn: Callable[[object], None] | None = None) -> Callable
 | <code>fn</code> | <code>Callable[[object], None] &#124; None</code> | <code>None</code> | Called with the event's data. None: `on_js` returns a decorator. |
 
 </details>
+
+---
 
 <a id="script"></a>
 
@@ -739,13 +1255,15 @@ def script(path: str) -> ScriptHandle
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The `.js` file's path in the plugin's folder. |
 
 </details>
+
+---
 
 <a id="nameplate"></a>
 
@@ -766,7 +1284,7 @@ def nameplate(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 Calling it again for the same unit updates that label's text and style and returns it. The
 label scales with the unit's health bar as the camera zooms. With `name_suffix`, the unit
@@ -783,6 +1301,8 @@ fighting for a placed fighter in a wave counts as that fighter.
 
 </details>
 
+---
+
 <a id="nameplates"></a>
 
 <div class="api-signature" markdown="1">
@@ -795,13 +1315,15 @@ def nameplates(unit: int | None = None) -> list[Nameplate]
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>unit</code> | <code>int &#124; None</code> | <code>None</code> | A unit's id. None: every label of the plugin. |
 
 </details>
+
+---
 
 <a id="world_text"></a>
 
@@ -821,7 +1343,7 @@ def world_text(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -833,827 +1355,14 @@ def world_text(
 
 </details>
 
-## Value documentation
+## Values
 
-<a id="builder"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A page builder: it gets the Page and adds its widgets.
-Builder = Callable[[Page], None]
-```
-
-</div>
-
-<a id="main_menu"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The game's main menu.
-main_menu: Menu  # read-only
-```
-
-</div>
-
-<a id="game_menu"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The menu Escape opens in a game.
-game_menu: Menu  # read-only
-```
-
-</div>
-
-<a id="unit_menu"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The menu a right-click on a unit opens.
-unit_menu: UnitMenu  # read-only
-```
-
-</div>
-
-<a id="state-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A value widgets can bind to. Setting .value redraws the bound widgets.
-class State
-```
-
-</div>
-
-| Property | Type | Description |
+| Value | Type | Description |
 |---|---|---|
-| <code><a href="#state-value"><b>value</b></a></code> <sub>read-only</sub> | <code>object</code> | The value; setting it redraws the widgets bound to it. |
-
-### Property documentation
-
-<a id="state-value"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The value; setting it redraws the widgets bound to it.
-value: object  # read-only
-```
-
-</div>
-
-<a id="settingbinding-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Binds a widget to one of the plugin's settings (saved, validated against
-# plugin.yml).
-class SettingBinding
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#settingbinding-key"><b>key</b></a></code> | <code>str</code> | The setting's key. |
-
-### Property documentation
-
-<a id="settingbinding-key"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The setting's key.
-key: str
-```
-
-</div>
-
-<a id="widget-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# One piece of a page, made by the functions of this module (text, button,
-# row, ...).
-class Widget
-```
-
-</div>
-
-### Detailed description
-
-Pass widgets to `p.add(...)` in a page builder, or to a layout such as `row` or `column`.
-
-<a id="page-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# What a page builder receives. Add widgets with p.add(...) or p.tabs(...).
-class Page
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#page-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that owns it. |
-| <code><a href="#page-id"><b>id</b></a></code> | <code>str</code> | <code>"&lt;plugin&nbsp;id&gt;/&lt;name&gt;"</code>. |
-| <code><a href="#page-title"><b>title</b></a></code> | <code>str</code> | The title shown above it. |
-| <code><a href="#page-builder"><b>builder</b></a></code> | <code><a href="#builder">Builder</a></code> | The function that builds it. |
-| <code><a href="#page-is_open"><b>is_open</b></a></code> | <code>bool</code> | True while the page is shown. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#page-add"><b>add</b></a>(*widgets: <a href="#widget-class">Widget</a>)</code> | <code>None</code> | Append widgets to the page. |
-| <code><a href="#page-tabs"><b>tabs</b></a>(*tabs: <a href="#widget-class">Widget</a>)</code> | <code>None</code> | A tab bar of [tab](API-User-interface#tab) widgets. |
-| <code><a href="#page-redraw"><b>redraw</b></a>()</code> | <code>None</code> | Run the builder again and send the page. |
-
-### Property documentation
-
-<a id="page-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that owns it.
-owner: str
-```
-
-</div>
-
-<a id="page-id"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# "<plugin id>/<name>".
-id: str
-```
-
-</div>
-
-<a id="page-title"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The title shown above it.
-title: str
-```
-
-</div>
-
-<a id="page-builder"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The function that builds it.
-builder: Builder
-```
-
-</div>
-
-<a id="page-is_open"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# True while the page is shown.
-is_open: bool
-```
-
-</div>
-
-### Method documentation
-
-<a id="page-add"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Append widgets to the page.
-def add(*widgets: Widget) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>*widgets</code> | <code><a href="#widget-class">Widget</a></code> | any number | The widgets, in order. |
-
-</details>
-
-<a id="page-tabs"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A tab bar of tab widgets.
-def tabs(*tabs: Widget) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>*tabs</code> | <code><a href="#widget-class">Widget</a></code> | any number | The [tab](API-User-interface#tab) widgets, in order. |
-
-</details>
-
-<a id="page-redraw"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Run the builder again and send the page.
-def redraw() -> None
-```
-
-</div>
-
-<a id="menuitem-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# An entry in the main or in-game menu.
-class MenuItem
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#menuitem-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that added it. |
-| <code><a href="#menuitem-menu"><b>menu</b></a></code> | <code>str</code> | `"main"` or `"game"`. |
-| <code><a href="#menuitem-id"><b>id</b></a></code> | <code>str</code> | Its id. |
-| <code><a href="#menuitem-page"><b>page</b></a></code> | <code>str &#124; None</code> | The page it opens, or None. |
-| <code><a href="#menuitem-on_click"><b>on_click</b></a></code> | <code>Callable[[], None] &#124; None</code> | The function it calls, or None. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#menuitem-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the entry. |
-
-### Property documentation
-
-<a id="menuitem-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that added it.
-owner: str
-```
-
-</div>
-
-<a id="menuitem-menu"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# "main" or "game".
-menu: str
-```
-
-</div>
-
-<a id="menuitem-id"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its id.
-id: str
-```
-
-</div>
-
-<a id="menuitem-page"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The page it opens, or None.
-page: str | None
-```
-
-</div>
-
-<a id="menuitem-on_click"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The function it calls, or None.
-on_click: Callable[[], None] | None
-```
-
-</div>
-
-### Method documentation
-
-<a id="menuitem-remove"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Remove the entry.
-def remove() -> None
-```
-
-</div>
-
-<a id="menu-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The main menu or the in-game menu (main_menu, game_menu).
-class Menu
-```
-
-</div>
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#menu-add"><b>add</b></a>(label: str, page: str &#124; None = None, on_click: Callable[[], None] &#124; None = None, after: str &#124; None = None, before: str &#124; None = None, huge: bool = False, badge: str &#124; None = None)</code> | <code><a href="#menuitem-class">MenuItem</a></code> | Add an entry. |
-
-### Method documentation
-
-<a id="menu-add"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Add an entry. Without after/before it goes at the end, before the
-# promotional slot.
-def add(
-    label: str,
-    page: str | None = None,
-    on_click: Callable[[], None] | None = None,
-    after: str | None = None,
-    before: str | None = None,
-    huge: bool = False,
-    badge: str | None = None,
-) -> MenuItem
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>label</code> | <code>str</code> | required | The entry's text. |
-| <code>page</code> | <code>str &#124; None</code> | <code>None</code> | A page of the plugin to open when clicked; give it or `on_click`. |
-| <code>on_click</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | Called without arguments when clicked. |
-| <code>after</code> | <code>str &#124; None</code> | <code>None</code> | Places the entry after the game's entry of that name (at the end when there is none). |
-| <code>before</code> | <code>str &#124; None</code> | <code>None</code> | Places the entry before the game's entry of that name. |
-| <code>huge</code> | <code>bool</code> | <code>False</code> | True draws it as the game's large entries. |
-| <code>badge</code> | <code>str &#124; None</code> | <code>None</code> | A short text shown small beside the label. |
-
-</details>
-
-<a id="unitmenuitem-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# An entry in the menu a right-click on a unit opens.
-class UnitMenuItem
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#unitmenuitem-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that added it. |
-| <code><a href="#unitmenuitem-id"><b>id</b></a></code> | <code>str</code> | Its id. |
-| <code><a href="#unitmenuitem-label"><b>label</b></a></code> | <code>str</code> | Its text. |
-| <code><a href="#unitmenuitem-on_click"><b>on_click</b></a></code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], None]</code> | Called with the unit the menu was opened on. |
-| <code><a href="#unitmenuitem-when"><b>when</b></a></code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None</code> | Decides whether it shows for a unit; None: always. |
-| <code><a href="#unitmenuitem-alt"><b>alt</b></a></code> <sub>read-only</sub> | <code>bool</code> | True: the entry shows only on Alt + right-click. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#unitmenuitem-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the entry. |
-
-### Property documentation
-
-<a id="unitmenuitem-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that added it.
-owner: str
-```
-
-</div>
-
-<a id="unitmenuitem-id"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its id.
-id: str
-```
-
-</div>
-
-<a id="unitmenuitem-label"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its text.
-label: str
-```
-
-</div>
-
-<a id="unitmenuitem-on_click"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Called with the unit the menu was opened on.
-on_click: Callable[[Unit], None]
-```
-
-</div>
-
-<a id="unitmenuitem-when"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Decides whether it shows for a unit; None: always.
-when: Callable[[Unit], bool] | None
-```
-
-</div>
-
-<a id="unitmenuitem-alt"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# True: the entry shows only on Alt + right-click.
-alt: bool  # read-only
-```
-
-</div>
-
-### Method documentation
-
-<a id="unitmenuitem-remove"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Remove the entry.
-def remove() -> None
-```
-
-</div>
-
-<a id="unitmenu-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The menu a right-click on a unit opens (unit_menu).
-class UnitMenu
-```
-
-</div>
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#unitmenu-add"><b>add</b></a>(label: str, on_click: Callable[[<a href="API-World#unit-class">Unit</a>], None], when: Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None = None, alt: bool = False)</code> | <code><a href="#unitmenuitem-class">UnitMenuItem</a></code> | Add an entry to the menu a right-click on a unit opens, and return it as a [UnitMenuItem](API-User-interface#unitmenuitem-class). |
-
-### Method documentation
-
-<a id="unitmenu-add"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Add an entry to the menu a right-click on a unit opens, and return it as a
-# UnitMenuItem.
-def add(
-    label: str,
-    on_click: Callable[[Unit], None],
-    when: Callable[[Unit], bool] | None = None,
-    alt: bool = False,
-) -> UnitMenuItem
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-An entry whose `when` raises is left out; set `item.alt` to change `alt` later. A
-right-click on a unit opens the menu, in place of the game's ping wheel, when at least one
-entry shows for that click.
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>label</code> | <code>str</code> | required | The entry's text. |
-| <code>on_click</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], None]</code> | required | Called with the [Unit](API-World#unit-class) the menu was opened on. |
-| <code>when</code> | <code>Callable[[<a href="API-World#unit-class">Unit</a>], bool] &#124; None</code> | <code>None</code> | Called with the unit; the entry shows when it returns True. None: always. |
-| <code>alt</code> | <code>bool</code> | <code>False</code> | True shows the entry only on Alt + right-click. |
-
-</details>
-
-<a id="panel-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A raw HTML panel owned by a plugin.
-class Panel
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#panel-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that owns it. |
-| <code><a href="#panel-id"><b>id</b></a></code> | <code>str</code> | Its id. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#panel-send"><b>send</b></a>(evt: str, data: object = None)</code> | <code>None</code> | Deliver `evt` to this plugin's scripts (<code>api.on(evt,&nbsp;fn)</code>) and to the panel element as a `proleak` DOM event. |
-| <code><a href="#panel-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the panel now. |
-
-### Property documentation
-
-<a id="panel-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that owns it.
-owner: str
-```
-
-</div>
-
-<a id="panel-id"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its id.
-id: str
-```
-
-</div>
-
-### Method documentation
-
-<a id="panel-send"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Deliver evt to this plugin's scripts (api.on(evt, fn)) and to the panel
-# element as a proleak DOM event.
-def send(evt: str, data: object = None) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>evt</code> | <code>str</code> | required | The event's name. |
-| <code>data</code> | <code>object</code> | <code>None</code> | Data that converts to JSON, handed to the handlers. |
-
-</details>
-
-<a id="panel-remove"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Remove the panel now.
-def remove() -> None
-```
-
-</div>
-
-<a id="scripthandle-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A JavaScript file loaded into the game page.
-class ScriptHandle
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#scripthandle-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that loaded it. |
-| <code><a href="#scripthandle-id"><b>id</b></a></code> | <code>str</code> | Its id. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#scripthandle-remove"><b>remove</b></a>()</code> | <code>None</code> | Unload the script (its onUnload callbacks run). |
-
-### Property documentation
-
-<a id="scripthandle-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that loaded it.
-owner: str
-```
-
-</div>
-
-<a id="scripthandle-id"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its id.
-id: str
-```
-
-</div>
-
-### Method documentation
-
-<a id="scripthandle-remove"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Unload the script (its onUnload callbacks run).
-def remove() -> None
-```
-
-</div>
-
-<a id="nameplate-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A label floating above a unit. Removed when the unit dies or is sold, or
-# the plugin unloads; alive tells whether the game still shows it.
-class Nameplate
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#nameplate-owner"><b>owner</b></a></code> | <code>str &#124; None</code> | The id of the plugin that owns it. |
-| <code><a href="#nameplate-unit"><b>unit</b></a></code> | <code>int &#124; None</code> | The id of the unit it floats above; None for a label at a map point. |
-| <code><a href="#nameplate-text"><b>text</b></a></code> | <code>str</code> | Its text. |
-| <code><a href="#nameplate-alive"><b>alive</b></a></code> <sub>read-only</sub> | <code>bool</code> | False once the game or the plugin removed the label. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#nameplate-set_text"><b>set_text</b></a>(text: str)</code> | <code>None</code> | Change the label. |
-| <code><a href="#nameplate-set_style"><b>set_style</b></a>(color: str &#124; None = None, size: float &#124; None = None, spacing: float &#124; None = None)</code> | <code>None</code> | Change the color, size or spacing of the label; `None` keeps the current one. |
-| <code><a href="#nameplate-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the label now. |
-
-### Property documentation
-
-<a id="nameplate-owner"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the plugin that owns it.
-owner: str | None
-```
-
-</div>
-
-<a id="nameplate-unit"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The id of the unit it floats above; None for a label at a map point.
-unit: int | None
-```
-
-</div>
-
-<a id="nameplate-text"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its text.
-text: str
-```
-
-</div>
-
-<a id="nameplate-alive"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# False once the game or the plugin removed the label.
-alive: bool  # read-only
-```
-
-</div>
-
-### Method documentation
-
-<a id="nameplate-set_text"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Change the label.
-def set_text(text: str) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>text</code> | <code>str</code> | required | The new text. |
-
-</details>
-
-<a id="nameplate-set_style"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Change the color, size or spacing of the label; None keeps the current
-# one.
-def set_style(
-    color: str | None = None,
-    size: float | None = None,
-    spacing: float | None = None,
-) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>color</code> | <code>str &#124; None</code> | <code>None</code> | The colour as `"#rrggbb"`. |
-| <code>size</code> | <code>float &#124; None</code> | <code>None</code> | The size against the default. |
-| <code>spacing</code> | <code>float &#124; None</code> | <code>None</code> | The gap above the health bar, in the bar's own pixels. |
-
-</details>
-
-<a id="nameplate-remove"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Remove the label now.
-def remove() -> None
-```
-
-</div>
+| <a id="builder"></a><code><b>Builder</b></code> | <code>type</code> | A page builder: it gets the [Page](API-User-interface#page-class) and adds its widgets. |
+| <a id="main_menu"></a><code><b>main_menu</b></code> <sub>read-only</sub> | <code><a href="#menu-class">Menu</a></code> | The game's main menu. |
+| <a id="game_menu"></a><code><b>game_menu</b></code> <sub>read-only</sub> | <code><a href="#menu-class">Menu</a></code> | The menu Escape opens in a game. |
+| <a id="unit_menu"></a><code><b>unit_menu</b></code> <sub>read-only</sub> | <code><a href="#unitmenu-class">UnitMenu</a></code> | The menu a right-click on a unit opens. |
 
 ---
 

@@ -6,6 +6,20 @@ from proleak import assets
 
 The game's assets as this player hears and sees them: sounds, music, models, the map, effects and lighting.
 
+A plugin plays the game's sounds and effects wherever it likes, places the game's models or its
+own (from a Unity asset bundle in its folder), puts its own sounds and models in place of the
+game's, moves, hides and resizes the map's decorations, shows a model in place of the whole map,
+and sets the lighting. The changes reach this player only.
+
+What players buy (skins, monuments, and the models, effects and sounds that come with them) is a
+cosmetic: a call that names one works on a local ProLeak server only, raises `NotAllowedHere`
+elsewhere, and what it changed goes back to the game's own as the player leaves the local game.
+What a plugin changes during a game goes back to the game's own as the player leaves that game,
+and everything it changed goes back when the plugin unloads. A plugin registers the game's
+assets it uses while it loads ([register](API-Game-assets#register)).
+
+[Classes](#classes) | [Functions](#functions)
+
 ## Classes
 
 | Class | Description |
@@ -14,6 +28,281 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code><a href="#bundle-class"><b>Bundle</b></a></code> | A Unity asset bundle of the plugin, from [load_bundle](API-Game-assets#load_bundle). |
 | <code><a href="#effect-class"><b>Effect</b></a></code> | An effect playing, from [play_effect](API-Game-assets#play_effect). |
 | <code><a href="#doodad-class"><b>Doodad</b></a></code> | One decoration of the map (a tree, a rock, a building, a light), or a model a plugin placed. |
+
+<a id="sound-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A sound file of the plugin, from load_sound.
+class Sound
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="sound-file"></a><code><b>file</b></code> | <code>str</code> | The file's path in the plugin folder. |
+| <a id="sound-path"></a><code><b>path</b></code> <sub>read-only</sub> | <code>str</code> | Where the game finds the sound once ready: any call that takes a sound path takes it. |
+| <a id="sound-state"></a><code><b>state</b></code> <sub>read-only</sub> | <code>str</code> | `"loading"`, `"ready"`, or <code>"failed:&nbsp;"</code> and the reason. A sound loads in the background. |
+
+<a id="bundle-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A Unity asset bundle of the plugin, from load_bundle.
+class Bundle
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="bundle-file"></a><code><b>file</b></code> | <code>str</code> | The file's path in the plugin folder. |
+| <a id="bundle-state"></a><code><b>state</b></code> <sub>read-only</sub> | <code>str</code> | `"loading"`, `"ready"`, or <code>"failed:&nbsp;"</code> and the reason. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#bundle-names"><b>names</b></a>()</code> | <code>list[str]</code> | The assets and scenes the bundle holds, such as `"assets/models/tower.prefab"` and `"assets/scenes/arena.unity"`; empty while it loads. |
+| <code><a href="#bundle-model"><b>model</b></a>(name: str)</code> | <code>str</code> | The path of the bundle's model `name` (one of [names](API-Game-assets#bundle-names)), for [place](API-Game-assets#place), [replace](API-Game-assets#replace) and [replace_map](API-Game-assets#replace_map). |
+
+<a id="bundle-names"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# The assets and scenes the bundle holds, such as
+# "assets/models/tower.prefab" and "assets/scenes/arena.unity"; empty while
+# it loads.
+def names() -> list[str]
+```
+
+</div>
+
+---
+
+<a id="bundle-model"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# The path of the bundle's model name (one of names), for place, replace and
+# replace_map.
+def model(name: str) -> str
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>name</code> | <code>str</code> | required | One of [names](API-Game-assets#bundle-names), such as `"assets/statue.prefab"`. |
+
+</details>
+
+<a id="effect-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# An effect playing, from play_effect.
+class Effect
+```
+
+</div>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="effect-path"></a><code><b>path</b></code> | <code>str</code> | The effect's path. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#effect-stop"><b>stop</b></a>()</code> | <code>None</code> | Ends the effect. |
+
+<a id="effect-stop"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Ends the effect.
+def stop() -> None
+```
+
+</div>
+
+<a id="doodad-class"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# One decoration of the map (a tree, a rock, a building, a light), or a
+# model a plugin placed.
+class Doodad
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+From [doodads](API-Game-assets#doodads) and [place](API-Game-assets#place). Changing a doodad
+holds it for this plugin until [reset](API-Game-assets#doodad-reset), or until the player
+leaves the game the change was made in.
+
+</details>
+
+| Property | Type | Description |
+|---|---|---|
+| <a id="doodad-path"></a><code><b>path</b></code> | <code>str</code> | Where it sits under the map's doodads, such as `"Trees/Pine_03"`; a placed model's id. |
+| <a id="doodad-x"></a><code><b>x</b></code> | <code>float</code> | Map x. |
+| <a id="doodad-y"></a><code><b>y</b></code> | <code>float</code> | Height. |
+| <a id="doodad-z"></a><code><b>z</b></code> | <code>float</code> | Map z. |
+| <a id="doodad-turn"></a><code><b>turn</b></code> | <code>float</code> | Its turn in degrees. |
+| <a id="doodad-scale"></a><code><b>scale</b></code> | <code>float</code> | Its size against its own. |
+| <a id="doodad-visible"></a><code><b>visible</b></code> | <code>bool</code> | Whether it shows. |
+| <a id="doodad-effect"></a><code><b>effect</b></code> | <code>str</code> | The effect it shows; empty for none. |
+| <a id="doodad-children"></a><code><b>children</b></code> | <code>int</code> | How many doodads sit directly under it: a group such as `"DoodadsV1/_ROCKS"` holds others (hiding it hides them all); 0 for a single model. |
+| <a id="doodad-like"></a><code><b>like</b></code> | <code>str &#124; None</code> | For a placed model: the model it shows. |
+
+| Method | Returns | Description |
+|---|---|---|
+| <code><a href="#doodad-hide"><b>hide</b></a>()</code> | <code>None</code> | It no longer shows. |
+| <code><a href="#doodad-show"><b>show</b></a>()</code> | <code>None</code> | It shows again. |
+| <code><a href="#doodad-move"><b>move</b></a>(x: float, z: float, y: float &#124; None = None)</code> | <code>None</code> | It stands at map point <code>(x,&nbsp;z)</code>, on the ground or at height `y`. |
+| <code><a href="#doodad-turn_to"><b>turn_to</b></a>(degrees: float)</code> | <code>None</code> | It faces `degrees` round the vertical axis. |
+| <code><a href="#doodad-resize"><b>resize</b></a>(scale: float)</code> | <code>None</code> | Its size against its own, above 0 and at most 10. |
+| <code><a href="#doodad-show_effect"><b>show_effect</b></a>(path: str)</code> | <code>None</code> | Its effects show the game's effect at `path` (an empty path shows none). |
+| <code><a href="#doodad-reset"><b>reset</b></a>()</code> | <code>None</code> | It looks as the game made it again; a placed model goes. |
+
+<a id="doodad-hide"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# It no longer shows.
+def hide() -> None
+```
+
+</div>
+
+---
+
+<a id="doodad-show"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# It shows again.
+def show() -> None
+```
+
+</div>
+
+---
+
+<a id="doodad-move"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# It stands at map point (x, z), on the ground or at height y.
+def move(x: float, z: float, y: float | None = None) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>x</code> | <code>float</code> | required | The map point's x. |
+| <code>z</code> | <code>float</code> | required | The map point's z. |
+| <code>y</code> | <code>float &#124; None</code> | <code>None</code> | The height. None: on the ground. |
+
+</details>
+
+---
+
+<a id="doodad-turn_to"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# It faces degrees round the vertical axis.
+def turn_to(degrees: float) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>degrees</code> | <code>float</code> | required | The direction it faces, in degrees round the vertical axis. |
+
+</details>
+
+---
+
+<a id="doodad-resize"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Its size against its own, above 0 and at most 10.
+def resize(scale: float) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>scale</code> | <code>float</code> | required | Its size against its own, above 0 and at most 10. |
+
+</details>
+
+---
+
+<a id="doodad-show_effect"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# Its effects show the game's effect at path (an empty path shows none).
+def show_effect(path: str) -> None
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>path</code> | <code>str</code> | required | A path of the game's effects, such as `"Particles/VFX/Environment/FallingSnow.pkfx"`. An empty path shows none. |
+
+</details>
+
+---
+
+<a id="doodad-reset"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# It looks as the game made it again; a placed model goes.
+def reset() -> None
+```
+
+</div>
 
 ## Functions
 
@@ -44,22 +333,6 @@ The game's assets as this player hears and sees them: sounds, music, models, the
 | <code><a href="#set_lighting"><b>set_lighting</b></a>(theme: str &#124; None = None, *, lock: bool = False, color: tuple[float, float, float] &#124; None = None, intensity: float &#124; None = None, ambient: tuple[float, float, float] &#124; None = None)</code> | <code>None</code> | Sets the map's lighting. |
 | <code><a href="#reset_lighting"><b>reset_lighting</b></a>()</code> | <code>None</code> | The game's own lighting again. |
 
-## Detailed description
-
-A plugin plays the game's sounds and effects wherever it likes, places the game's models or its
-own (from a Unity asset bundle in its folder), puts its own sounds and models in place of the
-game's, moves, hides and resizes the map's decorations, shows a model in place of the whole map,
-and sets the lighting. The changes reach this player only.
-
-What players buy (skins, monuments, and the models, effects and sounds that come with them) is a
-cosmetic: a call that names one works on a local ProLeak server only, raises `NotAllowedHere`
-elsewhere, and what it changed goes back to the game's own as the player leaves the local game.
-What a plugin changes during a game goes back to the game's own as the player leaves that game,
-and everything it changed goes back when the plugin unloads. A plugin registers the game's
-assets it uses while it loads ([register](API-Game-assets#register)).
-
-## Function documentation
-
 <a id="register"></a>
 
 <div class="api-signature" markdown="1">
@@ -74,7 +347,7 @@ def register(*paths: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 It works while the plugin loads (in its module or `on_load`). The game loads every registered
 asset ahead under a popup that reads "Loading ProLeak": at the game's start before its login,
@@ -90,6 +363,8 @@ uses with [modes.mode](API-Game-modes#mode)'s `assets`.
 
 </details>
 
+---
+
 <a id="load_sound"></a>
 
 <div class="api-signature" markdown="1">
@@ -103,7 +378,7 @@ def load_sound(file: str) -> Sound
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 The sound loads in the background; whatever it is given to do waits for it.
 
@@ -112,6 +387,8 @@ The sound loads in the background; whatever it is given to do waits for it.
 | <code>file</code> | <code>str</code> | required | The file's path in the plugin's folder, such as `"music/theme.ogg"`. |
 
 </details>
+
+---
 
 <a id="load_bundle"></a>
 
@@ -127,13 +404,15 @@ def load_bundle(file: str) -> Bundle
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>file</code> | <code>str</code> | required | The file's path in the plugin's folder, such as `"art/statues.bundle"`. |
 
 </details>
+
+---
 
 <a id="play_sound"></a>
 
@@ -152,7 +431,7 @@ def play_sound(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -161,6 +440,8 @@ def play_sound(
 | <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int &#124; None</code> | <code>None</code> | A unit to play it from, as a [Unit](API-World#unit-class) or its id. |
 
 </details>
+
+---
 
 <a id="play_effect"></a>
 
@@ -184,7 +465,7 @@ def play_effect(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -197,6 +478,8 @@ def play_effect(
 | <code>scale</code> | <code>float</code> | <code>1.0</code> | Its size against its own, above 0 and at most 10. |
 
 </details>
+
+---
 
 <a id="replace"></a>
 
@@ -211,7 +494,7 @@ def replace(path: str, source: Sound | str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 A path another plugin changed raises `ValueError` with its name.
 
@@ -221,6 +504,8 @@ A path another plugin changed raises `ValueError` with its name.
 | <code>source</code> | <code><a href="#sound-class">Sound</a> &#124; str</code> | required | A [Sound](API-Game-assets#sound-class), a model of a [Bundle](API-Game-assets#bundle-class), or another path of the game's. |
 
 </details>
+
+---
 
 <a id="replace_ui_sound"></a>
 
@@ -234,7 +519,7 @@ def replace_ui_sound(name: str, sound: Sound | str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -242,6 +527,8 @@ def replace_ui_sound(name: str, sound: Sound | str) -> None
 | <code>sound</code> | <code><a href="#sound-class">Sound</a> &#124; str</code> | required | A [Sound](API-Game-assets#sound-class), or a path of the game's sounds. |
 
 </details>
+
+---
 
 <a id="restore"></a>
 
@@ -256,13 +543,15 @@ def restore(path: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The path given to [replace](API-Game-assets#replace). |
 
 </details>
+
+---
 
 <a id="restore_ui_sound"></a>
 
@@ -276,13 +565,15 @@ def restore_ui_sound(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [sfx.names](API-Sounds#names), such as `"click"`. |
 
 </details>
+
+---
 
 <a id="changed"></a>
 
@@ -296,6 +587,8 @@ def changed() -> list[str]
 
 </div>
 
+---
+
 <a id="loaded"></a>
 
 <div class="api-signature" markdown="1">
@@ -307,6 +600,8 @@ def loaded() -> list[str]
 ```
 
 </div>
+
+---
 
 <a id="add_music"></a>
 
@@ -320,13 +615,15 @@ def add_music(sound: Sound) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>sound</code> | <code><a href="#sound-class">Sound</a></code> | required | A [Sound](API-Game-assets#sound-class) from [load_sound](API-Game-assets#load_sound). |
 
 </details>
+
+---
 
 <a id="remove_music"></a>
 
@@ -340,13 +637,15 @@ def remove_music(sound: Sound) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>sound</code> | <code><a href="#sound-class">Sound</a></code> | required | A sound given to [add_music](API-Game-assets#add_music). |
 
 </details>
+
+---
 
 <a id="play_music"></a>
 
@@ -361,13 +660,15 @@ def play_music(sound: Sound) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>sound</code> | <code><a href="#sound-class">Sound</a></code> | required | A [Sound](API-Game-assets#sound-class) from [load_sound](API-Game-assets#load_sound). Its `state` must be `ready`. |
 
 </details>
+
+---
 
 <a id="stop_music"></a>
 
@@ -379,6 +680,8 @@ def stop_music() -> None
 ```
 
 </div>
+
+---
 
 <a id="doodads"></a>
 
@@ -397,7 +700,7 @@ def doodads(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 Without `near`, every group and model under the map's doodads is listed (some 2500 on the
 Legion TD 2 map), which costs a good part of a handler's time budget: ask for the area
@@ -411,6 +714,8 @@ for one whose path is known.
 
 </details>
 
+---
+
 <a id="doodad"></a>
 
 <div class="api-signature" markdown="1">
@@ -423,13 +728,15 @@ def doodad(path: str) -> Doodad
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The doodad's path under the map's doodads, such as `"Trees/Pine_03"` (siblings of one name are `#2`, `#3`). |
 
 </details>
+
+---
 
 <a id="place"></a>
 
@@ -451,7 +758,7 @@ def place(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -463,6 +770,8 @@ def place(
 | <code>scale</code> | <code>float</code> | <code>1.0</code> | Its size against its own, above 0 and at most 10. |
 
 </details>
+
+---
 
 <a id="swap_effect"></a>
 
@@ -477,7 +786,7 @@ def swap_effect(path: str, to: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -485,6 +794,8 @@ def swap_effect(path: str, to: str) -> None
 | <code>to</code> | <code>str</code> | required | The game's effect to show in its place. |
 
 </details>
+
+---
 
 <a id="restore_effect"></a>
 
@@ -498,13 +809,15 @@ def restore_effect(path: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | The path given to [swap_effect](API-Game-assets#swap_effect). |
 
 </details>
+
+---
 
 <a id="replace_map"></a>
 
@@ -520,13 +833,15 @@ def replace_map(model: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>model</code> | <code>str</code> | required | A model of the game, or a model or scene (a name ending `.unity`) of a [Bundle](API-Game-assets#bundle-class). |
 
 </details>
+
+---
 
 <a id="restore_map"></a>
 
@@ -538,6 +853,8 @@ def restore_map() -> None
 ```
 
 </div>
+
+---
 
 <a id="set_lighting"></a>
 
@@ -558,7 +875,7 @@ def set_lighting(
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -570,6 +887,8 @@ def set_lighting(
 
 </details>
 
+---
+
 <a id="reset_lighting"></a>
 
 <div class="api-signature" markdown="1">
@@ -577,458 +896,6 @@ def set_lighting(
 ```python
 # The game's own lighting again.
 def reset_lighting() -> None
-```
-
-</div>
-
-<a id="sound-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A sound file of the plugin, from load_sound.
-class Sound
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#sound-file"><b>file</b></a></code> | <code>str</code> | The file's path in the plugin folder. |
-| <code><a href="#sound-path"><b>path</b></a></code> <sub>read-only</sub> | <code>str</code> | Where the game finds the sound once ready: any call that takes a sound path takes it. |
-| <code><a href="#sound-state"><b>state</b></a></code> <sub>read-only</sub> | <code>str</code> | `"loading"`, `"ready"`, or <code>"failed:&nbsp;"</code> and the reason. |
-
-### Property documentation
-
-<a id="sound-file"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The file's path in the plugin folder.
-file: str
-```
-
-</div>
-
-<a id="sound-path"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Where the game finds the sound once ready: any call that takes a sound
-# path takes it.
-path: str  # read-only
-```
-
-</div>
-
-<a id="sound-state"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# "loading", "ready", or "failed: " and the reason. A sound loads in the
-# background.
-state: str  # read-only
-```
-
-</div>
-
-<a id="bundle-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A Unity asset bundle of the plugin, from load_bundle.
-class Bundle
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#bundle-file"><b>file</b></a></code> | <code>str</code> | The file's path in the plugin folder. |
-| <code><a href="#bundle-state"><b>state</b></a></code> <sub>read-only</sub> | <code>str</code> | `"loading"`, `"ready"`, or <code>"failed:&nbsp;"</code> and the reason. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#bundle-names"><b>names</b></a>()</code> | <code>list[str]</code> | The assets and scenes the bundle holds, such as `"assets/models/tower.prefab"` and `"assets/scenes/arena.unity"`; empty while it loads. |
-| <code><a href="#bundle-model"><b>model</b></a>(name: str)</code> | <code>str</code> | The path of the bundle's model `name` (one of [names](API-Game-assets#bundle-names)), for [place](API-Game-assets#place), [replace](API-Game-assets#replace) and [replace_map](API-Game-assets#replace_map). |
-
-### Property documentation
-
-<a id="bundle-file"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The file's path in the plugin folder.
-file: str
-```
-
-</div>
-
-<a id="bundle-state"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# "loading", "ready", or "failed: " and the reason.
-state: str  # read-only
-```
-
-</div>
-
-### Method documentation
-
-<a id="bundle-names"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The assets and scenes the bundle holds, such as
-# "assets/models/tower.prefab" and "assets/scenes/arena.unity"; empty while
-# it loads.
-def names() -> list[str]
-```
-
-</div>
-
-<a id="bundle-model"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The path of the bundle's model name (one of names), for place, replace and
-# replace_map.
-def model(name: str) -> str
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>name</code> | <code>str</code> | required | One of [names](API-Game-assets#bundle-names), such as `"assets/statue.prefab"`. |
-
-</details>
-
-<a id="effect-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# An effect playing, from play_effect.
-class Effect
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#effect-path"><b>path</b></a></code> | <code>str</code> | The effect's path. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#effect-stop"><b>stop</b></a>()</code> | <code>None</code> | Ends the effect. |
-
-### Property documentation
-
-<a id="effect-path"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The effect's path.
-path: str
-```
-
-</div>
-
-### Method documentation
-
-<a id="effect-stop"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Ends the effect.
-def stop() -> None
-```
-
-</div>
-
-<a id="doodad-class"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# One decoration of the map (a tree, a rock, a building, a light), or a
-# model a plugin placed.
-class Doodad
-```
-
-</div>
-
-| Property | Type | Description |
-|---|---|---|
-| <code><a href="#doodad-path"><b>path</b></a></code> | <code>str</code> | Where it sits under the map's doodads, such as `"Trees/Pine_03"`; a placed model's id. |
-| <code><a href="#doodad-x"><b>x</b></a></code> | <code>float</code> | Map x. |
-| <code><a href="#doodad-y"><b>y</b></a></code> | <code>float</code> | Height. |
-| <code><a href="#doodad-z"><b>z</b></a></code> | <code>float</code> | Map z. |
-| <code><a href="#doodad-turn"><b>turn</b></a></code> | <code>float</code> | Its turn in degrees. |
-| <code><a href="#doodad-scale"><b>scale</b></a></code> | <code>float</code> | Its size against its own. |
-| <code><a href="#doodad-visible"><b>visible</b></a></code> | <code>bool</code> | Whether it shows. |
-| <code><a href="#doodad-effect"><b>effect</b></a></code> | <code>str</code> | The effect it shows; empty for none. |
-| <code><a href="#doodad-children"><b>children</b></a></code> | <code>int</code> | How many doodads sit directly under it: a group such as `"DoodadsV1/_ROCKS"` holds others (hiding it hides them all); 0 for a single model. |
-| <code><a href="#doodad-like"><b>like</b></a></code> | <code>str &#124; None</code> | For a placed model: the model it shows. |
-
-| Method | Returns | Description |
-|---|---|---|
-| <code><a href="#doodad-hide"><b>hide</b></a>()</code> | <code>None</code> | It no longer shows. |
-| <code><a href="#doodad-show"><b>show</b></a>()</code> | <code>None</code> | It shows again. |
-| <code><a href="#doodad-move"><b>move</b></a>(x: float, z: float, y: float &#124; None = None)</code> | <code>None</code> | It stands at map point <code>(x,&nbsp;z)</code>, on the ground or at height `y`. |
-| <code><a href="#doodad-turn_to"><b>turn_to</b></a>(degrees: float)</code> | <code>None</code> | It faces `degrees` round the vertical axis. |
-| <code><a href="#doodad-resize"><b>resize</b></a>(scale: float)</code> | <code>None</code> | Its size against its own, above 0 and at most 10. |
-| <code><a href="#doodad-show_effect"><b>show_effect</b></a>(path: str)</code> | <code>None</code> | Its effects show the game's effect at `path` (an empty path shows none). |
-| <code><a href="#doodad-reset"><b>reset</b></a>()</code> | <code>None</code> | It looks as the game made it again; a placed model goes. |
-
-### Detailed description
-
-From [doodads](API-Game-assets#doodads) and [place](API-Game-assets#place). Changing a doodad
-holds it for this plugin until [reset](API-Game-assets#doodad-reset), or until the player
-leaves the game the change was made in.
-
-### Property documentation
-
-<a id="doodad-path"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Where it sits under the map's doodads, such as "Trees/Pine_03"; a placed
-# model's id.
-path: str
-```
-
-</div>
-
-<a id="doodad-x"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Map x.
-x: float
-```
-
-</div>
-
-<a id="doodad-y"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Height.
-y: float
-```
-
-</div>
-
-<a id="doodad-z"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Map z.
-z: float
-```
-
-</div>
-
-<a id="doodad-turn"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its turn in degrees.
-turn: float
-```
-
-</div>
-
-<a id="doodad-scale"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its size against its own.
-scale: float
-```
-
-</div>
-
-<a id="doodad-visible"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Whether it shows.
-visible: bool
-```
-
-</div>
-
-<a id="doodad-effect"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The effect it shows; empty for none.
-effect: str
-```
-
-</div>
-
-<a id="doodad-children"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# How many doodads sit directly under it: a group such as "DoodadsV1/_ROCKS"
-# holds others (hiding it hides them all); 0 for a single model.
-children: int
-```
-
-</div>
-
-<a id="doodad-like"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# For a placed model: the model it shows.
-like: str | None
-```
-
-</div>
-
-### Method documentation
-
-<a id="doodad-hide"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# It no longer shows.
-def hide() -> None
-```
-
-</div>
-
-<a id="doodad-show"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# It shows again.
-def show() -> None
-```
-
-</div>
-
-<a id="doodad-move"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# It stands at map point (x, z), on the ground or at height y.
-def move(x: float, z: float, y: float | None = None) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>x</code> | <code>float</code> | required | The map point's x. |
-| <code>z</code> | <code>float</code> | required | The map point's z. |
-| <code>y</code> | <code>float &#124; None</code> | <code>None</code> | The height. None: on the ground. |
-
-</details>
-
-<a id="doodad-turn_to"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# It faces degrees round the vertical axis.
-def turn_to(degrees: float) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>degrees</code> | <code>float</code> | required | The direction it faces, in degrees round the vertical axis. |
-
-</details>
-
-<a id="doodad-resize"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its size against its own, above 0 and at most 10.
-def resize(scale: float) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>scale</code> | <code>float</code> | required | Its size against its own, above 0 and at most 10. |
-
-</details>
-
-<a id="doodad-show_effect"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Its effects show the game's effect at path (an empty path shows none).
-def show_effect(path: str) -> None
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-| Argument | Type | Default | Description |
-|---|---|---|---|
-| <code>path</code> | <code>str</code> | required | A path of the game's effects, such as `"Particles/VFX/Environment/FallingSnow.pkfx"`. An empty path shows none. |
-
-</details>
-
-<a id="doodad-reset"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# It looks as the game made it again; a placed model goes.
-def reset() -> None
 ```
 
 </div>

@@ -55,13 +55,12 @@ plugin unloads, everything it changed goes back to the game's own.
 
 A plugin registers every sound, model and effect of the game it uses with `register(*paths)`
 while it loads (in its module or `on_load`). ProLeak loads each one as the game loads its own on
-first use, under the game's loading popup: ProLeak's logo, "Loading ProLeak" and how many of the
-assets have loaded. At the game's start the popup comes before the game's login, which waits
-until the plugins' assets have loaded, so the main menu opens with them ready. A plugin turned on
-or reloaded from the Mods page later gets the same popup for the assets no plugin registered
-before. A game's loading screen also waits
-for every registered asset, and every sound and bundle still loading, so the plugin's first call
-with one costs nothing. A call naming a path the plugin did not register raises `ValueError`, and
+first use, under the game's loading popup reading "Loading ProLeak". At the game's start the
+popup comes before the game's login, which waits until the plugins' assets have loaded, so the
+main menu opens with them ready. A plugin turned on or reloaded from the Mods page later gets the
+same popup for the assets no plugin registered before. A game's loading screen also waits for
+every registered asset, and every sound and bundle still loading, so the plugin's first call with
+one costs nothing. A call naming a path the plugin did not register raises `ValueError`, and
 so does `register` after the plugin has loaded.
 
 A game mode lists the assets only it uses in `assets=` of

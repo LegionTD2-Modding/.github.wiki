@@ -6,6 +6,11 @@ from proleak import actions
 
 Act as the player. Needs the `actions` capability (local servers).
 
+Each action returns True when the game's client accepts the order and sends it to the server,
+and False when one of the client's own checks refuses it (not enough gold, a blocked square).
+
+[Functions](#functions)
+
 ## Functions
 
 | Function | Returns | Description |
@@ -14,13 +19,6 @@ Act as the player. Needs the `actions` capability (local servers).
 | <code><a href="#train"><b>train</b></a>(unit: int, unit_type: str)</code> | <code>bool</code> | Train `unit_type` (a worker) at `unit`, as the player does from that unit's panel. |
 | <code><a href="#hire"><b>hire</b></a>(unit: int, unit_type: str)</code> | <code>bool</code> | Hire mercenary `unit_type` from `unit` (your king or barracks). |
 | <code><a href="#upgrade"><b>upgrade</b></a>(upgrade_id: str, level: int)</code> | <code>bool</code> | Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches). |
-
-## Detailed description
-
-Each action returns True when the game's client accepts the order and sends it to the server,
-and False when one of the client's own checks refuses it (not enough gold, a blocked square).
-
-## Function documentation
 
 <a id="build"></a>
 
@@ -34,7 +32,7 @@ def build(builder_unit: int, unit_type: str, x: float, z: float) -> bool
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -44,6 +42,8 @@ def build(builder_unit: int, unit_type: str, x: float, z: float) -> bool
 | <code>z</code> | <code>float</code> | required | The map point's z, on your grid. |
 
 </details>
+
+---
 
 <a id="train"></a>
 
@@ -58,7 +58,7 @@ def train(unit: int, unit_type: str) -> bool
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -66,6 +66,8 @@ def train(unit: int, unit_type: str) -> bool
 | <code>unit_type</code> | <code>str</code> | required | The worker's unit type id, such as `worker_unit_id`. |
 
 </details>
+
+---
 
 <a id="hire"></a>
 
@@ -79,7 +81,7 @@ def hire(unit: int, unit_type: str) -> bool
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -87,6 +89,8 @@ def hire(unit: int, unit_type: str) -> bool
 | <code>unit_type</code> | <code>str</code> | required | The mercenary's unit type id, such as `snail_unit_id`. |
 
 </details>
+
+---
 
 <a id="upgrade"></a>
 
@@ -101,7 +105,7 @@ def upgrade(upgrade_id: str, level: int) -> bool
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|

@@ -6,14 +6,14 @@ from proleak import plugins
 
 The calling plugin's own lifecycle.
 
+[Functions](#functions)
+
 ## Functions
 
 | Function | Returns | Description |
 |---|---|---|
 | <code><a href="#current"><b>current</b></a>()</code> | <code>str</code> | Id of the calling plugin. |
 | <code><a href="#reload"><b>reload</b></a>()</code> | <code>None</code> | Reload the calling plugin at the next frame boundary. |
-
-## Function documentation
 
 <a id="current"></a>
 
@@ -25,6 +25,8 @@ def current() -> str
 ```
 
 </div>
+
+---
 
 <a id="reload"></a>
 

@@ -38,7 +38,7 @@ def on(event: str, pre: bool = False, priority: int = 0) -> Callable[[Handler], 
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 `pre=True` runs before the game acts; the handler may edit fields or `ev.cancel()`.
 Post handlers (the default) run after, see final values, and never run for a cancelled
@@ -64,7 +64,7 @@ def off(fn: Handler) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -72,16 +72,9 @@ def off(fn: Handler) -> None
 
 </details>
 
-<a id="handler"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A function that handles one dispatch of an event.
-Handler = Callable[[Event], None]
-```
-
-</div>
+| Value | Type | Description |
+|---|---|---|
+| <a id="handler"></a><code><b>Handler</b></code> | <code>type</code> | A function that handles one dispatch of an event. |
 
 <a id="event-class"></a>
 
@@ -94,107 +87,28 @@ class Event
 
 </div>
 
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+Read and write the event's fields as attributes (`ev.unit`, <code>ev.gold&nbsp;=&nbsp;0</code>); the events pages
+list each event's fields. The object is valid only while the handler runs.
+
+</details>
+
 | Property | Type | Description |
 |---|---|---|
-| <code><a href="#event-name"><b>name</b></a></code> <sub>read-only</sub> | <code>str</code> | Event name, for example `chat.send`. |
-| <code><a href="#event-pre"><b>pre</b></a></code> <sub>read-only</sub> | <code>bool</code> | True in a pre handler, False in a post handler. |
-| <code><a href="#event-cancelled"><b>cancelled</b></a></code> <sub>read-only</sub> | <code>bool</code> | True once a pre handler cancelled the event. |
-| <code><a href="#event-result"><b>result</b></a></code> <sub>read-only</sub> | <code>bool &#124; int &#124; float &#124; str &#124; None</code> | Return value of the original call (post handlers only, when there is one). |
-| <code><a href="#event-frame"><b>frame</b></a></code> <sub>read-only</sub> | <code>int</code> | Unity frame number of the dispatch. |
-| <code><a href="#event-net_ticks"><b>net_ticks</b></a></code> <sub>read-only</sub> | <code>int</code> | Game network time of the dispatch in 100 ns ticks (0 for events that carry none). |
-| <code><a href="#event-info"><b>info</b></a></code> <sub>read-only</sub> | <code><a href="API-Game-data#unitinfo-class">UnitInfo</a> &#124; <a href="API-Game-data#waveinfo-class">WaveInfo</a> &#124; None</code> | The game data record of the event's unit type or wave field, or None. |
+| <a id="event-name"></a><code><b>name</b></code> <sub>read-only</sub> | <code>str</code> | Event name, for example `chat.send`. |
+| <a id="event-pre"></a><code><b>pre</b></code> <sub>read-only</sub> | <code>bool</code> | True in a pre handler, False in a post handler. |
+| <a id="event-cancelled"></a><code><b>cancelled</b></code> <sub>read-only</sub> | <code>bool</code> | True once a pre handler cancelled the event. |
+| <a id="event-result"></a><code><b>result</b></code> <sub>read-only</sub> | <code>bool &#124; int &#124; float &#124; str &#124; None</code> | Return value of the original call (post handlers only, when there is one). |
+| <a id="event-frame"></a><code><b>frame</b></code> <sub>read-only</sub> | <code>int</code> | Unity frame number of the dispatch. |
+| <a id="event-net_ticks"></a><code><b>net_ticks</b></code> <sub>read-only</sub> | <code>int</code> | Game network time of the dispatch in 100 ns ticks (0 for events that carry none). |
+| <a id="event-info"></a><code><b>info</b></code> <sub>read-only</sub> | <code><a href="API-Game-data#unitinfo-class">UnitInfo</a> &#124; <a href="API-Game-data#waveinfo-class">WaveInfo</a> &#124; None</code> | The game data record of the event's unit type or wave field, or None. |
 
 | Method | Returns | Description |
 |---|---|---|
 | <code><a href="#event-cancel"><b>cancel</b></a>()</code> | <code>None</code> | Stop the remaining pre handlers and the original call. |
 | <code><a href="#event-fields"><b>fields</b></a>()</code> | <code>dict[str, object]</code> | All field values as a dict (converts every field; prefer attribute reads). |
-
-### Detailed description
-
-Read and write the event's fields as attributes (`ev.unit`, <code>ev.gold&nbsp;=&nbsp;0</code>); the events pages
-list each event's fields. The object is valid only while the handler runs.
-
-### Property documentation
-
-<a id="event-name"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Event name, for example chat.send.
-name: str  # read-only
-```
-
-</div>
-
-<a id="event-pre"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# True in a pre handler, False in a post handler.
-pre: bool  # read-only
-```
-
-</div>
-
-<a id="event-cancelled"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# True once a pre handler cancelled the event.
-cancelled: bool  # read-only
-```
-
-</div>
-
-<a id="event-result"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Return value of the original call (post handlers only, when there is one).
-result: bool | int | float | str | None  # read-only
-```
-
-</div>
-
-<a id="event-frame"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Unity frame number of the dispatch.
-frame: int  # read-only
-```
-
-</div>
-
-<a id="event-net_ticks"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# Game network time of the dispatch in 100 ns ticks (0 for events that carry
-# none).
-net_ticks: int  # read-only
-```
-
-</div>
-
-<a id="event-info"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# The game data record of the event's unit type or wave field, or None.
-info: UnitInfo | WaveInfo | None  # read-only
-```
-
-</div>
-
-### Method documentation
 
 <a id="event-cancel"></a>
 
@@ -206,6 +120,8 @@ def cancel() -> None
 ```
 
 </div>
+
+---
 
 <a id="event-fields"></a>
 

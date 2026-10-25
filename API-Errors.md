@@ -6,6 +6,8 @@ from proleak import errors
 
 Exceptions raised by the ProLeak API.
 
+[Exceptions](#exceptions) | [Functions](#functions)
+
 ## Exceptions
 
 | Exception | Description |
@@ -28,33 +30,6 @@ Exceptions raised by the ProLeak API.
 | <code><a href="#modeerror-class"><b>ModeError</b></a></code> | A game mode cannot start; the message says why. |
 | <code><a href="#unitgone-class"><b>UnitGone</b></a></code> | The unit died, or its id now belongs to another unit. |
 | <code><a href="#pluginunloaded-class"><b>PluginUnloaded</b></a></code> | Raised into a plugin's worker threads when the plugin unloads. |
-
-## Functions
-
-| Function | Returns | Description |
-|---|---|---|
-| <code><a href="#mapped"><b>mapped</b></a>()</code> | <code>Iterator[None]</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
-
-## Function documentation
-
-<a id="mapped"></a>
-
-<div class="api-signature" markdown="1">
-
-```python
-# A with block in which an exception from the game's .NET side becomes the
-# matching ProLeak one.
-def mapped() -> Iterator[None]
-```
-
-</div>
-
-<details class="api-details" markdown="1">
-<summary>Details</summary>
-
-Wrap direct calls into game classes from [type](API-Raw-game-access#type) in it.
-
-</details>
 
 <a id="proleakerror-class"></a>
 
@@ -174,9 +149,12 @@ class FeatureUnavailable(ProLeakError)
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
-### Detailed description
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
 
 The player can run it anyway from <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&nbsp;Game&nbsp;version</code>.
+
+</details>
 
 <a id="actionunavailable-class"></a>
 
@@ -256,9 +234,12 @@ class PluginTimeout(BaseException)
 
 Inherits <code>BaseException</code>.
 
-### Detailed description
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
 
 Derives from BaseException so <code>except&nbsp;Exception</code> cannot swallow it.
+
+</details>
 
 <a id="modeerror-class"></a>
 
@@ -299,6 +280,31 @@ class PluginUnloaded(BaseException)
 </div>
 
 Inherits <code>BaseException</code>.
+
+## Functions
+
+| Function | Returns | Description |
+|---|---|---|
+| <code><a href="#mapped"><b>mapped</b></a>()</code> | <code>Iterator[None]</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
+
+<a id="mapped"></a>
+
+<div class="api-signature" markdown="1">
+
+```python
+# A with block in which an exception from the game's .NET side becomes the
+# matching ProLeak one.
+def mapped() -> Iterator[None]
+```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary><em>Details</em></summary>
+
+Wrap direct calls into game classes from [type](API-Raw-game-access#type) in it.
+
+</details>
 
 ---
 

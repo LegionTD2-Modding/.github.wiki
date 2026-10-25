@@ -6,6 +6,12 @@ from proleak import sfx
 
 Play sounds on this client only.
 
+UI sounds have names (see [names](API-Sounds#names)): `"goodjob"`, `"round-start"`,
+`"reached-king"`, `"click"`. Other game sounds are paths in the game's sound bank, such as
+`"Sounds/Music/Menu"`.
+
+[Functions](#functions)
+
 ## Functions
 
 | Function | Returns | Description |
@@ -17,14 +23,6 @@ Play sounds on this client only.
 | <code><a href="#play_at"><b>play_at</b></a>(path: str, x: float, z: float)</code> | <code>None</code> | A sound at map point <code>(x,&nbsp;z)</code>. |
 | <code><a href="#play_from"><b>play_from</b></a>(path: str, unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | <code>None</code> | A sound coming from `unit`, following it. |
 | <code><a href="#what"><b>what</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int)</code> | <code>None</code> | The line `unit` says when the player selects it. |
-
-## Detailed description
-
-UI sounds have names (see [names](API-Sounds#names)): `"goodjob"`, `"round-start"`,
-`"reached-king"`, `"click"`. Other game sounds are paths in the game's sound bank, such as
-`"Sounds/Music/Menu"`.
-
-## Function documentation
 
 <a id="names"></a>
 
@@ -38,6 +36,8 @@ def names() -> list[str]
 
 </div>
 
+---
+
 <a id="play_ui"></a>
 
 <div class="api-signature" markdown="1">
@@ -50,13 +50,15 @@ def play_ui(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [names](API-Sounds#names), such as `"goodjob"`. |
 
 </details>
+
+---
 
 <a id="announce"></a>
 
@@ -70,13 +72,15 @@ def announce(name: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>name</code> | <code>str</code> | required | The UI sound's name, one of [names](API-Sounds#names), such as `"goodjob"`. |
 
 </details>
+
+---
 
 <a id="play_global"></a>
 
@@ -90,13 +94,15 @@ def play_global(path: str) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>path</code> | <code>str</code> | required | A path in the game's sound bank, such as `"Sounds/Effects/GoldCoins"`. |
 
 </details>
+
+---
 
 <a id="play_at"></a>
 
@@ -110,7 +116,7 @@ def play_at(path: str, x: float, z: float) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -119,6 +125,8 @@ def play_at(path: str, x: float, z: float) -> None
 | <code>z</code> | <code>float</code> | required | The map point's z. |
 
 </details>
+
+---
 
 <a id="play_from"></a>
 
@@ -132,7 +140,7 @@ def play_from(path: str, unit: Unit | int) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -140,6 +148,8 @@ def play_from(path: str, unit: Unit | int) -> None
 | <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int</code> | required | The unit, as a [Unit](API-World#unit-class) or its id. |
 
 </details>
+
+---
 
 <a id="what"></a>
 
@@ -153,7 +163,7 @@ def what(unit: Unit | int) -> None
 </div>
 
 <details class="api-details" markdown="1">
-<summary>Details</summary>
+<summary><em>Details</em></summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
