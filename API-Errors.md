@@ -31,97 +31,146 @@ Exceptions raised by the ProLeak API.
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>Iterator[None]</code> | <code><a href="#mapped"><b>mapped</b></a>()</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
+| <code><a href="#mapped"><b>mapped</b></a>()</code> | <code>Iterator[None]</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
 
 ## Function documentation
 
 <a id="mapped"></a>
 
-### `mapped`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# A with block in which an exception from the game's .NET side becomes the
+# matching ProLeak one.
 def mapped() -> Iterator[None]
 ```
 
 </div>
 
-A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one.
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 Wrap direct calls into game classes from [type](API-Raw-game-access#type) in it.
 
+</details>
+
 <a id="proleakerror-class"></a>
 
-## ProLeakError class
+<div class="api-signature" markdown="1">
 
-Base class of ProLeak API errors.
+```python
+# Base class of ProLeak API errors.
+class ProLeakError(Exception)
+```
+
+</div>
 
 Inherits <code>Exception</code>.
 
 <a id="readonlyfield-class"></a>
 
-## ReadOnlyField class
+<div class="api-signature" markdown="1">
 
-The field cannot be written (not editable, or a post handler).
+```python
+# The field cannot be written (not editable, or a post handler).
+class ReadOnlyField(ProLeakError, AttributeError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>AttributeError</code>.
 
 <a id="notcancellable-class"></a>
 
-## NotCancellable class
+<div class="api-signature" markdown="1">
 
-The event cannot be cancelled (not cancellable, or a post handler).
+```python
+# The event cannot be cancelled (not cancellable, or a post handler).
+class NotCancellable(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 <a id="fieldtypeerror-class"></a>
 
-## FieldTypeError class
+<div class="api-signature" markdown="1">
 
-The value has the wrong type or range for the field.
+```python
+# The value has the wrong type or range for the field.
+class FieldTypeError(ProLeakError, TypeError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>TypeError</code>.
 
 <a id="eventexpired-class"></a>
 
-## EventExpired class
+<div class="api-signature" markdown="1">
 
-The event was used after its dispatch ended. Keep values, not events.
+```python
+# The event was used after its dispatch ended. Keep values, not events.
+class EventExpired(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 <a id="notallowedhere-class"></a>
 
-## NotAllowedHere class
+<div class="api-signature" markdown="1">
 
-The current server kind does not allow this capability.
+```python
+# The current server kind does not allow this capability.
+class NotAllowedHere(ProLeakError, PermissionError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>PermissionError</code>.
 
 <a id="unknownevent-class"></a>
 
-## UnknownEvent class
+<div class="api-signature" markdown="1">
 
-No event has this name.
+```python
+# No event has this name.
+class UnknownEvent(ProLeakError, LookupError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>LookupError</code>.
 
 <a id="eventunavailable-class"></a>
 
-## EventUnavailable class
+<div class="api-signature" markdown="1">
 
-The event exists but its game hook did not resolve on this game version.
+```python
+# The event exists but its game hook did not resolve on this game version.
+class EventUnavailable(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 <a id="featureunavailable-class"></a>
 
-## FeatureUnavailable class
+<div class="api-signature" markdown="1">
 
-A ProLeak feature is off on this game version: what it uses changed in the game.
+```python
+# A ProLeak feature is off on this game version: what it uses changed in the
+# game.
+class FeatureUnavailable(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
@@ -131,49 +180,79 @@ The player can run it anyway from <code>Mods&nbsp;&gt;&nbsp;Advanced&nbsp;&gt;&n
 
 <a id="actionunavailable-class"></a>
 
-## ActionUnavailable class
+<div class="api-signature" markdown="1">
 
-The player action's game calls changed on this game version.
+```python
+# The player action's game calls changed on this game version.
+class ActionUnavailable(FeatureUnavailable)
+```
+
+</div>
 
 Inherits <code><a href="#featureunavailable-class">FeatureUnavailable</a></code>.
 
 <a id="advancedunavailable-class"></a>
 
-## AdvancedUnavailable class
+<div class="api-signature" markdown="1">
 
-The game type an advanced call names changed on this game version.
+```python
+# The game type an advanced call names changed on this game version.
+class AdvancedUnavailable(FeatureUnavailable)
+```
+
+</div>
 
 Inherits <code><a href="#featureunavailable-class">FeatureUnavailable</a></code>.
 
 <a id="postonlyevent-class"></a>
 
-## PostOnlyEvent class
+<div class="api-signature" markdown="1">
 
-The event is raised after the game acts only; it has no `pre=True` phase.
+```python
+# The event is raised after the game acts only; it has no pre=True phase.
+class PostOnlyEvent(ProLeakError, ValueError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>ValueError</code>.
 
 <a id="wrongthread-class"></a>
 
-## WrongThread class
+<div class="api-signature" markdown="1">
 
-This API must be called from the game's main thread.
+```python
+# This API must be called from the game's main thread.
+class WrongThread(ProLeakError, RuntimeError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>RuntimeError</code>.
 
 <a id="blockingcallonmainthread-class"></a>
 
-## BlockingCallOnMainThread class
+<div class="api-signature" markdown="1">
 
-A blocking call was made from a main-thread handler. Use proleak.tasks.
+```python
+# A blocking call was made from a main-thread handler. Use proleak.tasks.
+class BlockingCallOnMainThread(ProLeakError, RuntimeError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>, <code>RuntimeError</code>.
 
 <a id="plugintimeout-class"></a>
 
-## PluginTimeout class
+<div class="api-signature" markdown="1">
 
-Raised into a handler that ran past its budget.
+```python
+# Raised into a handler that ran past its budget.
+class PluginTimeout(BaseException)
+```
+
+</div>
 
 Inherits <code>BaseException</code>.
 
@@ -183,25 +262,41 @@ Derives from BaseException so <code>except&nbsp;Exception</code> cannot swallow 
 
 <a id="modeerror-class"></a>
 
-## ModeError class
+<div class="api-signature" markdown="1">
 
-A game mode cannot start; the message says why.
+```python
+# A game mode cannot start; the message says why.
+class ModeError(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 <a id="unitgone-class"></a>
 
-## UnitGone class
+<div class="api-signature" markdown="1">
 
-The unit died, or its id now belongs to another unit. Ask `world.unit(id)` again.
+```python
+# The unit died, or its id now belongs to another unit. Ask world.unit(id)
+# again.
+class UnitGone(ProLeakError)
+```
+
+</div>
 
 Inherits <code><a href="#proleakerror-class">ProLeakError</a></code>.
 
 <a id="pluginunloaded-class"></a>
 
-## PluginUnloaded class
+<div class="api-signature" markdown="1">
 
-Raised into a plugin's worker threads when the plugin unloads.
+```python
+# Raised into a plugin's worker threads when the plugin unloads.
+class PluginUnloaded(BaseException)
+```
+
+</div>
 
 Inherits <code>BaseException</code>.
 

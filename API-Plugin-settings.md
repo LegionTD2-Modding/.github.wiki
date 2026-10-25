@@ -15,13 +15,13 @@ Plugin settings: declared with [add](API-Plugin-settings#add) (or in plugin.yml)
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code><a href="#setting-class">Setting</a></code> | <code><a href="#add"><b>add</b></a>(key: str, default: bool &#124; int &#124; float &#124; str &#124; list[str], *, type: str &#124; None = None, label: str &#124; None = None, subtitle: str &#124; None = None, help: str &#124; None = None, min: float &#124; None = None, max: float &#124; None = None, choices: list[str] &#124; None = None)</code> | Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting-class). |
-| <code>object</code> | <code><a href="#get"><b>get</b></a>(key: str, default: object = None)</code> | Value of `key` for the calling plugin. |
-| <code>None</code> | <code><a href="#set"><b>set</b></a>(key: str, value: object)</code> | Set `key` for the calling plugin. |
-| <code>dict[str, object]</code> | <code><a href="#as_dict"><b>as_dict</b></a>()</code> | All settings of the calling plugin. |
-| <code>Callable[[str, object], None]</code> | <code><a href="#on_change"><b>on_change</b></a>(fn: Callable[[str, object], None])</code> | Decorator: call <code>fn(key,&nbsp;value)</code> after one of the calling plugin's settings changes, from code or from the Mods menu. |
+| <code><a href="#add"><b>add</b></a>(key: str, default: bool &#124; int &#124; float &#124; str &#124; list[str], *, type: str &#124; None = None, label: str &#124; None = None, subtitle: str &#124; None = None, help: str &#124; None = None, min: float &#124; None = None, max: float &#124; None = None, choices: list[str] &#124; None = None)</code> | <code><a href="#setting-class">Setting</a></code> | Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting-class). |
+| <code><a href="#get"><b>get</b></a>(key: str, default: object = None)</code> | <code>object</code> | Value of `key` for the calling plugin. |
+| <code><a href="#set"><b>set</b></a>(key: str, value: object)</code> | <code>None</code> | Set `key` for the calling plugin. |
+| <code><a href="#as_dict"><b>as_dict</b></a>()</code> | <code>dict[str, object]</code> | All settings of the calling plugin. |
+| <code><a href="#on_change"><b>on_change</b></a>(fn: Callable[[str, object], None])</code> | <code>Callable[[str, object], None]</code> | Decorator: call <code>fn(key,&nbsp;value)</code> after one of the calling plugin's settings changes, from code or from the Mods menu. |
 
 ## Detailed description
 
@@ -32,12 +32,10 @@ validates and saves it.
 
 <a id="add"></a>
 
-### `add`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>add</b>(key, default, *, type, label, subtitle, help, min, max, choices) -&gt; Setting</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Declare a setting of the calling plugin and return it as a Setting.
 def add(
     key: str,
     default: bool | int | float | str | list[str],
@@ -51,6 +49,23 @@ def add(
     choices: list[str] | None = None,
 ) -> Setting
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+The type follows `default` (`bool`, `int`, `float` or text) unless `type` says one of:
+
+- `"color"`: a color as `"#rrggbb"`.
+- `"choice"`: one of `choices`.
+- `"multi"`: a list of any of `choices` (a list default with `choices` implies it). The value
+  lists the chosen items in the order of `choices`; a choice cannot contain a comma.
+- `"key"`: a key name as Unity spells it (`"V"`, `"F12"`, `"PageUp"`), set in the form by
+  pressing the key.
+
+The value saved in an earlier session is kept when it is still valid. Declaring a setting gives the plugin a Settings form
+in the Mods menu. Declare settings when the plugin loads (module body or `on_load`).
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -66,30 +81,19 @@ def add(
 
 </details>
 
-Declare a setting of the calling plugin and return it as a [Setting](API-Plugin-settings#setting-class).
-
-The type follows `default` (`bool`, `int`, `float` or text) unless `type` says one of:
-
-- `"color"`: a color as `"#rrggbb"`.
-- `"choice"`: one of `choices`.
-- `"multi"`: a list of any of `choices` (a list default with `choices` implies it). The value
-  lists the chosen items in the order of `choices`; a choice cannot contain a comma.
-- `"key"`: a key name as Unity spells it (`"V"`, `"F12"`, `"PageUp"`), set in the form by
-  pressing the key.
-
-The value saved in an earlier session is kept when it is still valid. Declaring a setting gives the plugin a Settings form
-in the Mods menu. Declare settings when the plugin loads (module body or `on_load`).
-
 <a id="get"></a>
 
-### `get`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>get</b>(key, default) -&gt; object</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Value of key for the calling plugin.
 def get(key: str, default: object = None) -> object
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -98,18 +102,19 @@ def get(key: str, default: object = None) -> object
 
 </details>
 
-Value of `key` for the calling plugin.
-
 <a id="set"></a>
 
-### `set`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>set</b>(key, value) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Set key for the calling plugin.
 def set(key: str, value: object) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -118,32 +123,31 @@ def set(key: str, value: object) -> None
 
 </details>
 
-Set `key` for the calling plugin.
-
 <a id="as_dict"></a>
-
-### `as_dict`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# All settings of the calling plugin.
 def as_dict() -> dict[str, object]
 ```
 
 </div>
 
-All settings of the calling plugin.
-
 <a id="on_change"></a>
 
-### `on_change`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>on_change</b>(fn) -&gt; Callable[[str, object], None]</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Decorator: call fn(key, value) after one of the calling plugin's settings
+# changes, from code or from the Mods menu.
 def on_change(fn: Callable[[str, object], None]) -> Callable[[str, object], None]
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -151,33 +155,38 @@ def on_change(fn: Callable[[str, object], None]) -> Callable[[str, object], None
 
 </details>
 
-Decorator: call <code>fn(key,&nbsp;value)</code> after one of the calling plugin's settings changes, from
-code or from the Mods menu.
-
 <a id="settings-class"></a>
 
-## Settings class
+<div class="api-signature" markdown="1">
 
-Settings of one plugin (`ctx.settings` in `on_load`).
+```python
+# Settings of one plugin (ctx.settings in on_load).
+class Settings
+```
 
-| Returns | Method | Description |
+</div>
+
+| Method | Returns | Description |
 |---|---|---|
-| <code>object</code> | <code><a href="#settings-get"><b>get</b></a>(key: str, default: object = None)</code> | Value of `key`, or `default` when there is no such setting. |
-| <code>None</code> | <code><a href="#settings-set"><b>set</b></a>(key: str, value: object)</code> | Validate against plugin.yml and save. |
-| <code>dict[str, object]</code> | <code><a href="#settings-as_dict"><b>as_dict</b></a>()</code> | All settings as a dict. |
+| <code><a href="#settings-get"><b>get</b></a>(key: str, default: object = None)</code> | <code>object</code> | Value of `key`, or `default` when there is no such setting. |
+| <code><a href="#settings-set"><b>set</b></a>(key: str, value: object)</code> | <code>None</code> | Validate against plugin.yml and save. |
+| <code><a href="#settings-as_dict"><b>as_dict</b></a>()</code> | <code>dict[str, object]</code> | All settings as a dict. |
 
 ### Method documentation
 
 <a id="settings-get"></a>
 
-#### `get`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>get</b>(key, default) -&gt; object</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Value of key, or default when there is no such setting.
 def get(key: str, default: object = None) -> object
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -186,18 +195,19 @@ def get(key: str, default: object = None) -> object
 
 </details>
 
-Value of `key`, or `default` when there is no such setting.
-
 <a id="settings-set"></a>
 
-#### `set`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>set</b>(key, value) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Validate against plugin.yml and save. Raises ValueError when out of range.
 def set(key: str, value: object) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -206,37 +216,37 @@ def set(key: str, value: object) -> None
 
 </details>
 
-Validate against plugin.yml and save. Raises `ValueError` when out of range.
-
 <a id="settings-as_dict"></a>
-
-#### `as_dict`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# All settings as a dict.
 def as_dict() -> dict[str, object]
 ```
 
 </div>
 
-All settings as a dict.
-
 <a id="setting-class"></a>
 
-## Setting class
+<div class="api-signature" markdown="1">
 
-One setting the plugin declared with [add](API-Plugin-settings#add).
+```python
+# One setting the plugin declared with add.
+class Setting(SettingBinding)
+```
+
+</div>
 
 Inherits <code><a href="API-User-interface#settingbinding-class">SettingBinding</a></code>.
 
-| Type | Property | Description |
+| Property | Type | Description |
 |---|---|---|
-| <code>object</code> | <code><a href="#setting-value"><b>value</b></a></code> <sub>read-only</sub> | The saved value; assigning one validates and saves it. |
+| <code><a href="#setting-value"><b>value</b></a></code> <sub>read-only</sub> | <code>object</code> | The saved value; assigning one validates and saves it. |
 
-| Returns | Method | Description |
+| Method | Returns | Description |
 |---|---|---|
-| <code>Callable[[object], None]</code> | <code><a href="#setting-on_change"><b>on_change</b></a>(fn: Callable[[object], None])</code> | Decorator: call `fn(value)` after this setting changes, from code or the Mods menu. |
+| <code><a href="#setting-on_change"><b>on_change</b></a>(fn: Callable[[object], None])</code> | <code>Callable[[object], None]</code> | Decorator: call `fn(value)` after this setting changes, from code or the Mods menu. |
 
 ### Detailed description
 
@@ -248,38 +258,37 @@ every change.
 
 <a id="setting-value"></a>
 
-#### `value`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# The saved value; assigning one validates and saves it.
 value: object  # read-only
 ```
 
 </div>
 
-The saved value; assigning one validates and saves it.
-
 ### Method documentation
 
 <a id="setting-on_change"></a>
 
-#### `on_change`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>on_change</b>(fn) -&gt; Callable[[object], None]</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Decorator: call fn(value) after this setting changes, from code or the
+# Mods menu.
 def on_change(fn: Callable[[object], None]) -> Callable[[object], None]
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>fn</code> | <code>Callable[[object], None]</code> | required | Called as `fn(value)` with the new value. |
 
 </details>
-
-Decorator: call `fn(value)` after this setting changes, from code or the Mods menu.
 
 ---
 

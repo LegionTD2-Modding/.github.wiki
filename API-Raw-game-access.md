@@ -14,10 +14,10 @@ Raw access to the game, for what the event API does not cover.
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code><a href="#patch-class">Patch</a></code> | <code><a href="#patch"><b>patch</b></a>(target: str, pre: Callable &#124; None = None, post: Callable &#124; None = None)</code> | Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix. |
-| <code>object</code> | <code><a href="#type"><b>type</b></a>(name: str)</code> | The .NET class `name` (for example `"Assets.Api.UnitApi"`), to call game APIs directly. |
+| <code><a href="#patch"><b>patch</b></a>(target: str, pre: Callable &#124; None = None, post: Callable &#124; None = None)</code> | <code><a href="#patch-class">Patch</a></code> | Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix. |
+| <code><a href="#type"><b>type</b></a>(name: str)</code> | <code>object</code> | The .NET class `name` (for example `"Assets.Api.UnitApi"`), to call game APIs directly. |
 
 ## Detailed description
 
@@ -30,18 +30,24 @@ Names follow the game and change between game versions.
 
 <a id="patch"></a>
 
-### `patch`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>patch</b>(target, pre, post) -&gt; Patch</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Patch "Namespace.Type:Method" with a Python prefix and/or postfix.
 def patch(
     target: str,
     pre: Callable | None = None,
     post: Callable | None = None,
 ) -> Patch
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+<code>pre(instance,&nbsp;args)</code> may return False to skip the original; `post(instance, args,
+result)` sees the return value.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -51,21 +57,22 @@ def patch(
 
 </details>
 
-Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix.
-
-<code>pre(instance,&nbsp;args)</code> may return False to skip the original; `post(instance, args,
-result)` sees the return value.
-
 <a id="type"></a>
 
-### `type`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>type</b>(name) -&gt; object</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# The .NET class name (for example "Assets.Api.UnitApi"), to call game APIs
+# directly.
 def type(name: str) -> object
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+Local servers only; raises `NotAllowedHere` elsewhere.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -73,35 +80,33 @@ def type(name: str) -> object
 
 </details>
 
-The .NET class `name` (for example `"Assets.Api.UnitApi"`), to call game APIs directly.
-
-Local servers only; raises `NotAllowedHere` elsewhere.
-
 <a id="patch-class"></a>
 
-## Patch class
+<div class="api-signature" markdown="1">
 
-A Harmony patch owned by the plugin. Removed on unload or with [remove](API-Raw-game-access#patch-remove).
+```python
+# A Harmony patch owned by the plugin. Removed on unload or with remove.
+class Patch
+```
 
-| Returns | Method | Description |
+</div>
+
+| Method | Returns | Description |
 |---|---|---|
-| <code>None</code> | <code><a href="#patch-remove"><b>remove</b></a>()</code> | Remove the patch now. |
+| <code><a href="#patch-remove"><b>remove</b></a>()</code> | <code>None</code> | Remove the patch now. |
 
 ### Method documentation
 
 <a id="patch-remove"></a>
 
-#### `remove`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Remove the patch now.
 def remove() -> None
 ```
 
 </div>
-
-Remove the patch now.
 
 ---
 

@@ -14,28 +14,45 @@ Chat commands and messages.
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>Callable</code> | <code><a href="#command"><b>command</b></a>(name: str, fn: Callable[[<a href="#command-class">Command</a>], None] &#124; None = None, send: bool = False)</code> | Register `<prefix>name` (prefix `!` by default). |
-| <code>None</code> | <code><a href="#say"><b>say</b></a>(text: str, color: str &#124; None = None)</code> | Show a line in your own chat only. |
-| <code>None</code> | <code><a href="#send"><b>send</b></a>(text: str)</code> | Send a chat message as the player. |
+| <code><a href="#command"><b>command</b></a>(name: str, fn: Callable[[<a href="#command-class">Command</a>], None] &#124; None = None, send: bool = False)</code> | <code>Callable</code> | Register `<prefix>name` (prefix `!` by default). |
+| <code><a href="#say"><b>say</b></a>(text: str, color: str &#124; None = None)</code> | <code>None</code> | Show a line in your own chat only. |
+| <code><a href="#send"><b>send</b></a>(text: str)</code> | <code>None</code> | Send a chat message as the player. |
 
 ## Function documentation
 
 <a id="command"></a>
 
-### `command`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>command</b>(name, fn, send) -&gt; Callable</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Register <prefix>name (prefix ! by default).
 def command(
     name: str,
     fn: Callable[[Command], None] | None = None,
     send: bool = False,
 ) -> Callable
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+By default the message stays on this client: teammates never see it. `send=True`
+lets it go to the server as typed and still runs the handler.
+
+Use as `@chat.command("hello")` or <code>chat.command("hello",&nbsp;fn)</code>. The handler gets a
+[Command](API-Chat#command-class). When two plugins register the same name, the first keeps `!name` and
+both stay reachable as <code>!&lt;plugin&nbsp;id&gt;:name</code>.
+
+Args:
+    name: The command's name without its prefix: a to z, 0 to 9, `_` and `-`, at most 32
+        characters.
+    fn: Called with a [Command](API-Chat#command-class) each time the player types it. None:
+        `command` returns a decorator.
+    send: True sends the message on to the server as typed; False keeps it on this client.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -45,33 +62,23 @@ def command(
 
 </details>
 
-Register `<prefix>name` (prefix `!` by default).
-
-By default the message stays on this client: teammates never see it. `send=True`
-lets it go to the server as typed and still runs the handler.
-
-Use as `@chat.command("hello")` or <code>chat.command("hello",&nbsp;fn)</code>. The handler gets a
-[Command](API-Chat#command-class). When two plugins register the same name, the first keeps `!name` and
-both stay reachable as <code>!&lt;plugin&nbsp;id&gt;:name</code>.
-
-
-Args:
-    name: The command's name without its prefix: a to z, 0 to 9, `_` and `-`, at most 32
-        characters.
-    fn: Called with a [Command](API-Chat#command-class) each time the player types it. None:
-        `command` returns a decorator.
-    send: True sends the message on to the server as typed; False keeps it on this client.
-
 <a id="say"></a>
 
-### `say`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>say</b>(text, color) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Show a line in your own chat only.
 def say(text: str, color: str | None = None) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+Args:
+    text: The line to show.
+    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -80,23 +87,22 @@ def say(text: str, color: str | None = None) -> None
 
 </details>
 
-Show a line in your own chat only.
-
-
-Args:
-    text: The line to show.
-    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
-
 <a id="send"></a>
 
-### `send`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>send</b>(text) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Send a chat message as the player. Needs the actions capability.
 def send(text: str) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+Args:
+    text: The message, as the player would type it.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -104,99 +110,93 @@ def send(text: str) -> None
 
 </details>
 
-Send a chat message as the player. Needs the `actions` capability.
-
-
-Args:
-    text: The message, as the player would type it.
-
 <a id="command-class"></a>
 
-## Command class
+<div class="api-signature" markdown="1">
 
-A chat command as typed by the player: <code>!name&nbsp;arg1&nbsp;arg2</code>.
+```python
+# A chat command as typed by the player: !name arg1 arg2.
+class Command
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#command-name"><b>name</b></a></code> | The command's name, without the prefix. |
-| <code>list[str]</code> | <code><a href="#command-args"><b>args</b></a></code> | The words after the name. |
-| <code>str</code> | <code><a href="#command-raw"><b>raw</b></a></code> | Everything after the name, as typed. |
-| <code>str</code> | <code><a href="#command-owner"><b>owner</b></a></code> | The id of the plugin that registered it. |
+| <code><a href="#command-name"><b>name</b></a></code> | <code>str</code> | The command's name, without the prefix. |
+| <code><a href="#command-args"><b>args</b></a></code> | <code>list[str]</code> | The words after the name. |
+| <code><a href="#command-raw"><b>raw</b></a></code> | <code>str</code> | Everything after the name, as typed. |
+| <code><a href="#command-owner"><b>owner</b></a></code> | <code>str</code> | The id of the plugin that registered it. |
 
-| Returns | Method | Description |
+| Method | Returns | Description |
 |---|---|---|
-| <code>None</code> | <code><a href="#command-reply"><b>reply</b></a>(text: str, color: str &#124; None = None)</code> | Answer in the player's own chat (nobody else sees it). |
+| <code><a href="#command-reply"><b>reply</b></a>(text: str, color: str &#124; None = None)</code> | <code>None</code> | Answer in the player's own chat (nobody else sees it). |
 
 ### Property documentation
 
 <a id="command-name"></a>
 
-#### `name`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# The command's name, without the prefix.
 name: str
 ```
 
 </div>
 
-The command's name, without the prefix.
-
 <a id="command-args"></a>
-
-#### `args`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The words after the name.
 args: list[str]
 ```
 
 </div>
 
-The words after the name.
-
 <a id="command-raw"></a>
-
-#### `raw`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Everything after the name, as typed.
 raw: str
 ```
 
 </div>
 
-Everything after the name, as typed.
-
 <a id="command-owner"></a>
-
-#### `owner`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The id of the plugin that registered it.
 owner: str
 ```
 
 </div>
 
-The id of the plugin that registered it.
-
 ### Method documentation
 
 <a id="command-reply"></a>
 
-#### `reply`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>reply</b>(text, color) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Answer in the player's own chat (nobody else sees it).
 def reply(text: str, color: str | None = None) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+Args:
+    text: The line to show.
+    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -204,13 +204,6 @@ def reply(text: str, color: str | None = None) -> None
 | <code>color</code> | <code>str &#124; None</code> | <code>None</code> | The line's colour as `"#rrggbb"`. None: the chat's normal colour. |
 
 </details>
-
-Answer in the player's own chat (nobody else sees it).
-
-
-Args:
-    text: The line to show.
-    color: The line's colour as `"#rrggbb"`. None: the chat's normal colour.
 
 ---
 

@@ -8,24 +8,28 @@ Mouse and keyboard hooks. Handlers observe; they cannot block the game's own inp
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>Callable</code> | <code><a href="#click"><b>click</b></a>(fn: <a href="API#handler">Handler</a> &#124; None = None, button: int = 0)</code> | Call `fn(ev)` on clicks of `button`. |
-| <code><a href="API#handler">Handler</a></code> | <code><a href="#hover"><b>hover</b></a>(fn: <a href="API#handler">Handler</a>)</code> | Call `fn(ev)` when the cursor moves onto a unit (`ev.unit`). |
-| <code>Callable</code> | <code><a href="#key"><b>key</b></a>(name: str, fn: <a href="API#handler">Handler</a> &#124; None = None, shift: bool = False, ctrl: bool = False, alt: bool = False)</code> | Call `fn(ev)` when key `name` is pressed with exactly these modifiers. |
+| <code><a href="#click"><b>click</b></a>(fn: <a href="API#handler">Handler</a> &#124; None = None, button: int = 0)</code> | <code>Callable</code> | Call `fn(ev)` on clicks of `button`. |
+| <code><a href="#hover"><b>hover</b></a>(fn: <a href="API#handler">Handler</a>)</code> | <code><a href="API#handler">Handler</a></code> | Call `fn(ev)` when the cursor moves onto a unit (`ev.unit`). |
+| <code><a href="#key"><b>key</b></a>(name: str, fn: <a href="API#handler">Handler</a> &#124; None = None, shift: bool = False, ctrl: bool = False, alt: bool = False)</code> | <code>Callable</code> | Call `fn(ev)` when key `name` is pressed with exactly these modifiers. |
 
 ## Function documentation
 
 <a id="click"></a>
 
-### `click`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>click</b>(fn, button) -&gt; Callable</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Call fn(ev) on clicks of button. ev has screen and world positions and
+# ev.unit, a Unit (None when no unit is under the cursor).
 def click(fn: Handler | None = None, button: int = 0) -> Callable
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -34,19 +38,19 @@ def click(fn: Handler | None = None, button: int = 0) -> Callable
 
 </details>
 
-Call `fn(ev)` on clicks of `button`. `ev` has screen and world positions and `ev.unit`, a
-[Unit](API-World#unit-class) (None when no unit is under the cursor).
-
 <a id="hover"></a>
 
-### `hover`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>hover</b>(fn) -&gt; Handler</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Call fn(ev) when the cursor moves onto a unit (ev.unit).
 def hover(fn: Handler) -> Handler
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -54,16 +58,12 @@ def hover(fn: Handler) -> Handler
 
 </details>
 
-Call `fn(ev)` when the cursor moves onto a unit (`ev.unit`).
-
 <a id="key"></a>
 
-### `key`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>key</b>(name, fn, shift, ctrl, alt) -&gt; Callable</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Call fn(ev) when key name is pressed with exactly these modifiers.
 def key(
     name: str,
     fn: Handler | None = None,
@@ -72,6 +72,11 @@ def key(
     alt: bool = False,
 ) -> Callable
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -82,8 +87,6 @@ def key(
 | <code>alt</code> | <code>bool</code> | <code>False</code> | Whether Alt must be held. |
 
 </details>
-
-Call `fn(ev)` when key `name` is pressed with exactly these modifiers.
 
 ---
 

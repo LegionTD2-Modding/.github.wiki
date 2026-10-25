@@ -8,21 +8,21 @@ What kind of server the game is connected to, and what that allows.
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>bool</code> | <code><a href="#allows"><b>allows</b></a>(capability: str)</code> | True when `capability` is allowed on the current server. |
-| <code>None</code> | <code><a href="#require"><b>require</b></a>(capability: str)</code> | Raise `NotAllowedHere` unless `capability` is allowed on the current server. |
+| <code><a href="#allows"><b>allows</b></a>(capability: str)</code> | <code>bool</code> | True when `capability` is allowed on the current server. |
+| <code><a href="#require"><b>require</b></a>(capability: str)</code> | <code>None</code> | Raise `NotAllowedHere` unless `capability` is allowed on the current server. |
 
 ## Values
 
-| Type | Value | Description |
+| Value | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#kind"><b>kind</b></a></code> <sub>read-only</sub> | The kind of server the game is connected to: one of the values below. |
-| <code>str</code> | <code><a href="#menu"><b>MENU</b></a></code> <sub>read-only</sub> | In the menus, connected to no game. |
-| <code>str</code> | <code><a href="#official_ranked"><b>OFFICIAL_RANKED</b></a></code> <sub>read-only</sub> | A ranked game on the official servers. |
-| <code>str</code> | <code><a href="#official_casual"><b>OFFICIAL_CASUAL</b></a></code> <sub>read-only</sub> | Any other game on the official servers. |
-| <code>str</code> | <code><a href="#local"><b>LOCAL</b></a></code> <sub>read-only</sub> | A game on ProLeak's local server. |
-| <code>str</code> | <code><a href="#unknown"><b>UNKNOWN</b></a></code> <sub>read-only</sub> | A game ProLeak cannot place. |
+| <code><a href="#kind"><b>kind</b></a></code> <sub>read-only</sub> | <code>str</code> | The kind of server the game is connected to: one of the values below. |
+| <code><a href="#menu"><b>MENU</b></a></code> <sub>read-only</sub> | <code>str</code> | In the menus, connected to no game. |
+| <code><a href="#official_ranked"><b>OFFICIAL_RANKED</b></a></code> <sub>read-only</sub> | <code>str</code> | A ranked game on the official servers. |
+| <code><a href="#official_casual"><b>OFFICIAL_CASUAL</b></a></code> <sub>read-only</sub> | <code>str</code> | Any other game on the official servers. |
+| <code><a href="#local"><b>LOCAL</b></a></code> <sub>read-only</sub> | <code>str</code> | A game on ProLeak's local server. |
+| <code><a href="#unknown"><b>UNKNOWN</b></a></code> <sub>read-only</sub> | <code>str</code> | A game ProLeak cannot place. |
 
 ## Detailed description
 
@@ -34,127 +34,111 @@ What kind of server the game is connected to, and what that allows.
 
 <a id="allows"></a>
 
-### `allows`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>allows</b>(capability) -&gt; bool</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# True when capability is allowed on the current server.
 def allows(capability: str) -> bool
 ```
 
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>capability</code> | <code>str</code> | required | `observe`, `actions`, `cosmetics.modify` or `raw.access`. |
 
 </details>
-
-True when `capability` is allowed on the current server.
 
 <a id="require"></a>
 
-### `require`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>require</b>(capability) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Raise NotAllowedHere unless capability is allowed on the current server.
 def require(capability: str) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
 | <code>capability</code> | <code>str</code> | required | `observe`, `actions`, `cosmetics.modify` or `raw.access`. |
 
 </details>
-
-Raise `NotAllowedHere` unless `capability` is allowed on the current server.
 
 ## Value documentation
 
 <a id="kind"></a>
 
-### `kind`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# The kind of server the game is connected to: one of the values below.
 kind: str  # read-only
 ```
 
 </div>
 
-The kind of server the game is connected to: one of the values below.
-
 <a id="menu"></a>
-
-### `MENU`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# In the menus, connected to no game.
 MENU: str  # read-only
 ```
 
 </div>
 
-In the menus, connected to no game.
-
 <a id="official_ranked"></a>
-
-### `OFFICIAL_RANKED`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# A ranked game on the official servers.
 OFFICIAL_RANKED: str  # read-only
 ```
 
 </div>
 
-A ranked game on the official servers.
-
 <a id="official_casual"></a>
-
-### `OFFICIAL_CASUAL`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Any other game on the official servers.
 OFFICIAL_CASUAL: str  # read-only
 ```
 
 </div>
 
-Any other game on the official servers.
-
 <a id="local"></a>
-
-### `LOCAL`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# A game on ProLeak's local server.
 LOCAL: str  # read-only
 ```
 
 </div>
 
-A game on ProLeak's local server.
-
 <a id="unknown"></a>
-
-### `UNKNOWN`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# A game ProLeak cannot place.
 UNKNOWN: str  # read-only
 ```
 
 </div>
-
-A game ProLeak cannot place.
 
 ---
 

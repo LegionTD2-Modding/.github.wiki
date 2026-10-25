@@ -73,7 +73,7 @@ bot is the Mastermind with one of a bot's fourteen playstyles at random.
 | Key | Meaning |
 |---|---|
 | `local_map` | The map, as its zip in the game's `Maps` folder is named (`legiontd2` or `legiontd2_2v2`). Unset, the 2v2 map for two lanes a side or fewer and the classic map for three or four. The 2v2 map seats two a side. |
-| `local_seasonal` | `true` shows the classic map's seasonal decorations (lights, snowmen, candy canes), as the game does when its video option for seasonal decorations is on. Unset, local games hide them. |
+| `local_seasonal` | `true` shows the classic map's seasonal decorations (lights, snowmen, candy canes) as the game does: in a game build that switches them on for the season, with the video option for seasonal decorations on. Unset, local games hide them. |
 | `local_game_elo` | The game Elo, 0 to 10000, for the few rules that depend on it (such as the Mastermind draw). Unset, those rules use their default. |
 
 ## Sandbox

@@ -19,20 +19,20 @@ The game's data: units, legions, waves, mercenaries, legion spells, masterminds,
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code><a href="#unitinfo-class">UnitInfo</a> &#124; None</code> | <code><a href="#unit"><b>unit</b></a>(unit_type: str)</code> | The [UnitInfo](API-Game-data#unitinfo-class) of `unit_type`, or None. |
-| <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#units"><b>units</b></a>(kind: str &#124; None = None, name: str &#124; None = None, legion: str &#124; None = None, tier: int &#124; None = None, role: str &#124; None = None, attack_type: str &#124; None = None, armor_type: str &#124; None = None, where: Callable[[<a href="#unitinfo-class">UnitInfo</a>], bool] &#124; None = None)</code> | Every unit type that matches each filter given; a filter left None matches every unit type. |
-| <code><a href="#legioninfo-class">LegionInfo</a> &#124; None</code> | <code><a href="#legion"><b>legion</b></a>(legion_id: str)</code> | A [LegionInfo](API-Game-data#legioninfo-class) by id or name, or None. |
-| <code>list[<a href="#legioninfo-class">LegionInfo</a>]</code> | <code><a href="#legions"><b>legions</b></a>()</code> | Every legion. |
-| <code>list[<a href="#waveinfo-class">WaveInfo</a>]</code> | <code><a href="#waves"><b>waves</b></a>()</code> | Every wave, by number (the tables' template row, level 0, is left out). |
-| <code><a href="#waveinfo-class">WaveInfo</a> &#124; None</code> | <code><a href="#wave"><b>wave</b></a>(number: int)</code> | The [WaveInfo](API-Game-data#waveinfo-class) of wave `number`, or None. |
-| <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#mercenaries"><b>mercenaries</b></a>()</code> | Every mercenary a player can send, cheapest first. |
-| <code><a href="#spellinfo-class">SpellInfo</a> &#124; None</code> | <code><a href="#spell"><b>spell</b></a>(spell_id: str)</code> | A [SpellInfo](API-Game-data#spellinfo-class) by id or name, or None. |
-| <code>list[<a href="#spellinfo-class">SpellInfo</a>]</code> | <code><a href="#spells"><b>spells</b></a>()</code> | Every legion spell. |
-| <code><a href="#mastermindinfo-class">MastermindInfo</a> &#124; None</code> | <code><a href="#mastermind"><b>mastermind</b></a>(mastermind_id: str)</code> | A [MastermindInfo](API-Game-data#mastermindinfo-class) by id or name, or None. |
-| <code>list[<a href="#mastermindinfo-class">MastermindInfo</a>]</code> | <code><a href="#masterminds"><b>masterminds</b></a>()</code> | Every Mastermind playstyle. |
-| <code>list[<a href="#kingupgradeinfo-class">KingUpgradeInfo</a>]</code> | <code><a href="#king_upgrades"><b>king_upgrades</b></a>()</code> | The three king upgrades. |
+| <code><a href="#unit"><b>unit</b></a>(unit_type: str)</code> | <code><a href="#unitinfo-class">UnitInfo</a> &#124; None</code> | The [UnitInfo](API-Game-data#unitinfo-class) of `unit_type`, or None. |
+| <code><a href="#units"><b>units</b></a>(kind: str &#124; None = None, name: str &#124; None = None, legion: str &#124; None = None, tier: int &#124; None = None, role: str &#124; None = None, attack_type: str &#124; None = None, armor_type: str &#124; None = None, where: Callable[[<a href="#unitinfo-class">UnitInfo</a>], bool] &#124; None = None)</code> | <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | Every unit type that matches each filter given; a filter left None matches every unit type. |
+| <code><a href="#legion"><b>legion</b></a>(legion_id: str)</code> | <code><a href="#legioninfo-class">LegionInfo</a> &#124; None</code> | A [LegionInfo](API-Game-data#legioninfo-class) by id or name, or None. |
+| <code><a href="#legions"><b>legions</b></a>()</code> | <code>list[<a href="#legioninfo-class">LegionInfo</a>]</code> | Every legion. |
+| <code><a href="#waves"><b>waves</b></a>()</code> | <code>list[<a href="#waveinfo-class">WaveInfo</a>]</code> | Every wave, by number (the tables' template row, level 0, is left out). |
+| <code><a href="#wave"><b>wave</b></a>(number: int)</code> | <code><a href="#waveinfo-class">WaveInfo</a> &#124; None</code> | The [WaveInfo](API-Game-data#waveinfo-class) of wave `number`, or None. |
+| <code><a href="#mercenaries"><b>mercenaries</b></a>()</code> | <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | Every mercenary a player can send, cheapest first. |
+| <code><a href="#spell"><b>spell</b></a>(spell_id: str)</code> | <code><a href="#spellinfo-class">SpellInfo</a> &#124; None</code> | A [SpellInfo](API-Game-data#spellinfo-class) by id or name, or None. |
+| <code><a href="#spells"><b>spells</b></a>()</code> | <code>list[<a href="#spellinfo-class">SpellInfo</a>]</code> | Every legion spell. |
+| <code><a href="#mastermind"><b>mastermind</b></a>(mastermind_id: str)</code> | <code><a href="#mastermindinfo-class">MastermindInfo</a> &#124; None</code> | A [MastermindInfo](API-Game-data#mastermindinfo-class) by id or name, or None. |
+| <code><a href="#masterminds"><b>masterminds</b></a>()</code> | <code>list[<a href="#mastermindinfo-class">MastermindInfo</a>]</code> | Every Mastermind playstyle. |
+| <code><a href="#king_upgrades"><b>king_upgrades</b></a>()</code> | <code>list[<a href="#kingupgradeinfo-class">KingUpgradeInfo</a>]</code> | The three king upgrades. |
 
 ## Detailed description
 
@@ -44,14 +44,17 @@ None or empty lists.
 
 <a id="unit"></a>
 
-### `unit`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>unit</b>(unit_type) -&gt; UnitInfo | None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# The UnitInfo of unit_type, or None.
 def unit(unit_type: str) -> UnitInfo | None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -59,16 +62,13 @@ def unit(unit_type: str) -> UnitInfo | None
 
 </details>
 
-The [UnitInfo](API-Game-data#unitinfo-class) of `unit_type`, or None.
-
 <a id="units"></a>
 
-### `units`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>units</b>(kind, name, legion, tier, role, attack_type, armor_type, where) -&gt; list[UnitInfo]</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Every unit type that matches each filter given; a filter left None matches
+# every unit type.
 def units(
     kind: str | None = None,
     name: str | None = None,
@@ -80,6 +80,11 @@ def units(
     where: Callable[[UnitInfo], bool] | None = None,
 ) -> list[UnitInfo]
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -94,18 +99,19 @@ def units(
 
 </details>
 
-Every unit type that matches each filter given; a filter left None matches every unit type.
-
 <a id="legion"></a>
 
-### `legion`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>legion</b>(legion_id) -&gt; LegionInfo | None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# A LegionInfo by id or name, or None.
 def legion(legion_id: str) -> LegionInfo | None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -113,46 +119,41 @@ def legion(legion_id: str) -> LegionInfo | None
 
 </details>
 
-A [LegionInfo](API-Game-data#legioninfo-class) by id or name, or None.
-
 <a id="legions"></a>
-
-### `legions`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Every legion.
 def legions() -> list[LegionInfo]
 ```
 
 </div>
 
-Every legion.
-
 <a id="waves"></a>
-
-### `waves`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Every wave, by number (the tables' template row, level 0, is left out).
 def waves() -> list[WaveInfo]
 ```
 
 </div>
 
-Every wave, by number (the tables' template row, level 0, is left out).
-
 <a id="wave"></a>
 
-### `wave`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>wave</b>(number) -&gt; WaveInfo | None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# The WaveInfo of wave number, or None.
 def wave(number: int) -> WaveInfo | None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -160,32 +161,30 @@ def wave(number: int) -> WaveInfo | None
 
 </details>
 
-The [WaveInfo](API-Game-data#waveinfo-class) of wave `number`, or None.
-
 <a id="mercenaries"></a>
-
-### `mercenaries`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Every mercenary a player can send, cheapest first.
 def mercenaries() -> list[UnitInfo]
 ```
 
 </div>
 
-Every mercenary a player can send, cheapest first.
-
 <a id="spell"></a>
 
-### `spell`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>spell</b>(spell_id) -&gt; SpellInfo | None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# A SpellInfo by id or name, or None.
 def spell(spell_id: str) -> SpellInfo | None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -193,32 +192,30 @@ def spell(spell_id: str) -> SpellInfo | None
 
 </details>
 
-A [SpellInfo](API-Game-data#spellinfo-class) by id or name, or None.
-
 <a id="spells"></a>
-
-### `spells`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Every legion spell.
 def spells() -> list[SpellInfo]
 ```
 
 </div>
 
-Every legion spell.
-
 <a id="mastermind"></a>
 
-### `mastermind`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>mastermind</b>(mastermind_id) -&gt; MastermindInfo | None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# A MastermindInfo by id or name, or None.
 def mastermind(mastermind_id: str) -> MastermindInfo | None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -226,661 +223,572 @@ def mastermind(mastermind_id: str) -> MastermindInfo | None
 
 </details>
 
-A [MastermindInfo](API-Game-data#mastermindinfo-class) by id or name, or None.
-
 <a id="masterminds"></a>
-
-### `masterminds`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Every Mastermind playstyle.
 def masterminds() -> list[MastermindInfo]
 ```
 
 </div>
 
-Every Mastermind playstyle.
-
 <a id="king_upgrades"></a>
-
-### `king_upgrades`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The three king upgrades.
 def king_upgrades() -> list[KingUpgradeInfo]
 ```
 
 </div>
 
-The three king upgrades.
-
 <a id="unitinfo-class"></a>
 
-## UnitInfo class
+<div class="api-signature" markdown="1">
 
-A unit type: a fighter, a mercenary, a wave unit, a worker or a king.
+```python
+# A unit type: a fighter, a mercenary, a wave unit, a worker or a king.
+class UnitInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#unitinfo-id"><b>id</b></a></code> | Its id, such as `peewee_unit_id`. |
-| <code>str</code> | <code><a href="#unitinfo-name"><b>name</b></a></code> | Its name in the game, such as `Peewee`. |
-| <code>str</code> | <code><a href="#unitinfo-legion"><b>legion</b></a></code> | Its legion's id; empty for a unit of no legion. |
-| <code>int</code> | <code><a href="#unitinfo-tier"><b>tier</b></a></code> | Its tier, 1 to 6; 0 for a unit with none. |
-| <code>str</code> | <code><a href="#unitinfo-role"><b>role</b></a></code> | The game's `inforole` field; empty when the game sets none. |
-| <code>str</code> | <code><a href="#unitinfo-unit_class"><b>unit_class</b></a></code> | `"fighter"`, `"mercenary"`, `"wave"`, `"worker"`, `"king"` or `"other"`. |
-| <code>int</code> | <code><a href="#unitinfo-gold_cost"><b>gold_cost</b></a></code> | Gold to build or upgrade into it. |
-| <code>int</code> | <code><a href="#unitinfo-mythium_cost"><b>mythium_cost</b></a></code> | Mythium to send it (a mercenary). |
-| <code>int</code> | <code><a href="#unitinfo-food_cost"><b>food_cost</b></a></code> | Food it takes. |
-| <code>int</code> | <code><a href="#unitinfo-value"><b>value</b></a></code> | Its value with the upgrades that lead to it. |
-| <code>int</code> | <code><a href="#unitinfo-income"><b>income</b></a></code> | Income it gives when sent (a mercenary). |
-| <code>str</code> | <code><a href="#unitinfo-attack_type"><b>attack_type</b></a></code> | Its attack type, such as `atk_pierce`. |
-| <code>str</code> | <code><a href="#unitinfo-armor_type"><b>armor_type</b></a></code> | Its armor type, such as `arm_fortified`. |
-| <code>list[str]</code> | <code><a href="#unitinfo-abilities"><b>abilities</b></a></code> | The ids of its abilities. |
-| <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#unitinfo-evolves_to"><b>evolves_to</b></a></code> <sub>read-only</sub> | The units this one upgrades into (a branch has several). |
-| <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#unitinfo-evolves_from"><b>evolves_from</b></a></code> <sub>read-only</sub> | The units that upgrade into this one. |
+| <code><a href="#unitinfo-id"><b>id</b></a></code> | <code>str</code> | Its id, such as `peewee_unit_id`. |
+| <code><a href="#unitinfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game, such as `Peewee`. |
+| <code><a href="#unitinfo-legion"><b>legion</b></a></code> | <code>str</code> | Its legion's id; empty for a unit of no legion. |
+| <code><a href="#unitinfo-tier"><b>tier</b></a></code> | <code>int</code> | Its tier, 1 to 6; 0 for a unit with none. |
+| <code><a href="#unitinfo-role"><b>role</b></a></code> | <code>str</code> | The game's `inforole` field; empty when the game sets none. |
+| <code><a href="#unitinfo-unit_class"><b>unit_class</b></a></code> | <code>str</code> | `"fighter"`, `"mercenary"`, `"wave"`, `"worker"`, `"king"` or `"other"`. |
+| <code><a href="#unitinfo-gold_cost"><b>gold_cost</b></a></code> | <code>int</code> | Gold to build or upgrade into it. |
+| <code><a href="#unitinfo-mythium_cost"><b>mythium_cost</b></a></code> | <code>int</code> | Mythium to send it (a mercenary). |
+| <code><a href="#unitinfo-food_cost"><b>food_cost</b></a></code> | <code>int</code> | Food it takes. |
+| <code><a href="#unitinfo-value"><b>value</b></a></code> | <code>int</code> | Its value with the upgrades that lead to it. |
+| <code><a href="#unitinfo-income"><b>income</b></a></code> | <code>int</code> | Income it gives when sent (a mercenary). |
+| <code><a href="#unitinfo-attack_type"><b>attack_type</b></a></code> | <code>str</code> | Its attack type, such as `atk_pierce`. |
+| <code><a href="#unitinfo-armor_type"><b>armor_type</b></a></code> | <code>str</code> | Its armor type, such as `arm_fortified`. |
+| <code><a href="#unitinfo-abilities"><b>abilities</b></a></code> | <code>list[str]</code> | The ids of its abilities. |
+| <code><a href="#unitinfo-evolves_to"><b>evolves_to</b></a></code> <sub>read-only</sub> | <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | The units this one upgrades into (a branch has several). |
+| <code><a href="#unitinfo-evolves_from"><b>evolves_from</b></a></code> <sub>read-only</sub> | <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | The units that upgrade into this one. |
 
 ### Property documentation
 
 <a id="unitinfo-id"></a>
 
-#### `id`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Its id, such as peewee_unit_id.
 id: str
 ```
 
 </div>
 
-Its id, such as `peewee_unit_id`.
-
 <a id="unitinfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game, such as Peewee.
 name: str
 ```
 
 </div>
 
-Its name in the game, such as `Peewee`.
-
 <a id="unitinfo-legion"></a>
-
-#### `legion`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its legion's id; empty for a unit of no legion.
 legion: str
 ```
 
 </div>
 
-Its legion's id; empty for a unit of no legion.
-
 <a id="unitinfo-tier"></a>
-
-#### `tier`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its tier, 1 to 6; 0 for a unit with none.
 tier: int
 ```
 
 </div>
 
-Its tier, 1 to 6; 0 for a unit with none.
-
 <a id="unitinfo-role"></a>
-
-#### `role`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The game's inforole field; empty when the game sets none.
 role: str
 ```
 
 </div>
 
-The game's `inforole` field; empty when the game sets none.
-
 <a id="unitinfo-unit_class"></a>
-
-#### `unit_class`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# "fighter", "mercenary", "wave", "worker", "king" or "other".
 unit_class: str
 ```
 
 </div>
 
-`"fighter"`, `"mercenary"`, `"wave"`, `"worker"`, `"king"` or `"other"`.
-
 <a id="unitinfo-gold_cost"></a>
-
-#### `gold_cost`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Gold to build or upgrade into it.
 gold_cost: int
 ```
 
 </div>
 
-Gold to build or upgrade into it.
-
 <a id="unitinfo-mythium_cost"></a>
-
-#### `mythium_cost`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Mythium to send it (a mercenary).
 mythium_cost: int
 ```
 
 </div>
 
-Mythium to send it (a mercenary).
-
 <a id="unitinfo-food_cost"></a>
-
-#### `food_cost`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Food it takes.
 food_cost: int
 ```
 
 </div>
 
-Food it takes.
-
 <a id="unitinfo-value"></a>
-
-#### `value`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its value with the upgrades that lead to it.
 value: int
 ```
 
 </div>
 
-Its value with the upgrades that lead to it.
-
 <a id="unitinfo-income"></a>
-
-#### `income`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Income it gives when sent (a mercenary).
 income: int
 ```
 
 </div>
 
-Income it gives when sent (a mercenary).
-
 <a id="unitinfo-attack_type"></a>
-
-#### `attack_type`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its attack type, such as atk_pierce.
 attack_type: str
 ```
 
 </div>
 
-Its attack type, such as `atk_pierce`.
-
 <a id="unitinfo-armor_type"></a>
-
-#### `armor_type`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its armor type, such as arm_fortified.
 armor_type: str
 ```
 
 </div>
 
-Its armor type, such as `arm_fortified`.
-
 <a id="unitinfo-abilities"></a>
-
-#### `abilities`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The ids of its abilities.
 abilities: list[str]
 ```
 
 </div>
 
-The ids of its abilities.
-
 <a id="unitinfo-evolves_to"></a>
-
-#### `evolves_to`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The units this one upgrades into (a branch has several).
 evolves_to: list[UnitInfo]  # read-only
 ```
 
 </div>
 
-The units this one upgrades into (a branch has several).
-
 <a id="unitinfo-evolves_from"></a>
-
-#### `evolves_from`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The units that upgrade into this one.
 evolves_from: list[UnitInfo]  # read-only
 ```
 
 </div>
 
-The units that upgrade into this one.
-
 <a id="legioninfo-class"></a>
 
-## LegionInfo class
+<div class="api-signature" markdown="1">
 
-A legion (Element, Grove, ... Mastermind).
+```python
+# A legion (Element, Grove, ... Mastermind).
+class LegionInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#legioninfo-id"><b>id</b></a></code> | Its id, such as `element_legion_id`. |
-| <code>str</code> | <code><a href="#legioninfo-name"><b>name</b></a></code> | Its name in the game. |
-| <code>bool</code> | <code><a href="#legioninfo-playable"><b>playable</b></a></code> | Whether a player can pick it. |
+| <code><a href="#legioninfo-id"><b>id</b></a></code> | <code>str</code> | Its id, such as `element_legion_id`. |
+| <code><a href="#legioninfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game. |
+| <code><a href="#legioninfo-playable"><b>playable</b></a></code> | <code>bool</code> | Whether a player can pick it. |
 
-| Returns | Method | Description |
+| Method | Returns | Description |
 |---|---|---|
-| <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | <code><a href="#legioninfo-fighters"><b>fighters</b></a>()</code> | Every fighter of this legion, base units and upgrades. |
+| <code><a href="#legioninfo-fighters"><b>fighters</b></a>()</code> | <code>list[<a href="#unitinfo-class">UnitInfo</a>]</code> | Every fighter of this legion, base units and upgrades. |
 
 ### Property documentation
 
 <a id="legioninfo-id"></a>
 
-#### `id`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Its id, such as element_legion_id.
 id: str
 ```
 
 </div>
 
-Its id, such as `element_legion_id`.
-
 <a id="legioninfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game.
 name: str
 ```
 
 </div>
 
-Its name in the game.
-
 <a id="legioninfo-playable"></a>
-
-#### `playable`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Whether a player can pick it.
 playable: bool
 ```
 
 </div>
 
-Whether a player can pick it.
-
 ### Method documentation
 
 <a id="legioninfo-fighters"></a>
 
-#### `fighters`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Every fighter of this legion, base units and upgrades.
 def fighters() -> list[UnitInfo]
 ```
 
 </div>
 
-Every fighter of this legion, base units and upgrades.
-
 <a id="waveinfo-class"></a>
 
-## WaveInfo class
+<div class="api-signature" markdown="1">
 
-One of the waves: its number, name, unit type and count.
+```python
+# One of the waves: its number, name, unit type and count.
+class WaveInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>int</code> | <code><a href="#waveinfo-number"><b>number</b></a></code> | Its number, from 1. |
-| <code>str</code> | <code><a href="#waveinfo-name"><b>name</b></a></code> | Its name in the game, such as `Crabs`. |
-| <code><a href="#unitinfo-class">UnitInfo</a> &#124; None</code> | <code><a href="#waveinfo-unit"><b>unit</b></a></code> | The unit type it sends. |
-| <code>int</code> | <code><a href="#waveinfo-count"><b>count</b></a></code> | How many units it sends a lane. |
-| <code>int</code> | <code><a href="#waveinfo-recommended_value"><b>recommended_value</b></a></code> | The value the game recommends a player hold for it. |
+| <code><a href="#waveinfo-number"><b>number</b></a></code> | <code>int</code> | Its number, from 1. |
+| <code><a href="#waveinfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game, such as `Crabs`. |
+| <code><a href="#waveinfo-unit"><b>unit</b></a></code> | <code><a href="#unitinfo-class">UnitInfo</a> &#124; None</code> | The unit type it sends. |
+| <code><a href="#waveinfo-count"><b>count</b></a></code> | <code>int</code> | How many units it sends a lane. |
+| <code><a href="#waveinfo-recommended_value"><b>recommended_value</b></a></code> | <code>int</code> | The value the game recommends a player hold for it. |
 
 ### Property documentation
 
 <a id="waveinfo-number"></a>
 
-#### `number`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Its number, from 1.
 number: int
 ```
 
 </div>
 
-Its number, from 1.
-
 <a id="waveinfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game, such as Crabs.
 name: str
 ```
 
 </div>
 
-Its name in the game, such as `Crabs`.
-
 <a id="waveinfo-unit"></a>
-
-#### `unit`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The unit type it sends.
 unit: UnitInfo | None
 ```
 
 </div>
 
-The unit type it sends.
-
 <a id="waveinfo-count"></a>
-
-#### `count`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# How many units it sends a lane.
 count: int
 ```
 
 </div>
 
-How many units it sends a lane.
-
 <a id="waveinfo-recommended_value"></a>
-
-#### `recommended_value`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The value the game recommends a player hold for it.
 recommended_value: int
 ```
 
 </div>
 
-The value the game recommends a player hold for it.
-
 <a id="spellinfo-class"></a>
 
-## SpellInfo class
+<div class="api-signature" markdown="1">
 
-A legion spell, offered at wave 11.
+```python
+# A legion spell, offered at wave 11.
+class SpellInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#spellinfo-id"><b>id</b></a></code> | Its id. |
-| <code>str</code> | <code><a href="#spellinfo-name"><b>name</b></a></code> | Its name in the game. |
-| <code>str</code> | <code><a href="#spellinfo-description"><b>description</b></a></code> | Its text in the game. |
-| <code>str</code> | <code><a href="#spellinfo-category"><b>category</b></a></code> | Its category in the game's spell picker. |
-| <code>str</code> | <code><a href="#spellinfo-ability"><b>ability</b></a></code> | The ability it puts on a fighter; empty for a spell put on none. |
-| <code>bool</code> | <code><a href="#spellinfo-targets_fighter"><b>targets_fighter</b></a></code> | Whether it is put on one fighter. |
+| <code><a href="#spellinfo-id"><b>id</b></a></code> | <code>str</code> | Its id. |
+| <code><a href="#spellinfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game. |
+| <code><a href="#spellinfo-description"><b>description</b></a></code> | <code>str</code> | Its text in the game. |
+| <code><a href="#spellinfo-category"><b>category</b></a></code> | <code>str</code> | Its category in the game's spell picker. |
+| <code><a href="#spellinfo-ability"><b>ability</b></a></code> | <code>str</code> | The ability it puts on a fighter; empty for a spell put on none. |
+| <code><a href="#spellinfo-targets_fighter"><b>targets_fighter</b></a></code> | <code>bool</code> | Whether it is put on one fighter. |
 
 ### Property documentation
 
 <a id="spellinfo-id"></a>
 
-#### `id`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Its id.
 id: str
 ```
 
 </div>
 
-Its id.
-
 <a id="spellinfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game.
 name: str
 ```
 
 </div>
 
-Its name in the game.
-
 <a id="spellinfo-description"></a>
-
-#### `description`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its text in the game.
 description: str
 ```
 
 </div>
 
-Its text in the game.
-
 <a id="spellinfo-category"></a>
-
-#### `category`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its category in the game's spell picker.
 category: str
 ```
 
 </div>
 
-Its category in the game's spell picker.
-
 <a id="spellinfo-ability"></a>
-
-#### `ability`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The ability it puts on a fighter; empty for a spell put on none.
 ability: str
 ```
 
 </div>
 
-The ability it puts on a fighter; empty for a spell put on none.
-
 <a id="spellinfo-targets_fighter"></a>
-
-#### `targets_fighter`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Whether it is put on one fighter.
 targets_fighter: bool
 ```
 
 </div>
 
-Whether it is put on one fighter.
-
 <a id="mastermindinfo-class"></a>
 
-## MastermindInfo class
+<div class="api-signature" markdown="1">
 
-A Mastermind playstyle (Lock-In, Greed, Redraw, ...).
+```python
+# A Mastermind playstyle (Lock-In, Greed, Redraw, ...).
+class MastermindInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#mastermindinfo-id"><b>id</b></a></code> | Its id. |
-| <code>str</code> | <code><a href="#mastermindinfo-name"><b>name</b></a></code> | Its name in the game. |
-| <code>str</code> | <code><a href="#mastermindinfo-description"><b>description</b></a></code> | Its text in the game. |
+| <code><a href="#mastermindinfo-id"><b>id</b></a></code> | <code>str</code> | Its id. |
+| <code><a href="#mastermindinfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game. |
+| <code><a href="#mastermindinfo-description"><b>description</b></a></code> | <code>str</code> | Its text in the game. |
 
 ### Property documentation
 
 <a id="mastermindinfo-id"></a>
 
-#### `id`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# Its id.
 id: str
 ```
 
 </div>
 
-Its id.
-
 <a id="mastermindinfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game.
 name: str
 ```
 
 </div>
 
-Its name in the game.
-
 <a id="mastermindinfo-description"></a>
-
-#### `description`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its text in the game.
 description: str
 ```
 
 </div>
 
-Its text in the game.
-
 <a id="kingupgradeinfo-class"></a>
 
-## KingUpgradeInfo class
+<div class="api-signature" markdown="1">
 
-One of the three king upgrades: `attack`, `regen` or `spell`.
+```python
+# One of the three king upgrades: attack, regen or spell.
+class KingUpgradeInfo
+```
 
-| Type | Property | Description |
+</div>
+
+| Property | Type | Description |
 |---|---|---|
-| <code>str</code> | <code><a href="#kingupgradeinfo-id"><b>id</b></a></code> | `"attack"`, `"regen"` or `"spell"`. |
-| <code>str</code> | <code><a href="#kingupgradeinfo-research"><b>research</b></a></code> | The game's research id for it. |
-| <code>str</code> | <code><a href="#kingupgradeinfo-name"><b>name</b></a></code> | Its name in the game. |
+| <code><a href="#kingupgradeinfo-id"><b>id</b></a></code> | <code>str</code> | `"attack"`, `"regen"` or `"spell"`. |
+| <code><a href="#kingupgradeinfo-research"><b>research</b></a></code> | <code>str</code> | The game's research id for it. |
+| <code><a href="#kingupgradeinfo-name"><b>name</b></a></code> | <code>str</code> | Its name in the game. |
 
 ### Property documentation
 
 <a id="kingupgradeinfo-id"></a>
 
-#### `id`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# "attack", "regen" or "spell".
 id: str
 ```
 
 </div>
 
-`"attack"`, `"regen"` or `"spell"`.
-
 <a id="kingupgradeinfo-research"></a>
-
-#### `research`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# The game's research id for it.
 research: str
 ```
 
 </div>
 
-The game's research id for it.
-
 <a id="kingupgradeinfo-name"></a>
-
-#### `name`
 
 <div class="api-signature" markdown="1">
 
 ```python
+# Its name in the game.
 name: str
 ```
 
 </div>
-
-Its name in the game.
 
 ---
 

@@ -8,30 +8,38 @@ Background work that never blocks the game.
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>concurrent.futures.Future</code> | <code><a href="#run_in_thread"><b>run_in_thread</b></a>(fn: Callable, *args, **kwargs)</code> | Run <code>fn(&#42;args,&nbsp;&#42;&#42;kwargs)</code> on a worker thread; returns a `concurrent.futures.Future`. |
-| <code>None</code> | <code><a href="#call_soon_main"><b>call_soon_main</b></a>(fn: Callable, *args)</code> | Queue `fn(*args)` for the game's main thread at the next frame. |
-| <code>concurrent.futures.Future</code> | <code><a href="#spawn"><b>spawn</b></a>(coro: Coroutine)</code> | Run a coroutine on ProLeak's shared asyncio loop; returns a `concurrent.futures.Future`. |
+| <code><a href="#run_in_thread"><b>run_in_thread</b></a>(fn: Callable, *args, **kwargs)</code> | <code>concurrent.futures.Future</code> | Run <code>fn(&#42;args,&nbsp;&#42;&#42;kwargs)</code> on a worker thread; returns a `concurrent.futures.Future`. |
+| <code><a href="#call_soon_main"><b>call_soon_main</b></a>(fn: Callable, *args)</code> | <code>None</code> | Queue `fn(*args)` for the game's main thread at the next frame. |
+| <code><a href="#spawn"><b>spawn</b></a>(coro: Coroutine)</code> | <code>concurrent.futures.Future</code> | Run a coroutine on ProLeak's shared asyncio loop; returns a `concurrent.futures.Future`. |
 
 ## Values
 
-| Type | Value | Description |
+| Value | Type | Description |
 |---|---|---|
-| <code>asyncio.AbstractEventLoop</code> | <code><a href="#loop"><b>loop</b></a></code> <sub>read-only</sub> | ProLeak's shared asyncio loop, which [spawn](API-Background-tasks#spawn) runs on. |
+| <code><a href="#loop"><b>loop</b></a></code> <sub>read-only</sub> | <code>asyncio.AbstractEventLoop</code> | ProLeak's shared asyncio loop, which [spawn](API-Background-tasks#spawn) runs on. |
 
 ## Function documentation
 
 <a id="run_in_thread"></a>
 
-### `run_in_thread`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>run_in_thread</b>(fn, *args, **kwargs) -&gt; concurrent.futures.Future</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Run fn(*args, **kwargs) on a worker thread; returns a
+# concurrent.futures.Future.
 def run_in_thread(fn: Callable, *args, **kwargs) -> concurrent.futures.Future
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+Pending work is cancelled when the plugin unloads, and running work receives
+`PluginUnloaded`. Game objects are not safe here; hand results back with
+[call_soon_main](API-Background-tasks#call_soon_main).
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -41,22 +49,20 @@ def run_in_thread(fn: Callable, *args, **kwargs) -> concurrent.futures.Future
 
 </details>
 
-Run <code>fn(&#42;args,&nbsp;&#42;&#42;kwargs)</code> on a worker thread; returns a `concurrent.futures.Future`.
-
-Pending work is cancelled when the plugin unloads, and running work receives
-`PluginUnloaded`. Game objects are not safe here; hand results back with
-[call_soon_main](API-Background-tasks#call_soon_main).
-
 <a id="call_soon_main"></a>
 
-### `call_soon_main`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>call_soon_main</b>(fn, *args) -&gt; None</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Queue fn(*args) for the game's main thread at the next frame. Safe from
+# any thread.
 def call_soon_main(fn: Callable, *args) -> None
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -65,18 +71,22 @@ def call_soon_main(fn: Callable, *args) -> None
 
 </details>
 
-Queue `fn(*args)` for the game's main thread at the next frame. Safe from any thread.
-
 <a id="spawn"></a>
 
-### `spawn`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>spawn</b>(coro) -&gt; concurrent.futures.Future</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Run a coroutine on ProLeak's shared asyncio loop; returns a
+# concurrent.futures.Future.
 def spawn(coro: Coroutine) -> concurrent.futures.Future
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
+
+The task is cancelled when the plugin unloads.
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -84,25 +94,19 @@ def spawn(coro: Coroutine) -> concurrent.futures.Future
 
 </details>
 
-Run a coroutine on ProLeak's shared asyncio loop; returns a `concurrent.futures.Future`.
-
-The task is cancelled when the plugin unloads.
-
 ## Value documentation
 
 <a id="loop"></a>
 
-### `loop`
-
 <div class="api-signature" markdown="1">
 
 ```python
+# ProLeak's shared asyncio loop, which spawn runs on. It runs on its own
+# thread.
 loop: asyncio.AbstractEventLoop  # read-only
 ```
 
 </div>
-
-ProLeak's shared asyncio loop, which [spawn](API-Background-tasks#spawn) runs on. It runs on its own thread.
 
 ---
 

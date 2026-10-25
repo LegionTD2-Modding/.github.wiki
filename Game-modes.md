@@ -95,7 +95,7 @@ In `setup`, `game.lanes[slot]` (slots 1 to 8; 1 to 4 are the west team) takes on
 |---|---|
 | `human()` | the player at this computer (slot 1) |
 | `bot(modes.bots.basic())` | ProLeak's bot (see below) |
-| `idle()` | plays: its waves come and nobody builds |
+| `idle()` | plays: its waves come and nobody builds. The lane's player never readies, so wave 1 waits for its timer |
 | `closed()` | is no lane at all |
 
 A team with nobody on it has no king. The lanes are fixed once the game starts.

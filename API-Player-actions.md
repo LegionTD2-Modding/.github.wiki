@@ -8,12 +8,12 @@ Act as the player. Needs the `actions` capability (local servers).
 
 ## Functions
 
-| Returns | Function | Description |
+| Function | Returns | Description |
 |---|---|---|
-| <code>bool</code> | <code><a href="#build"><b>build</b></a>(builder_unit: int, unit_type: str, x: float, z: float)</code> | Place `unit_type` at map point <code>(x,&nbsp;z)</code> with your builder unit. |
-| <code>bool</code> | <code><a href="#train"><b>train</b></a>(unit: int, unit_type: str)</code> | Train `unit_type` (a worker) at `unit`, as the player does from that unit's panel. |
-| <code>bool</code> | <code><a href="#hire"><b>hire</b></a>(unit: int, unit_type: str)</code> | Hire mercenary `unit_type` from `unit` (your king or barracks). |
-| <code>bool</code> | <code><a href="#upgrade"><b>upgrade</b></a>(upgrade_id: str, level: int)</code> | Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches). |
+| <code><a href="#build"><b>build</b></a>(builder_unit: int, unit_type: str, x: float, z: float)</code> | <code>bool</code> | Place `unit_type` at map point <code>(x,&nbsp;z)</code> with your builder unit. |
+| <code><a href="#train"><b>train</b></a>(unit: int, unit_type: str)</code> | <code>bool</code> | Train `unit_type` (a worker) at `unit`, as the player does from that unit's panel. |
+| <code><a href="#hire"><b>hire</b></a>(unit: int, unit_type: str)</code> | <code>bool</code> | Hire mercenary `unit_type` from `unit` (your king or barracks). |
+| <code><a href="#upgrade"><b>upgrade</b></a>(upgrade_id: str, level: int)</code> | <code>bool</code> | Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches). |
 
 ## Detailed description
 
@@ -24,14 +24,17 @@ and False when one of the client's own checks refuses it (not enough gold, a blo
 
 <a id="build"></a>
 
-### `build`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>build</b>(builder_unit, unit_type, x, z) -&gt; bool</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Place unit_type at map point (x, z) with your builder unit.
 def build(builder_unit: int, unit_type: str, x: float, z: float) -> bool
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -42,18 +45,20 @@ def build(builder_unit: int, unit_type: str, x: float, z: float) -> bool
 
 </details>
 
-Place `unit_type` at map point <code>(x,&nbsp;z)</code> with your builder unit.
-
 <a id="train"></a>
 
-### `train`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>train</b>(unit, unit_type) -&gt; bool</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Train unit_type (a worker) at unit, as the player does from that unit's
+# panel.
 def train(unit: int, unit_type: str) -> bool
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -62,18 +67,19 @@ def train(unit: int, unit_type: str) -> bool
 
 </details>
 
-Train `unit_type` (a worker) at `unit`, as the player does from that unit's panel.
-
 <a id="hire"></a>
 
-### `hire`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>hire</b>(unit, unit_type) -&gt; bool</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Hire mercenary unit_type from unit (your king or barracks).
 def hire(unit: int, unit_type: str) -> bool
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -82,18 +88,20 @@ def hire(unit: int, unit_type: str) -> bool
 
 </details>
 
-Hire mercenary `unit_type` from `unit` (your king or barracks).
-
 <a id="upgrade"></a>
 
-### `upgrade`
-
-<details class="api-signature" markdown="1">
-<summary><code><b>upgrade</b>(upgrade_id, level) -&gt; bool</code></summary>
+<div class="api-signature" markdown="1">
 
 ```python
+# Buy a king upgrade or Upgrade Supply, to level (the game's data calls
+# these researches).
 def upgrade(upgrade_id: str, level: int) -> bool
 ```
+
+</div>
+
+<details class="api-details" markdown="1">
+<summary>Details</summary>
 
 | Argument | Type | Default | Description |
 |---|---|---|---|
@@ -101,8 +109,6 @@ def upgrade(upgrade_id: str, level: int) -> bool
 | <code>level</code> | <code>int</code> | required | The level the upgrade reaches. |
 
 </details>
-
-Buy a king upgrade or Upgrade Supply, to `level` (the game's data calls these researches).
 
 ---
 

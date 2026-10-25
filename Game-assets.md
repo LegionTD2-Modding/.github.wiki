@@ -54,11 +54,14 @@ plugin unloads, everything it changed goes back to the game's own.
 ## Registering the game's assets
 
 A plugin registers every sound, model and effect of the game it uses with `register(*paths)`
-while it loads (in its module or `on_load`). Once the game has started, ProLeak loads each one in
-the background, as the game loads its own on first use. A game's loading screen waits until every
-registered asset, and every sound and bundle still loading, has loaded, so the plugin's first
-call with one costs nothing. A call naming a path the plugin did not register raises `ValueError`, and so does
-`register` after the plugin has loaded.
+while it loads (in its module or `on_load`). ProLeak loads each one as the game loads its own on
+first use, under a screen that reads "Precaching ProLeak assets" with a bar of how many have
+loaded. At the game's start the screen covers the game until the plugins' assets have loaded, so
+the main menu opens with them ready. A plugin turned on or reloaded from the Mods page later gets
+the same screen for the assets no plugin registered before. A game's loading screen also waits
+for every registered asset, and every sound and bundle still loading, so the plugin's first call
+with one costs nothing. A call naming a path the plugin did not register raises `ValueError`, and
+so does `register` after the plugin has loaded.
 
 A game mode lists the assets only it uses in `assets=` of
 [`modes.mode`](API-Game-modes#mode): they load as the mode's server starts, its loading
