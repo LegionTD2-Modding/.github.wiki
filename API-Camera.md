@@ -1,80 +1,143 @@
 # Camera
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;camera</code> |
+```python
+from proleak import camera
+```
 
 Read the game camera; moving it, and riding a unit in first person, needs the `actions` capability (local games only).
 
 ## Classes
 
-| Class | |
+| Class | Description |
 |---|---|
 | <code><a href="#cameradict-class"><b>CameraDict</b></a></code> | The game camera as [get](API-Camera#get) gives it. |
 | <code><a href="#pov-class"><b>Pov</b></a></code> | A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person). |
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code><a href="#cameradict-class">CameraDict</a></code> | <code><a href="#get"><b>get</b></a>()</code> | Where the game camera is and where it looks. |
 | <code>None</code> | <code><a href="#set"><b>set</b></a>(x: float &#124; None = None, y: float &#124; None = None, z: float &#124; None = None, yaw: float &#124; None = None, pitch: float &#124; None = None, fov: float &#124; None = None)</code> | Move or turn the camera; omitted values stay as they are. |
 | <code>None</code> | <code><a href="#focus_unit"><b>focus_unit</b></a>(unit_id: int)</code> | Center the camera on a unit. |
 | <code>None</code> | <code><a href="#reset"><b>reset</b></a>()</code> | Return the camera to the game's default. |
-| <code><a href="#pov-class">Pov</a></code> | <code><a href="#pov"><b>pov</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int, offset: tuple[float, float, float] = (0.0, 0.0, 0.0), pitch: float = 0.0, show_unit: bool = False, look: tuple[float, float] &#124; None = None)</code> | Ride `unit` (an id or a [Unit](API-World#unit-class)) in first person; returns a [Pov](API-Camera#pov-class). |
+| <code><a href="#pov-class">Pov</a></code> | <code><a href="#pov"><b>pov</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int, offset: tuple[float, float, float] = (0.0, 0.0, 0.0), pitch: float = 0.0, show_unit: bool = False, look: tuple[float, float] &#124; None = None)</code> | Ride `unit` in first person; returns a [Pov](API-Camera#pov-class). |
 | <code><a href="#pov-class">Pov</a></code> | <code><a href="#third_person"><b>third_person</b></a>(unit: <a href="API-World#unit-class">Unit</a> &#124; int, distance: float = 6.0, yaw: float &#124; None = None, pitch: float = 25.0, show_unit: bool = True, orbit: bool = True)</code> | Follow `unit` from behind and above; returns a [Pov](API-Camera#pov-class). |
 
 ## Function documentation
 
 <a id="get"></a>
 
-### get
+### `get`
 
-<pre><b>get</b>() -&gt; <a href="#cameradict-class">CameraDict</a></pre>
+<div class="api-signature" markdown="1">
+
+```python
+def get() -> CameraDict
+```
+
+</div>
 
 Where the game camera is and where it looks.
 
 <a id="set"></a>
 
-### set
+### `set`
 
-<pre><b>set</b>(x: float | None = None, y: float | None = None, z: float | None = None, yaw: float | None = None, pitch: float | None = None, fov: float | None = None) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>set</b>(x, y, z, yaw, pitch, fov) -&gt; None</code></summary>
+
+```python
+def set(
+    x: float | None = None,
+    y: float | None = None,
+    z: float | None = None,
+    yaw: float | None = None,
+    pitch: float | None = None,
+    fov: float | None = None,
+) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>x</code> | <code>float &#124; None</code> | <code>None</code> | The map x to move to. |
+| <code>y</code> | <code>float &#124; None</code> | <code>None</code> | The height to move to. |
+| <code>z</code> | <code>float &#124; None</code> | <code>None</code> | The map z to move to. |
+| <code>yaw</code> | <code>float &#124; None</code> | <code>None</code> | The direction to face, in degrees (Unity's convention: 0 looks along +z). |
+| <code>pitch</code> | <code>float &#124; None</code> | <code>None</code> | How far to look down, in degrees. |
+| <code>fov</code> | <code>float &#124; None</code> | <code>None</code> | The vertical field of view, in degrees. |
+
+</details>
 
 Move or turn the camera; omitted values stay as they are.
 
 <a id="focus_unit"></a>
 
-### focus_unit
+### `focus_unit`
 
-<pre><b>focus_unit</b>(unit_id: int) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>focus_unit</b>(unit_id) -&gt; None</code></summary>
+
+```python
+def focus_unit(unit_id: int) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>unit_id</code> | <code>int</code> | required | The unit's id. |
+
+</details>
 
 Center the camera on a unit.
 
 <a id="reset"></a>
 
-### reset
+### `reset`
 
-<pre><b>reset</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def reset() -> None
+```
+
+</div>
 
 Return the camera to the game's default.
 
 <a id="pov"></a>
 
-### pov
+### `pov`
 
-<pre><b>pov</b>(unit: <a href="API-World#unit-class">Unit</a> | int, offset: tuple[float, float, float] = (0.0, 0.0, 0.0), pitch: float = 0.0, show_unit: bool = False, look: tuple[float, float] | None = None) -&gt; <a href="#pov-class">Pov</a></pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>pov</b>(unit, offset, pitch, show_unit, look) -&gt; Pov</code></summary>
 
-Ride `unit` (an id or a [Unit](API-World#unit-class)) in first person; returns a
-[Pov](API-Camera#pov-class).
+```python
+def pov(
+    unit: Unit | int,
+    offset: tuple[float, float, float] = (0.0, 0.0, 0.0),
+    pitch: float = 0.0,
+    show_unit: bool = False,
+    look: tuple[float, float] | None = None,
+) -> Pov
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int</code> | required | The unit, as a [Unit](API-World#unit-class) or its id. |
+| <code>offset</code> | <code>tuple[float, float, float]</code> | <code>(0.0, 0.0, 0.0)</code> | Moves the camera from the unit's head, as <code>(right,&nbsp;up,&nbsp;forward)</code> in the unit's own frame and in world units. |
+| <code>pitch</code> | <code>float</code> | <code>0.0</code> | How far the camera looks down from where the unit faces, in degrees. |
+| <code>show_unit</code> | <code>bool</code> | <code>False</code> | Whether the unit's model stays visible. |
+| <code>look</code> | <code>tuple[float, float] &#124; None</code> | <code>None</code> | Lets the player look around within <code>(horizontal,&nbsp;vertical)</code> degrees, at most 180 each (90 is 45 each way, 0 turns an axis off). None: the view stays fixed. |
+
+</details>
+
+Ride `unit` in first person; returns a [Pov](API-Camera#pov-class).
 
 The camera sits at the unit's head (or the top of its model when it has no head point),
-moved by `offset`, three numbers <code>(right,&nbsp;up,&nbsp;forward)</code> in the unit's own frame and in
-world units, and looks where the unit faces, `pitch` degrees down. With `show_unit=False`
-the unit's model is hidden while the view lasts; its health bar is hidden in any case, and
-ground rings lie flat. A placed fighter hidden during a wave is followed through the unit
-that fights for it. <code>look=(horizontal,&nbsp;vertical)</code> lets the player look around by dragging
-with the middle mouse button, inside those angles in degrees (90 is 45 each way, 0 turns an
-axis off, at most 180).
+moved by `offset`, and looks where the unit faces, `pitch` degrees down. The unit's health
+bar is hidden while the view lasts, and ground rings lie flat. A placed fighter hidden during
+a wave is followed through the unit that fights for it. With `look`, the player looks around
+by dragging with the middle mouse button.
 
 One plugin holds the view at a time: calling again (or calling
 [third_person](API-Camera#third_person)) from the same plugin moves the view to the new
@@ -84,18 +147,38 @@ and the camera goes back to where it was.
 
 <a id="third_person"></a>
 
-### third_person
+### `third_person`
 
-<pre><b>third_person</b>(unit: <a href="API-World#unit-class">Unit</a> | int, distance: float = 6.0, yaw: float | None = None, pitch: float = 25.0, show_unit: bool = True, orbit: bool = True) -&gt; <a href="#pov-class">Pov</a></pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>third_person</b>(unit, distance, yaw, pitch, show_unit, orbit) -&gt; Pov</code></summary>
+
+```python
+def third_person(
+    unit: Unit | int,
+    distance: float = 6.0,
+    yaw: float | None = None,
+    pitch: float = 25.0,
+    show_unit: bool = True,
+    orbit: bool = True,
+) -> Pov
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>unit</code> | <code><a href="API-World#unit-class">Unit</a> &#124; int</code> | required | The unit, as a [Unit](API-World#unit-class) or its id. |
+| <code>distance</code> | <code>float</code> | <code>6.0</code> | How far the camera is from the unit's head, in world units. |
+| <code>yaw</code> | <code>float &#124; None</code> | <code>None</code> | The direction the camera faces, in degrees (Unity's convention: 0 looks along +z). None: behind the unit. |
+| <code>pitch</code> | <code>float</code> | <code>25.0</code> | How far the camera looks down, in degrees. |
+| <code>show_unit</code> | <code>bool</code> | <code>True</code> | Whether the unit's model stays visible. |
+| <code>orbit</code> | <code>bool</code> | <code>True</code> | Whether the player can turn the camera around the unit (middle mouse button) and move it closer or further (wheel). |
+
+</details>
 
 Follow `unit` from behind and above; returns a [Pov](API-Camera#pov-class).
 
-The camera looks at the unit's head (or the top of its model) from `distance` world units
-away, facing `yaw` degrees (Unity's convention: 0 looks along +z; `None` starts behind the
-unit) and looking `pitch` degrees down. With `orbit=True` the player turns the camera around
-the unit by dragging with the middle mouse button and moves it closer or further with the
-wheel; read `yaw`, `pitch` and `distance` to keep where they left it. The view is held and
-ends as [pov](API-Camera#pov) describes.
+The camera looks at the unit's head (or the top of its model). With `orbit`, read the view's
+`yaw`, `pitch` and `distance` to keep where the player left it. The view is held and ends as
+[pov](API-Camera#pov) describes.
 
 <a id="cameradict-class"></a>
 
@@ -105,7 +188,7 @@ The game camera as [get](API-Camera#get) gives it.
 
 A plain `dict` with these keys.
 
-| Type | Key | |
+| Type | Key | Description |
 |---|---|---|
 | <code>float</code> | <code><a href="#cameradict-x"><b>x</b></a></code> | Map x position. |
 | <code>float</code> | <code><a href="#cameradict-y"><b>y</b></a></code> | Height. |
@@ -118,49 +201,85 @@ A plain `dict` with these keys.
 
 <a id="cameradict-x"></a>
 
-#### x
+#### `x`
 
-<pre><b>x</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+x: float
+```
+
+</div>
 
 Map x position.
 
 <a id="cameradict-y"></a>
 
-#### y
+#### `y`
 
-<pre><b>y</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+y: float
+```
+
+</div>
 
 Height.
 
 <a id="cameradict-z"></a>
 
-#### z
+#### `z`
 
-<pre><b>z</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+z: float
+```
+
+</div>
 
 Map z position.
 
 <a id="cameradict-yaw"></a>
 
-#### yaw
+#### `yaw`
 
-<pre><b>yaw</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+yaw: float
+```
+
+</div>
 
 The direction it faces, in degrees (Unity's convention: 0 looks along +z).
 
 <a id="cameradict-pitch"></a>
 
-#### pitch
+#### `pitch`
 
-<pre><b>pitch</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+pitch: float
+```
+
+</div>
 
 Degrees it looks down.
 
 <a id="cameradict-fov"></a>
 
-#### fov
+#### `fov`
 
-<pre><b>fov</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+fov: float
+```
+
+</div>
 
 Its vertical field of view, in degrees.
 
@@ -170,7 +289,7 @@ Its vertical field of view, in degrees.
 
 A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person). Setting a property takes effect at the next frame.
 
-| Type | Property | |
+| Type | Property | Description |
 |---|---|---|
 | <code>str</code> | <code><a href="#pov-mode"><b>mode</b></a></code> <sub>read-only</sub> | `"first"` or `"third"`. |
 | <code>tuple[float, float, float]</code> | <code><a href="#pov-offset"><b>offset</b></a></code> <sub>read-only</sub> | First person: <code>(right,&nbsp;up,&nbsp;forward)</code> from the anchor, in the unit's frame. |
@@ -184,7 +303,7 @@ A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person
 | <code>str</code> | <code><a href="#pov-type"><b>type</b></a></code> <sub>read-only</sub> | The unit type of the unit the view was started on. |
 | <code>str</code> | <code><a href="#pov-anchor"><b>anchor</b></a></code> <sub>read-only</sub> | `"head"` or `"top"`: where the view is measured from. |
 
-| Returns | Method | |
+| Returns | Method | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#pov-end"><b>end</b></a>()</code> | End the view and put the camera back; does nothing once it has ended. |
 
@@ -192,89 +311,155 @@ A unit view from [pov](API-Camera#pov) or [third_person](API-Camera#third_person
 
 <a id="pov-mode"></a>
 
-#### mode
+#### `mode`
 
-<pre><b>mode</b>: str [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+mode: str  # read-only
+```
+
+</div>
 
 `"first"` or `"third"`.
 
 <a id="pov-offset"></a>
 
-#### offset
+#### `offset`
 
-<pre><b>offset</b>: tuple[float, float, float] [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+offset: tuple[float, float, float]  # read-only
+```
+
+</div>
 
 First person: <code>(right,&nbsp;up,&nbsp;forward)</code> from the anchor, in the unit's frame.
 
 <a id="pov-look"></a>
 
-#### look
+#### `look`
 
-<pre><b>look</b>: tuple[float, float] | None [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+look: tuple[float, float] | None  # read-only
+```
+
+</div>
 
 First person: <code>(horizontal,&nbsp;vertical)</code> look ranges in degrees, or None when off.
 
 <a id="pov-pitch"></a>
 
-#### pitch
+#### `pitch`
 
-<pre><b>pitch</b>: float [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+pitch: float  # read-only
+```
+
+</div>
 
 Degrees the camera looks down (negative: up).
 
 <a id="pov-distance"></a>
 
-#### distance
+#### `distance`
 
-<pre><b>distance</b>: float [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+distance: float  # read-only
+```
+
+</div>
 
 Third person: how far the camera is from the unit.
 
 <a id="pov-yaw"></a>
 
-#### yaw
+#### `yaw`
 
-<pre><b>yaw</b>: float | None [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+yaw: float | None  # read-only
+```
+
+</div>
 
 Third person: the direction the camera faces, or `None` until it is first placed.
 
 <a id="pov-show_unit"></a>
 
-#### show_unit
+#### `show_unit`
 
-<pre><b>show_unit</b>: bool [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+show_unit: bool  # read-only
+```
+
+</div>
 
 Whether the unit's model stays visible.
 
 <a id="pov-alive"></a>
 
-#### alive
+#### `alive`
 
-<pre><b>alive</b>: bool [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+alive: bool  # read-only
+```
+
+</div>
 
 False once the view has ended.
 
 <a id="pov-unit"></a>
 
-#### unit
+#### `unit`
 
-<pre><b>unit</b>: int [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+unit: int  # read-only
+```
+
+</div>
 
 The id of the unit the camera rides now (the wave fighter, during a wave).
 
 <a id="pov-type"></a>
 
-#### type
+#### `type`
 
-<pre><b>type</b>: str [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+type: str  # read-only
+```
+
+</div>
 
 The unit type of the unit the view was started on.
 
 <a id="pov-anchor"></a>
 
-#### anchor
+#### `anchor`
 
-<pre><b>anchor</b>: str [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+anchor: str  # read-only
+```
+
+</div>
 
 `"head"` or `"top"`: where the view is measured from.
 
@@ -282,9 +467,15 @@ The unit type of the unit the view was started on.
 
 <a id="pov-end"></a>
 
-#### end
+#### `end`
 
-<pre><b>end</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def end() -> None
+```
+
+</div>
 
 End the view and put the camera back; does nothing once it has ended.
 

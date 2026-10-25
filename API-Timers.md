@@ -1,20 +1,20 @@
 # Timers
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;timers</code> |
+```python
+from proleak import timers
+```
 
 Timers driven by the game's frame loop. All callbacks run on the main thread.
 
 ## Classes
 
-| Class | |
+| Class | Description |
 |---|---|
 | <code><a href="#timer-class"><b>Timer</b></a></code> | Handle returned by [every](API-Timers#every), [after](API-Timers#after) and [on_frame](API-Timers#on_frame). |
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code><a href="#timer-class">Timer</a> &#124; Callable</code> | <code><a href="#every"><b>every</b></a>(seconds: float, fn: Callable[[], None] &#124; None = None)</code> | Calls `fn` every `seconds`. |
 | <code><a href="#timer-class">Timer</a> &#124; Callable</code> | <code><a href="#after"><b>after</b></a>(seconds: float, fn: Callable[[], None] &#124; None = None)</code> | Calls `fn` once, `seconds` from now. |
@@ -24,9 +24,21 @@ Timers driven by the game's frame loop. All callbacks run on the main thread.
 
 <a id="every"></a>
 
-### every
+### `every`
 
-<pre><b>every</b>(seconds: float, fn: Callable[[], None] | None = None) -&gt; <a href="#timer-class">Timer</a> | Callable</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>every</b>(seconds, fn) -&gt; Timer | Callable</code></summary>
+
+```python
+def every(seconds: float, fn: Callable[[], None] | None = None) -> Timer | Callable
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>seconds</code> | <code>float</code> | required | The time between two calls, in seconds; the first call comes `seconds` from now. |
+| <code>fn</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | The function to call, without arguments. None: `every` returns a decorator. |
+
+</details>
 
 Calls `fn` every `seconds`.
 
@@ -35,9 +47,21 @@ Called with `fn`, it returns the [Timer](API-Timers#timer-class). Used as a deco
 
 <a id="after"></a>
 
-### after
+### `after`
 
-<pre><b>after</b>(seconds: float, fn: Callable[[], None] | None = None) -&gt; <a href="#timer-class">Timer</a> | Callable</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>after</b>(seconds, fn) -&gt; Timer | Callable</code></summary>
+
+```python
+def after(seconds: float, fn: Callable[[], None] | None = None) -> Timer | Callable
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>seconds</code> | <code>float</code> | required | How long from now to call it, in seconds. |
+| <code>fn</code> | <code>Callable[[], None] &#124; None</code> | <code>None</code> | The function to call, without arguments. None: `after` returns a decorator. |
+
+</details>
 
 Calls `fn` once, `seconds` from now.
 
@@ -46,9 +70,20 @@ starts the timer and leaves the function as it is.
 
 <a id="on_frame"></a>
 
-### on_frame
+### `on_frame`
 
-<pre><b>on_frame</b>(fn: Callable[[], None]) -&gt; <a href="#timer-class">Timer</a></pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>on_frame</b>(fn) -&gt; Timer</code></summary>
+
+```python
+def on_frame(fn: Callable[[], None]) -> Timer
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>fn</code> | <code>Callable[[], None]</code> | required | The function to call each frame, without arguments. |
+
+</details>
 
 Call `fn` once per frame. Keep it short: it shares the frame with the game.
 
@@ -58,14 +93,14 @@ Call `fn` once per frame. Keep it short: it shares the frame with the game.
 
 Handle returned by [every](API-Timers#every), [after](API-Timers#after) and [on_frame](API-Timers#on_frame).
 
-| Type | Property | |
+| Type | Property | Description |
 |---|---|---|
 | <code>str</code> | <code><a href="#timer-owner"><b>owner</b></a></code> | The id of the plugin that started it. |
 | <code>Callable[[], None]</code> | <code><a href="#timer-fn"><b>fn</b></a></code> | The function it calls. |
 | <code>float &#124; None</code> | <code><a href="#timer-interval"><b>interval</b></a></code> | Seconds between calls; None for a timer that calls once or every frame. |
 | <code>bool</code> | <code><a href="#timer-cancelled"><b>cancelled</b></a></code> | True once it was cancelled or, for a timer that calls once, once it ran. |
 
-| Returns | Method | |
+| Returns | Method | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#timer-cancel"><b>cancel</b></a>()</code> | Stop the timer. |
 
@@ -73,33 +108,57 @@ Handle returned by [every](API-Timers#every), [after](API-Timers#after) and [on_
 
 <a id="timer-owner"></a>
 
-#### owner
+#### `owner`
 
-<pre><b>owner</b>: str</pre>
+<div class="api-signature" markdown="1">
+
+```python
+owner: str
+```
+
+</div>
 
 The id of the plugin that started it.
 
 <a id="timer-fn"></a>
 
-#### fn
+#### `fn`
 
-<pre><b>fn</b>: Callable[[], None]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+fn: Callable[[], None]
+```
+
+</div>
 
 The function it calls.
 
 <a id="timer-interval"></a>
 
-#### interval
+#### `interval`
 
-<pre><b>interval</b>: float | None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+interval: float | None
+```
+
+</div>
 
 Seconds between calls; None for a timer that calls once or every frame.
 
 <a id="timer-cancelled"></a>
 
-#### cancelled
+#### `cancelled`
 
-<pre><b>cancelled</b>: bool</pre>
+<div class="api-signature" markdown="1">
+
+```python
+cancelled: bool
+```
+
+</div>
 
 True once it was cancelled or, for a timer that calls once, once it ran.
 
@@ -107,9 +166,15 @@ True once it was cancelled or, for a timer that calls once, once it ran.
 
 <a id="timer-cancel"></a>
 
-#### cancel
+#### `cancel`
 
-<pre><b>cancel</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def cancel() -> None
+```
+
+</div>
 
 Stop the timer. Safe to call twice.
 

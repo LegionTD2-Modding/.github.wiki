@@ -1,20 +1,20 @@
 # Game state
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;game</code> |
+```python
+from proleak import game
+```
 
 Read-only view of the game: players and units. Main thread only.
 
 ## Classes
 
-| Class | |
+| Class | Description |
 |---|---|
 | <code><a href="#unitdict-class"><b>UnitDict</b></a></code> | A unit as [unit](API-Game-state#unit) and [units](API-Game-state#units) give it. |
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code>int</code> | <code><a href="#local_player"><b>local_player</b></a>()</code> | The player slot you control (1 to 8). |
 | <code><a href="#unitdict-class">UnitDict</a> &#124; None</code> | <code><a href="#unit"><b>unit</b></a>(unit_id: int)</code> | The unit with this id, or None. |
@@ -27,17 +27,34 @@ Read-only view of the game: players and units. Main thread only.
 
 <a id="local_player"></a>
 
-### local_player
+### `local_player`
 
-<pre><b>local_player</b>() -&gt; int</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def local_player() -> int
+```
+
+</div>
 
 The player slot you control (1 to 8).
 
 <a id="unit"></a>
 
-### unit
+### `unit`
 
-<pre><b>unit</b>(unit_id: int) -&gt; <a href="#unitdict-class">UnitDict</a> | None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>unit</b>(unit_id) -&gt; UnitDict | None</code></summary>
+
+```python
+def unit(unit_id: int) -> UnitDict | None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>unit_id</code> | <code>int</code> | required | The unit's id, as events and [units](API-Game-state#units) give it. |
+
+</details>
 
 The unit with this id, or None.
 
@@ -46,33 +63,62 @@ placed fighter and `placed` is the placed fighter for a wave fighter; both are -
 
 <a id="units"></a>
 
-### units
+### `units`
 
-<pre><b>units</b>() -&gt; list[<a href="#unitdict-class">UnitDict</a>]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def units() -> list[UnitDict]
+```
+
+</div>
 
 Every unit on the map.
 
 <a id="version"></a>
 
-### version
+### `version`
 
-<pre><b>version</b>() -&gt; str</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def version() -> str
+```
+
+</div>
 
 The running game's version (`gameversion.txt`), such as `26.10a`.
 
 <a id="built_for"></a>
 
-### built_for
+### `built_for`
 
-<pre><b>built_for</b>() -&gt; str</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def built_for() -> str
+```
+
+</div>
 
 The game version this ProLeak was built for.
 
 <a id="available"></a>
 
-### available
+### `available`
 
-<pre><b>available</b>(name: str) -&gt; Literal[True] | str</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>available</b>(name) -&gt; Literal[True] | str</code></summary>
+
+```python
+def available(name: str) -> Literal[True] | str
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>name</code> | <code>str</code> | required | An event's name (`wave_started`), an action's feature id (`actions.hire`) or a ProLeak feature (`world`, `ui`, `assets.models`). |
+
+</details>
 
 True when an event, an action (`actions.hire`) or a ProLeak feature (`world`) runs on this game.
 
@@ -87,7 +133,7 @@ A unit as [unit](API-Game-state#unit) and [units](API-Game-state#units) give it.
 
 A plain `dict` with these keys.
 
-| Type | Key | |
+| Type | Key | Description |
 |---|---|---|
 | <code>int</code> | <code><a href="#unitdict-id"><b>id</b></a></code> | Its id. |
 | <code>str</code> | <code><a href="#unitdict-type"><b>type</b></a></code> | Its unit type id, such as `peewee_unit_id`. |
@@ -102,65 +148,113 @@ A plain `dict` with these keys.
 
 <a id="unitdict-id"></a>
 
-#### id
+#### `id`
 
-<pre><b>id</b>: int</pre>
+<div class="api-signature" markdown="1">
+
+```python
+id: int
+```
+
+</div>
 
 Its id.
 
 <a id="unitdict-type"></a>
 
-#### type
+#### `type`
 
-<pre><b>type</b>: str</pre>
+<div class="api-signature" markdown="1">
+
+```python
+type: str
+```
+
+</div>
 
 Its unit type id, such as `peewee_unit_id`.
 
 <a id="unitdict-owner"></a>
 
-#### owner
+#### `owner`
 
-<pre><b>owner</b>: int</pre>
+<div class="api-signature" markdown="1">
+
+```python
+owner: int
+```
+
+</div>
 
 Its owner's slot.
 
 <a id="unitdict-x"></a>
 
-#### x
+#### `x`
 
-<pre><b>x</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+x: float
+```
+
+</div>
 
 Map x position.
 
 <a id="unitdict-z"></a>
 
-#### z
+#### `z`
 
-<pre><b>z</b>: float</pre>
+<div class="api-signature" markdown="1">
+
+```python
+z: float
+```
+
+</div>
 
 Map z position.
 
 <a id="unitdict-alive"></a>
 
-#### alive
+#### `alive`
 
-<pre><b>alive</b>: bool</pre>
+<div class="api-signature" markdown="1">
+
+```python
+alive: bool
+```
+
+</div>
 
 True while it is alive.
 
 <a id="unitdict-placed"></a>
 
-#### placed
+#### `placed`
 
-<pre><b>placed</b>: int</pre>
+<div class="api-signature" markdown="1">
+
+```python
+placed: int
+```
+
+</div>
 
 For a wave fighter, the id of the placed fighter it fights for; else -1.
 
 <a id="unitdict-wave_fighter"></a>
 
-#### wave_fighter
+#### `wave_fighter`
 
-<pre><b>wave_fighter</b>: int</pre>
+<div class="api-signature" markdown="1">
+
+```python
+wave_fighter: int
+```
+
+</div>
 
 For a placed fighter, the id of the unit that fights for it during a wave; else -1.
 

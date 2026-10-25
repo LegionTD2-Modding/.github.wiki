@@ -2,7 +2,7 @@
 
 Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/LegionTD2-Modding/ProLeak/blob/main/tools/gen_api_pages.py).
 
-| Page | Module | |
+| Page | Module | Description |
 |---|---|---|
 | [Background tasks](API-Background-tasks) | `proleak.tasks` | Background work that never blocks the game. |
 | [Camera](API-Camera) | `proleak.camera` | Read the game camera; moving it, and riding a unit in first person, needs the `actions` capability (local games only). |
@@ -28,9 +28,22 @@ Generated from the docstrings by [tools/gen_api_pages.py](https://github.com/Leg
 
 <a id="on"></a>
 
-### on
+### `on`
 
-<pre><b>on</b>(event: str, pre: bool = False, priority: int = 0) -&gt; Callable[[<a href="#handler">Handler</a>], <a href="#handler">Handler</a>]</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>on</b>(event, pre, priority) -&gt; Callable[[Handler], Handler]</code></summary>
+
+```python
+def on(event: str, pre: bool = False, priority: int = 0) -> Callable[[Handler], Handler]
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>event</code> | <code>str</code> | required | The event's name, such as `"wave.started"`, as the Events pages list them. |
+| <code>pre</code> | <code>bool</code> | <code>False</code> | True runs the handler before the game acts, where it may edit fields or call `ev.cancel()`. |
+| <code>priority</code> | <code>int</code> | <code>0</code> | Higher runs first; ties go by plugin load order. |
+
+</details>
 
 Decorator: call the function for each dispatch of `event`.
 
@@ -40,17 +53,34 @@ event. Higher `priority` runs first; ties go by plugin load order.
 
 <a id="off"></a>
 
-### off
+### `off`
 
-<pre><b>off</b>(fn: <a href="#handler">Handler</a>) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>off</b>(fn) -&gt; None</code></summary>
+
+```python
+def off(fn: Handler) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>fn</code> | <code><a href="#handler">Handler</a></code> | required | A handler given to [on](API#on). |
+
+</details>
 
 Remove every subscription made for `fn` with [on](API#on).
 
 <a id="handler"></a>
 
-### Handler
+### `Handler`
 
-<pre><b>Handler</b> = Callable[[<a href="#event-class">Event</a>], None]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+Handler = Callable[[Event], None]
+```
+
+</div>
 
 A function that handles one dispatch of an event.
 
@@ -60,7 +90,7 @@ A function that handles one dispatch of an event.
 
 One dispatch of an event, given to each handler.
 
-| Type | Property | |
+| Type | Property | Description |
 |---|---|---|
 | <code>str</code> | <code><a href="#event-name"><b>name</b></a></code> <sub>read-only</sub> | Event name, for example `chat.send`. |
 | <code>bool</code> | <code><a href="#event-pre"><b>pre</b></a></code> <sub>read-only</sub> | True in a pre handler, False in a post handler. |
@@ -70,7 +100,7 @@ One dispatch of an event, given to each handler.
 | <code>int</code> | <code><a href="#event-net_ticks"><b>net_ticks</b></a></code> <sub>read-only</sub> | Game network time of the dispatch in 100 ns ticks (0 for events that carry none). |
 | <code><a href="API-Game-data#unitinfo-class">UnitInfo</a> &#124; <a href="API-Game-data#waveinfo-class">WaveInfo</a> &#124; None</code> | <code><a href="#event-info"><b>info</b></a></code> <sub>read-only</sub> | The game data record of the event's unit type or wave field, or None. |
 
-| Returns | Method | |
+| Returns | Method | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#event-cancel"><b>cancel</b></a>()</code> | Stop the remaining pre handlers and the original call. |
 | <code>dict[str, object]</code> | <code><a href="#event-fields"><b>fields</b></a>()</code> | All field values as a dict (converts every field; prefer attribute reads). |
@@ -84,57 +114,99 @@ list each event's fields. The object is valid only while the handler runs.
 
 <a id="event-name"></a>
 
-#### name
+#### `name`
 
-<pre><b>name</b>: str [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+name: str  # read-only
+```
+
+</div>
 
 Event name, for example `chat.send`.
 
 <a id="event-pre"></a>
 
-#### pre
+#### `pre`
 
-<pre><b>pre</b>: bool [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+pre: bool  # read-only
+```
+
+</div>
 
 True in a pre handler, False in a post handler.
 
 <a id="event-cancelled"></a>
 
-#### cancelled
+#### `cancelled`
 
-<pre><b>cancelled</b>: bool [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+cancelled: bool  # read-only
+```
+
+</div>
 
 True once a pre handler cancelled the event.
 
 <a id="event-result"></a>
 
-#### result
+#### `result`
 
-<pre><b>result</b>: bool | int | float | str | None [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+result: bool | int | float | str | None  # read-only
+```
+
+</div>
 
 Return value of the original call (post handlers only, when there is one).
 
 <a id="event-frame"></a>
 
-#### frame
+#### `frame`
 
-<pre><b>frame</b>: int [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+frame: int  # read-only
+```
+
+</div>
 
 Unity frame number of the dispatch.
 
 <a id="event-net_ticks"></a>
 
-#### net_ticks
+#### `net_ticks`
 
-<pre><b>net_ticks</b>: int [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+net_ticks: int  # read-only
+```
+
+</div>
 
 Game network time of the dispatch in 100 ns ticks (0 for events that carry none).
 
 <a id="event-info"></a>
 
-#### info
+#### `info`
 
-<pre><b>info</b>: <a href="API-Game-data#unitinfo-class">UnitInfo</a> | <a href="API-Game-data#waveinfo-class">WaveInfo</a> | None [read-only]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+info: UnitInfo | WaveInfo | None  # read-only
+```
+
+</div>
 
 The game data record of the event's unit type or wave field, or None.
 
@@ -142,17 +214,29 @@ The game data record of the event's unit type or wave field, or None.
 
 <a id="event-cancel"></a>
 
-#### cancel
+#### `cancel`
 
-<pre><b>cancel</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def cancel() -> None
+```
+
+</div>
 
 Stop the remaining pre handlers and the original call.
 
 <a id="event-fields"></a>
 
-#### fields
+#### `fields`
 
-<pre><b>fields</b>() -&gt; dict[str, object]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def fields() -> dict[str, object]
+```
+
+</div>
 
 All field values as a dict (converts every field; prefer attribute reads).
 

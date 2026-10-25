@@ -1,14 +1,14 @@
 # Errors
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;errors</code> |
+```python
+from proleak import errors
+```
 
 Exceptions raised by the ProLeak API.
 
 ## Exceptions
 
-| Exception | |
+| Exception | Description |
 |---|---|
 | <code><a href="#proleakerror-class"><b>ProLeakError</b></a></code> | Base class of ProLeak API errors. |
 | <code><a href="#readonlyfield-class"><b>ReadOnlyField</b></a></code> | The field cannot be written (not editable, or a post handler). |
@@ -31,7 +31,7 @@ Exceptions raised by the ProLeak API.
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code>Iterator[None]</code> | <code><a href="#mapped"><b>mapped</b></a>()</code> | A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one. |
 
@@ -39,9 +39,15 @@ Exceptions raised by the ProLeak API.
 
 <a id="mapped"></a>
 
-### mapped
+### `mapped`
 
-<pre><b>mapped</b>() -&gt; Iterator[None]</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def mapped() -> Iterator[None]
+```
+
+</div>
 
 A `with` block in which an exception from the game's .NET side becomes the matching ProLeak one.
 

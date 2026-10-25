@@ -112,7 +112,7 @@ tasks.run_in_thread(fetch)
 | Call | Acts |
 |---|---|
 | <code>actions.build(builder&#95;unit,&nbsp;unit&#95;type,&nbsp;x,&nbsp;z)</code> | Places a fighter at map point <code>(x,&nbsp;z)</code>. |
-| <code>actions.train(unit,&nbsp;unit&#95;type)</code> | Upgrades a fighter, or trains a unit. |
+| <code>actions.train(unit,&nbsp;unit&#95;type)</code> | Trains a worker. |
 | <code>actions.hire(unit,&nbsp;unit&#95;type)</code> | Hires a mercenary from your king or barracks. |
 | <code>actions.upgrade(upgrade&#95;id,&nbsp;level)</code> | Buys a king upgrade or Upgrade Supply. |
 

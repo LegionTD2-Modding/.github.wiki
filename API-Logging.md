@@ -1,20 +1,20 @@
 # Logging
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;log</code> |
+```python
+from proleak import log
+```
 
 Unified logging. <code>from&nbsp;proleak&nbsp;import&nbsp;log</code> then `log.info("...")`.
 
 ## Classes
 
-| Class | |
+| Class | Description |
 |---|---|
 | <code><a href="#logger-class"><b>Logger</b></a></code> | A logger bound to one plugin id (`ctx.log` in `on_load`). |
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#debug"><b>debug</b></a>(message: object)</code> | Log at debug level as the calling plugin. |
 | <code>None</code> | <code><a href="#info"><b>info</b></a>(message: object)</code> | Log at info level as the calling plugin. |
@@ -31,41 +31,91 @@ the event stream. `print` and the `logging` module end up in the same place.
 
 <a id="debug"></a>
 
-### debug
+### `debug`
 
-<pre><b>debug</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>debug</b>(message) -&gt; None</code></summary>
+
+```python
+def debug(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at debug level as the calling plugin.
 
 <a id="info"></a>
 
-### info
+### `info`
 
-<pre><b>info</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>info</b>(message) -&gt; None</code></summary>
+
+```python
+def info(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at info level as the calling plugin.
 
 <a id="warning"></a>
 
-### warning
+### `warning`
 
-<pre><b>warning</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>warning</b>(message) -&gt; None</code></summary>
+
+```python
+def warning(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at warning level as the calling plugin.
 
 <a id="error"></a>
 
-### error
+### `error`
 
-<pre><b>error</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>error</b>(message) -&gt; None</code></summary>
+
+```python
+def error(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at error level as the calling plugin.
 
 <a id="route_stdio"></a>
 
-### route_stdio
+### `route_stdio`
 
-<pre><b>route_stdio</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def route_stdio() -> None
+```
+
+</div>
 
 Send print() and the logging module to ProLeak's log.
 
@@ -75,7 +125,7 @@ Send print() and the logging module to ProLeak's log.
 
 A logger bound to one plugin id (`ctx.log` in `on_load`).
 
-| Returns | Method | |
+| Returns | Method | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#logger-debug"><b>debug</b></a>(message: object)</code> | Log at debug level as this logger's plugin. |
 | <code>None</code> | <code><a href="#logger-info"><b>info</b></a>(message: object)</code> | Log at info level as this logger's plugin. |
@@ -86,33 +136,77 @@ A logger bound to one plugin id (`ctx.log` in `on_load`).
 
 <a id="logger-debug"></a>
 
-#### debug
+#### `debug`
 
-<pre><b>debug</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>debug</b>(message) -&gt; None</code></summary>
+
+```python
+def debug(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at debug level as this logger's plugin.
 
 <a id="logger-info"></a>
 
-#### info
+#### `info`
 
-<pre><b>info</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>info</b>(message) -&gt; None</code></summary>
+
+```python
+def info(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at info level as this logger's plugin.
 
 <a id="logger-warning"></a>
 
-#### warning
+#### `warning`
 
-<pre><b>warning</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>warning</b>(message) -&gt; None</code></summary>
+
+```python
+def warning(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at warning level as this logger's plugin.
 
 <a id="logger-error"></a>
 
-#### error
+#### `error`
 
-<pre><b>error</b>(message: object) -&gt; None</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>error</b>(message) -&gt; None</code></summary>
+
+```python
+def error(message: object) -> None
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>message</code> | <code>object</code> | required | What to log; a value other than a string is logged as `str(message)`. |
+
+</details>
 
 Log at error level as this logger's plugin.
 

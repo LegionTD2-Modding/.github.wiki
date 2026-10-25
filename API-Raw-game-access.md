@@ -1,20 +1,20 @@
 # Raw game access
 
-| | |
-|---|---|
-| Import | <code>from&nbsp;proleak&nbsp;import&nbsp;advanced</code> |
+```python
+from proleak import advanced
+```
 
 Raw access to the game, for what the event API does not cover.
 
 ## Classes
 
-| Class | |
+| Class | Description |
 |---|---|
 | <code><a href="#patch-class"><b>Patch</b></a></code> | A Harmony patch owned by the plugin. |
 
 ## Functions
 
-| Returns | Function | |
+| Returns | Function | Description |
 |---|---|---|
 | <code><a href="#patch-class">Patch</a></code> | <code><a href="#patch"><b>patch</b></a>(target: str, pre: Callable &#124; None = None, post: Callable &#124; None = None)</code> | Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix. |
 | <code>object</code> | <code><a href="#type"><b>type</b></a>(name: str)</code> | The .NET class `name` (for example `"Assets.Api.UnitApi"`), to call game APIs directly. |
@@ -30,9 +30,26 @@ Names follow the game and change between game versions.
 
 <a id="patch"></a>
 
-### patch
+### `patch`
 
-<pre><b>patch</b>(target: str, pre: Callable | None = None, post: Callable | None = None) -&gt; <a href="#patch-class">Patch</a></pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>patch</b>(target, pre, post) -&gt; Patch</code></summary>
+
+```python
+def patch(
+    target: str,
+    pre: Callable | None = None,
+    post: Callable | None = None,
+) -> Patch
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>target</code> | <code>str</code> | required | The game method, as `"Namespace.Type:Method"`. |
+| <code>pre</code> | <code>Callable &#124; None</code> | <code>None</code> | Runs before the method as <code>pre(instance,&nbsp;args)</code>; returning False skips the method. None: no prefix. |
+| <code>post</code> | <code>Callable &#124; None</code> | <code>None</code> | Runs after the method as <code>post(instance,&nbsp;args,&nbsp;result)</code>. None: no postfix. |
+
+</details>
 
 Patch `"Namespace.Type:Method"` with a Python prefix and/or postfix.
 
@@ -41,9 +58,20 @@ result)` sees the return value.
 
 <a id="type"></a>
 
-### type
+### `type`
 
-<pre><b>type</b>(name: str) -&gt; object</pre>
+<details class="api-signature" markdown="1">
+<summary><code><b>type</b>(name) -&gt; object</code></summary>
+
+```python
+def type(name: str) -> object
+```
+
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| <code>name</code> | <code>str</code> | required | The class's full .NET name, such as `"Assets.Api.UnitApi"`. |
+
+</details>
 
 The .NET class `name` (for example `"Assets.Api.UnitApi"`), to call game APIs directly.
 
@@ -55,7 +83,7 @@ Local servers only; raises `NotAllowedHere` elsewhere.
 
 A Harmony patch owned by the plugin. Removed on unload or with [remove](API-Raw-game-access#patch-remove).
 
-| Returns | Method | |
+| Returns | Method | Description |
 |---|---|---|
 | <code>None</code> | <code><a href="#patch-remove"><b>remove</b></a>()</code> | Remove the patch now. |
 
@@ -63,9 +91,15 @@ A Harmony patch owned by the plugin. Removed on unload or with [remove](API-Raw-
 
 <a id="patch-remove"></a>
 
-#### remove
+#### `remove`
 
-<pre><b>remove</b>() -&gt; None</pre>
+<div class="api-signature" markdown="1">
+
+```python
+def remove() -> None
+```
+
+</div>
 
 Remove the patch now.
 
