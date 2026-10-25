@@ -17,6 +17,7 @@ game keeps in its code rather than its data files are read from game version
 - [Recommended value](#recommended-value)
 - [MVP score](#mvp-score)
 - [Auto Power send](#auto-power-send)
+- [Auto Income send](#auto-income-send)
 - [Proc chances](#proc-chances)
 - [Mastermind draws](#mastermind-draws)
 - [Announcements](#announcements)
@@ -334,6 +335,7 @@ the Wealth term.
 
 The **Auto Power** choice of the send menu spends the player's mythium (20 or more) as each
 wave's rewards come, and again as the wave spawns, after which the choice goes back to saving.
+The send at the spawn comes before the wave takes its mercenaries, so they go with that wave.
 Past wave 1, the send at the spawn happens only when Auto Power sent at that wave's rewards, or
 a powerful mercenary is already sent or queued.
 
@@ -378,6 +380,20 @@ the other is already sent, and a second support mercenary (Safety Mole, Pack Lea
 Shaman) of a type scores 0.
 
 The powerful mercenaries are Brute, Centaur, Four Eyes, Ghost Knight, Hermit, Honey Bear, Imp, Kraken, Mimic, Needler, Ogre, Pack Leader, Robo, Safety Mole, Shaman, Siege Ram and Witch.
+
+## Auto Income send
+
+The **Auto Income** choice of the send menu spends the player's mythium (a Snail's cost or more)
+just before each wave's rewards; its mercenaries go with the next wave. Wave 1 gets none, since
+the first send comes at its rewards. The choice stays on.
+
+It spends in steps of the Snail's cost. Each step picks the mercenary with the most income
+(`incomebonus`) among those the player can buy, the first in the barracks' list on a tie. The
+powerful mercenaries are picked only when nothing else can be bought.
+
+The send menu previews the send from the wave's spawn until its rewards, and not on wave 21.
+The preview counts the queued mercenaries the player can pay for first (the dearest first), then
+fills the rest with at most 8 of one type.
 
 ## Proc chances
 

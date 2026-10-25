@@ -77,8 +77,8 @@ def register(*paths: str) -> None
 <summary>Details</summary>
 
 It works while the plugin loads (in its module or `on_load`). The game loads every registered
-asset ahead under a screen that reads "Precaching ProLeak assets": at the game's start before
-its main menu, and when the plugin is turned on or reloaded from the Mods page. A game's
+asset ahead under a popup that reads "Loading ProLeak": at the game's start before its login,
+and when the plugin is turned on or reloaded from the Mods page. A game's
 loading screen also waits until they have all loaded, so their first use costs nothing. A call
 naming a game path the plugin did not register raises `ValueError`; the map's doodads, the
 plugin's own sounds and bundle models need no registering. A mode registers the assets only it

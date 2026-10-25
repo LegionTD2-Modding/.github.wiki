@@ -154,8 +154,8 @@ Two keys change what the game itself does. Both are off unless set.
 
 ## Ending a game
 
-- The surrender button (or `-ff` in chat) surrenders once: the team's king falls and the game
-  ends lost.
+- The surrender button (or `-ff` in chat) surrenders once: the team's king falls (before wave 1
+  too), the camera turns to it and the game ends lost.
 - `-abandon` ends it lost at once.
 
 Either way the end screen follows. When the client leaves a local game it forgets the game's id,
